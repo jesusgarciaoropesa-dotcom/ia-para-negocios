@@ -489,6 +489,7 @@
       </div>
     </div>
   </section>
+  <script src="../calendario.js"></script>
   <script>
   (function () {
     var SB = "https://gimoqpusrdltlkrwsykr.supabase.co";
@@ -596,6 +597,7 @@
           if (res && res.ok) {
             var s = servActual(), f = fechaLarga(), hh = hora;
             $("rv-resumen-fin").innerHTML = resumen() + "<br>A nombre de <b>" + esc(nombre) + "</b>";
+            if (window.botonCalendario) botonCalendario({ titulo: s.nombre || "Cita", fecha: $("rv-fecha").value, hora: hh, minutos: s.duracion_minutos });
             ir(4);
           } else { estado((res && res.error) || "No se pudo pedir la cita. Inténtalo de nuevo.", "mal"); if (res && /hora/i.test(res.error || "")) { var m = res.error; ir(2); estado(m, "mal"); } }
         })

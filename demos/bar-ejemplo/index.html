@@ -468,6 +468,7 @@
       </div>
     </div>
   </section>
+  <script src="../calendario.js"></script>
   <script>
   (function () {
     var SB = "https://gimoqpusrdltlkrwsykr.supabase.co";
@@ -571,6 +572,7 @@
           if (res && res.ok) {
             var f = largo(), hh = hora;
             $("rv-resumen-fin").innerHTML = resumen() + "<br>A nombre de <b>" + esc(nombre) + "</b>";
+            if (window.botonCalendario) botonCalendario({ titulo: "Mesa para " + $("rv-personas").value + " · " + nombreTurno(), fecha: $("rv-fecha").value, hora: hh, minutos: (servicios[turno] || {}).duracion_minutos });
             ir(4);
           } else { var m = (res && res.error) || "No se pudo reservar. Inténtalo de nuevo."; if (/hora/i.test(m)) ir(2); estado(m, "mal"); }
         })
