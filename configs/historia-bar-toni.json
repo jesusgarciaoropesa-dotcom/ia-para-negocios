@@ -1,0 +1,93 @@
+{
+ "slug": "historia-bar-toni",
+ "_nota": "Prueba de reel-historia (estilo «cuento corto con voz») pedida por Jesús el 1-12-2026. Toni y su bar son inventados, y se dice en la primera frase. Sin cifras.",
+ "palabra": "YO",
+ "musica": "suave",
+ "tema": "color",
+ "escenas": [
+  {
+   "voz": "Toni tiene un bar. Bueno, Toni no existe… pero seguro que conoces a alguien como él.",
+   "clave": "Toni",
+   "tipo": "dibujo",
+   "dibujo": "bar"
+  },
+  {
+   "voz": "Viernes por la noche: barra llena, cocina a tope… y el teléfono sin parar.",
+   "clave": "teléfono",
+   "tipo": "dibujo",
+   "dibujo": "bar-agobio",
+   "vibrar": true,
+   "globo": {
+    "titulo": "Llamada perdida",
+    "texto": "3 llamadas sin contestar",
+    "color": "#e0413a"
+   }
+  },
+  {
+   "voz": "Mientras, un grupo de amigos busca dónde cenar el sábado.",
+   "clave": "cenar",
+   "tipo": "dibujo",
+   "dibujo": "movil-busca-bar"
+  },
+  {
+   "voz": "Encuentran el bar de Toni. Pero no hay carta, ni horario, ni forma de reservar.",
+   "clave": "reservar",
+   "tipo": "frase",
+   "texto": "Sin carta. Sin horario. Sin reservas.",
+   "tono": "rojo"
+  },
+  {
+   "voz": "Así que reservan en el de enfrente. En dos toques.",
+   "clave": "enfrente",
+   "tipo": "dibujo",
+   "dibujo": "bar-enfrente",
+   "sello": "MESA PERDIDA"
+  },
+  {
+   "voz": "El sábado, Toni tiene mesas vacías. Y no sabe por qué.",
+   "clave": "vacías",
+   "tipo": "dibujo",
+   "dibujo": "bar-mesa-vacia"
+  },
+  {
+   "voz": "Hasta que monta una web sencilla, hecha para el móvil: su carta, su horario y un botón para reservar.",
+   "clave": "web",
+   "tipo": "pasos",
+   "pasos": [
+    "Ve la carta",
+    "Elige día y hora",
+    "Mesa reservada"
+   ]
+  },
+  {
+   "voz": "Ahora la gente reserva mientras él atiende la barra.",
+   "clave": "reserva",
+   "tipo": "dibujo",
+   "dibujo": "movil-reserva-mesa"
+  },
+  {
+   "voz": "Y a Toni solo le llega el aviso.",
+   "clave": "aviso",
+   "tipo": "aviso",
+   "app": "Bar de Toni · Nueva reserva",
+   "texto": "Mesa para 6 · sábado a las 21:30"
+  },
+  {
+   "voz": "Incluso con el bar cerrado, siguen entrando reservas.",
+   "clave": "cerrado",
+   "tipo": "dibujo",
+   "dibujo": "bar-cerrado",
+   "sello": "RESERVA CONFIRMADA",
+   "tono": "verde"
+  },
+  {
+   "voz": "¿Tienes un bar como el de Toni? Comenta YO y te preparo una demo gratis con su nombre.",
+   "clave": "YO",
+   "tipo": "cierre",
+   "arriba": "Comenta",
+   "palabra": "YO",
+   "abajo": "y te preparo **la demo de tu bar**",
+   "caja": true
+  }
+ ]
+}
