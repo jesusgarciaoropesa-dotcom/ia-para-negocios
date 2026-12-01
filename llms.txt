@@ -127,6 +127,7 @@
 - [IA para inmobiliarias: Capta más clientes y vende más propiedades](https://iando.xyz/articulos/ia-sector-inmobiliario.html): Cómo la inteligencia artificial transforma el sector inmobiliario: valoración automática, descripciones de propiedades, captación de leads y atención 24/7.
 - [IA para peluquerías y centros de estética: citas y clientes](https://iando.xyz/articulos/ia-peluquerias-estetica.html): Cómo usar IA en peluquerías y centros de estética: reservas automáticas por WhatsApp, recordatorios, fidelización de clientes y contenido para redes sociales.
 - [IA para restaurantes y hostelería: guía práctica 2026](https://iando.xyz/articulos/ia-restaurantes-hosteleria.html): Cómo usar inteligencia artificial en restaurantes, hoteles y hostelería. Gestión de reservas, menús, atención al cliente y marketing con IA para el sector.
+- [La IA ya llama y reserva por tus clientes: cómo preparar tu negocio](https://iando.xyz/articulos/ia-llama-reserva-por-tus-clientes.html): Los asistentes de IA de Meta y Google ya llaman a negocios y reservan por el usuario. Qué significa para tu bar, peluquería o clínica y qué preparar ya.
 
 ## Productividad
 

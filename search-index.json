@@ -796,5 +796,11 @@
 "desc": "Agentes de IA que responden, reservan o compran por ti: qué pide la AEPD (permisos mínimos, confirmar antes de pagar, memoria) y cómo aplicarlo en tu negocio.",
 "cat": "Legal",
 "url": "articulos/agentes-ia-negocio-reglas-aepd.html"
+},
+{
+"title": "La IA ya llama y reserva por tus clientes: cómo preparar tu negocio",
+"desc": "Los asistentes de IA de Meta y Google ya llaman a negocios y reservan por el usuario. Qué significa para tu bar, peluquería o clínica y qué preparar ya.",
+"cat": "Por Sector",
+"url": "articulos/ia-llama-reserva-por-tus-clientes.html"
 }
 ]
