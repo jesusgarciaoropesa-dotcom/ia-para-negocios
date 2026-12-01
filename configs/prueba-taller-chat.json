@@ -1,0 +1,10 @@
+{"slug": "prueba-taller-chat", "_nota": "Prueba de formato pedida por Jesús el 1-12-2026: historia de un taller con conversación de WhatsApp. Taller y cliente inventados; sin cifras.", "palabra": "YO", "musica": "animada", "tema": "color",
+ "escenas": [
+  {"voz": "Estás debajo de un coche… y el móvil no para.", "clave": "móvil", "tipo": "dibujo", "dibujo": "taller-bajo-coche", "vibrar": true, "globo": {"titulo": "WhatsApp", "texto": "3 mensajes nuevos", "color": "#25d366"}},
+  {"voz": "Un cliente quiere cambiar el aceite. Pregunta si tienes hueco.", "clave": "hueco", "tipo": "chat", "nombre": "Cliente", "inicial": "C", "color": "#25d366", "mensajes": [{"de": "yo", "texto": "Hola, ¿tenéis hueco esta semana para cambiar el aceite?"}, {"de": "yo", "texto": "¿Hola?"}]},
+  {"voz": "No le contestas a tiempo… y se va a otro taller.", "clave": "otro", "tipo": "dibujo", "dibujo": "taller-otro", "sello": "CLIENTE PERDIDO"},
+  {"voz": "Con tu web de citas, elige el servicio, el día y la hora. Él solo.", "clave": "solo", "tipo": "pasos", "pasos": ["Elige el servicio", "Elige día y hora", "Cita confirmada"]},
+  {"voz": "Tú sigues trabajando. Y te llega el aviso.", "clave": "aviso", "tipo": "aviso", "app": "Tu taller · Nueva cita", "texto": "Cambio de aceite · jueves a las 10:00"},
+  {"voz": "El día antes, el cliente recibe su recordatorio. Sin llamadas.", "clave": "recordatorio", "tipo": "chat", "nombre": "Tu taller", "inicial": "T", "color": "#2f6fdb", "mensajes": [{"de": "ia", "texto": "Te recordamos tu cita mañana jueves a las 10:00. ¿Nos confirmas?"}, {"de": "yo", "texto": "Confirmado 👍"}]},
+  {"voz": "Comenta YO y te preparo la de tu taller, con tu nombre.", "clave": "YO", "tipo": "cierre", "arriba": "Comenta", "palabra": "YO", "abajo": "y te preparo **la de tu taller**", "caja": true}
+ ]}
