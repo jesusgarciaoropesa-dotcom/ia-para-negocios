@@ -1,6 +1,6 @@
 {
  "slug": "actualizacion-google-noviembre-2026-negocio-local",
- "_nota": "Reel «historia» (25-11-2026, agente iando-redes) para el viernes 4-12-2026. Todo sale del artículo; el fin de la actualización (24-11-2026) está comprobado en el panel oficial status.search.google.com.",
+ "_nota": "Reel «historia» (25-11-2026, agente iando-redes) para el viernes 4-12-2026. Todo sale del artículo; el fin de la actualización (24-11-2026) está comprobado en el panel oficial status.search.google.com. 1-12-2026: primera escena con dibujo en vez de texto sobre fondo morado (petición de Jesús).",
  "palabra": "GOOGLE",
  "musica": "suave",
  "tema": "color",
@@ -8,9 +8,8 @@
   {
    "voz": "¿Te llaman menos desde que Google cambió en noviembre?",
    "clave": "menos",
-   "tipo": "frase",
-   "texto": "¿Te llaman menos?",
-   "sub": "desde que **Google** cambió en noviembre"
+   "tipo": "dibujo",
+   "dibujo": "movil-google-taller"
   },
   {
    "voz": "Google hizo dos cambios a la vez.",

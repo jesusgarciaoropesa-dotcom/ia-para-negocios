@@ -1,6 +1,6 @@
 {
  "slug": "servicio-panel-peluqueria",
- "_nota": "Reel de servicio (1-12-2026, iando-redes, ejecución extra). Formato: el panel del negocio por dentro. Capturas reales del panel citas/ de main con datos de mentira (cap-peluqueria, hechas con montar.py --probar). Recordatorio: el correo automático de la función reservas-correos (día, hora y «¿Necesitas cambiarla o anularla? Escríbenos por WhatsApp»).",
+ "_nota": "Reel de servicio (1-12-2026, iando-redes, ejecución extra). Formato: el panel del negocio por dentro. Capturas reales del panel citas/ de main con datos de mentira (cap-peluqueria, hechas con montar.py --probar). Recordatorio: el correo automático de la función reservas-correos (día, hora y «¿Necesitas cambiarla o anularla? Escríbenos por WhatsApp»). 1-12-2026: primera escena con dibujo en vez de texto sobre fondo morado (petición de Jesús).",
  "palabra": "YO",
  "musica": "animada",
  "tema": "color",
@@ -8,9 +8,14 @@
   {
    "voz": "¿Cuántas clientas se olvidan de su cita?",
    "clave": "olvidan",
-   "tipo": "frase",
-   "texto": "¿Cuántas se olvidan?",
-   "sub": "de su cita **en tu peluquería**"
+   "tipo": "dibujo",
+   "dibujo": "peluqueria",
+   "vibrar": true,
+   "globo": {
+    "titulo": "Agenda",
+    "texto": "Laura · 11:00 · no ha venido",
+    "color": "#e0413a"
+   }
   },
   {
    "voz": "Tú con el tinte preparado… y el sillón vacío.",

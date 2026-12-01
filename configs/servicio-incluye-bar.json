@@ -1,6 +1,6 @@
 {
  "slug": "servicio-incluye-bar",
- "_nota": "Reel de servicio (1-12-2026, iando-redes, ejecución extra). Formato: qué incluye y cómo trabajamos. Precio y pasos copiados de servicios.html (main): web «Desde 350 €, precio cerrado»; citas y reservas «Presupuesto cerrado según lo que necesites»; «Cómo trabajo» en 4 pasos. servicios.html no da plazos de entrega: no se dicen. Capturas de la demo bar-ejemplo (cap-bar2 y cap-bar).",
+ "_nota": "Reel de servicio (1-12-2026, iando-redes, ejecución extra). Formato: qué incluye y cómo trabajamos. Precio y pasos copiados de servicios.html (main): web «Desde 350 €, precio cerrado»; citas y reservas «Presupuesto cerrado según lo que necesites»; «Cómo trabajo» en 4 pasos. servicios.html no da plazos de entrega: no se dicen. Capturas de la demo bar-ejemplo (cap-bar2 y cap-bar). 1-12-2026: primera escena con dibujo en vez de texto sobre fondo morado (petición de Jesús).",
  "palabra": "YO",
  "musica": "animada",
  "tema": "color",
@@ -8,9 +8,8 @@
   {
    "voz": "Tu bar cierra. Tus clientes, no.",
    "clave": "clientes",
-   "tipo": "frase",
-   "texto": "Tu bar cierra.",
-   "sub": "Tus clientes, **no.**"
+   "tipo": "dibujo",
+   "dibujo": "bar"
   },
   {
    "voz": "A medianoche, alguien quiere mesa para el sábado.",
