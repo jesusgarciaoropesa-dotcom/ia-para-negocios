@@ -8,7 +8,7 @@ en el feed y entra encuentre lo mismo que le hizo parar.
 
 Uso:
   python3 herramientas/redes/portada_gancho.py <portada.json> <reel.mp4>
-     → crea <reel>-portada.jpg y sustituye <reel>.mp4 por la versión que empieza con la portada (0,5 s)
+     → crea <reel>-portada.jpg (Instagram la usa como portada; el vídeo no se toca. Con --anteponer, el vídeo empieza con ella)
   python3 herramientas/redes/portada_gancho.py <portada.json> --solo-imagen salida.jpg
 
 portada.json:
@@ -90,5 +90,8 @@ if __name__ == "__main__":
     reel = pathlib.Path(sys.argv[2])
     jpg = reel.with_name(reel.stem + "-portada.jpg")
     imagen(c, jpg)
-    anteponer(jpg, reel)
+    # 1-12-2026: Jesús vio raro que el vídeo empiece con la portada. Instagram ya la usa como portada (cover_url en
+    # publicar), así que por defecto el vídeo NO la lleva dentro; solo con --anteponer.
+    if "--anteponer" in sys.argv:
+        anteponer(jpg, reel)
     print(json.dumps({"reel": str(reel), "portada": str(jpg)}, ensure_ascii=False))
