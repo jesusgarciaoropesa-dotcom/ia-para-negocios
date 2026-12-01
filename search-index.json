@@ -790,5 +790,11 @@
 "desc": "La IA de Google Maps resume negocios a partir de las reseñas. Qué puedes editar en tu ficha, qué no y cómo conseguir buenas reseñas sin saltarte las normas.",
 "cat": "Marketing",
 "url": "articulos/resumen-ia-google-maps-negocio.html"
+},
+{
+"title": "Dejar que la IA actúe por tu negocio: el decálogo de la AEPD antes de darle permisos",
+"desc": "Agentes de IA que responden, reservan o compran por ti: qué pide la AEPD (permisos mínimos, confirmar antes de pagar, memoria) y cómo aplicarlo en tu negocio.",
+"cat": "Legal",
+"url": "articulos/agentes-ia-negocio-reglas-aepd.html"
 }
 ]

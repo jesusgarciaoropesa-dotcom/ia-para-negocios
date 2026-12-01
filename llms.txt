@@ -72,6 +72,7 @@
 ## Legal
 
 - [Cláusulas de protección de datos con IA: DPA y contratos RGPD](https://iando.xyz/articulos/ia-clausulas-proteccion-datos.html): Cómo redactar cláusulas de protección de datos con IA: contratos DPA, cláusulas RGPD con proveedores y clientes, y herramientas de IA para compliance.
+- [Dejar que la IA actúe por tu negocio: el decálogo de la AEPD antes de darle permisos](https://iando.xyz/articulos/agentes-ia-negocio-reglas-aepd.html): Agentes de IA que responden, reservan o compran por ti: qué pide la AEPD (permisos mínimos, confirmar antes de pagar, memoria) y cómo aplicarlo en tu negocio.
 - [Derechos de autor y contenido generado por IA: qué debes saber](https://iando.xyz/articulos/derechos-autor-contenido-ia.html): Guía sobre derechos de autor del contenido generado por IA: quién es el autor, qué protección tiene, cómo usarlo comercialmente y qué dice la ley española.
 - [El fraude del "CEO deepfake" en videollamada: cómo protegerte](https://iando.xyz/articulos/deepfake-videollamada-fraude-ceo.html): Casos reales verificados de fraude por videollamada con deepfake (Arup, Singapur), señales para detectarlo en directo, y el protocolo de verificación que toda empresa necesita antes de autorizar una transferencia.
 - [Estafas con voz clonada por IA: cómo proteger a tu empresa](https://iando.xyz/articulos/estafas-voz-clonada-ia.html): Cómo funciona el fraude del falso jefe o falso proveedor con voz clonada por IA, casos reales en España, y los protocolos que recomienda INCIBE para protegerte.
