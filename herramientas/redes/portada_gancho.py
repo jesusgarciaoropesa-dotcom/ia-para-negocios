@@ -3,12 +3,12 @@ Portada «gancho» para reels de servicios (aprobada por Jesús el 1-12-2026: «
 
 Fondo oscuro, etiqueta del sector arriba, titular grande con la palabra clave en amarillo y un móvil con
 mensajes de WhatsApp sin contestar + globo rojo. Todo cabe en el recorte 3:4 de la cuadrícula del perfil.
-Además, el reel EMPIEZA con esta imagen durante 1 segundo (antes de la primera escena), para que quien la ve
+Además, el reel EMPIEZA con esta imagen durante medio segundo (antes de la primera escena), para que quien la ve
 en el feed y entra encuentre lo mismo que le hizo parar.
 
 Uso:
   python3 herramientas/redes/portada_gancho.py <portada.json> <reel.mp4>
-     → crea <reel>-portada.jpg y sustituye <reel>.mp4 por la versión que empieza con la portada (1 s)
+     → crea <reel>-portada.jpg y sustituye <reel>.mp4 por la versión que empieza con la portada (0,5 s)
   python3 herramientas/redes/portada_gancho.py <portada.json> --solo-imagen salida.jpg
 
 portada.json:
@@ -68,7 +68,7 @@ def imagen(c, salida):
     pathlib.Path(ruta).unlink()
 
 
-def anteponer(jpg, reel, segundos=1.0):
+def anteponer(jpg, reel, segundos=0.5):
     """Sustituye el reel por uno que empieza con la portada fija (con silencio) y sigue igual."""
     tmp = reel.with_suffix(".tmp.mp4")
     fps = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=r_frame_rate",

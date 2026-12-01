@@ -1,16 +1,141 @@
-{"slug": "chat-fisio", "_nota": "Estilo «móvil» (reel_movil.py) pedido por Jesús el 1-12-2026; sustituye al chat-fisio claro con la MISMA voz. Clínica, pacientes y mensajes inventados. El recordatorio sale como correo (así funciona el servicio).", "palabra": "YO", "musica": "animada",
+{
+ "slug": "chat-fisio",
+ "_nota": "Estilo «móvil» (reel_movil.py) pedido por Jesús el 1-12-2026; sustituye al chat-fisio claro con la MISMA voz. Clínica, pacientes y mensajes inventados. El recordatorio sale como correo (así funciona el servicio). Escenas de la web: capturas reales de demos/fisio-ejemplo (Tufisio) con la base de datos simulada.",
+ "palabra": "YO",
+ "musica": "animada",
  "escenas": [
-  {"voz": "Estás en plena sesión… y el móvil no para.", "titulo": "Estás en plena sesión… y el **móvil** no para", "tipo": "notis", "hora": "17:42",
-   "notis": [["Javier", "¿Tenéis cita esta semana?"], ["Ana", "¿Y el jueves por la tarde?"], ["Javier", "¿Hola?"], ["Lucía", "¿Atendéis contracturas?"]]},
-  {"voz": "Te escriben para pedir cita.", "titulo": "Te escriben para pedir **cita**", "tipo": "whatsapp", "contacto": "Javier",
-   "mensajes": [{"de": "el", "texto": "Hola, ¿tienes hueco esta semana? Me ha vuelto el dolor de espalda", "hora": "17:10"}, {"de": "el", "texto": "¿Hola?", "hora": "17:31"}]},
-  {"voz": "No contestas a tiempo… y reserva en otro sitio.", "titulo": "No contestas… y reserva en **otro sitio**", "tipo": "whatsapp", "contacto": "Javier", "desde": 2, "sello": "PACIENTE PERDIDO",
-   "mensajes": [{"de": "el", "texto": "Hola, ¿tienes hueco esta semana? Me ha vuelto el dolor de espalda", "hora": "17:10"}, {"de": "el", "texto": "¿Hola?", "hora": "17:31"}, {"de": "el", "texto": "Vale, ya he pedido en otra clínica. Gracias", "hora": "17:46"}]},
-  {"voz": "Con tu web de citas, elige el servicio, el día y la hora. Sola.", "titulo": "Con tu web de citas, **reserva solo**", "tipo": "web", "negocio": "Fisio Ejemplo", "color": "#2e7d6b",
-   "servicio": "Sesión de fisioterapia · 50 min", "dia": "Jueves 10", "horas": ["10:00", "12:30", "16:00", "17:00", "18:00", "19:00"], "elegida": "17:00"},
-  {"voz": "Tú sigues trabajando. Y te llega el aviso.", "titulo": "Tú sigues trabajando… y te llega el **aviso**", "tipo": "aviso", "hora": "17:52",
-   "app": "Fisio Ejemplo · Nueva cita", "texto": "Javier · Sesión de fisio · jueves 10 a las 17:00", "icono": "📅"},
-  {"voz": "El día antes le llega su recordatorio. Sin llamadas.", "titulo": "El día antes, su **recordatorio**", "tipo": "aviso", "hora": "10:00", "fecha": "miércoles, 9 de diciembre",
-   "app": "Correo · Fisio Ejemplo", "texto": "Recordatorio: tu cita es mañana jueves a las 17:00", "icono": "✉️", "color": "#3b82f6"},
-  {"voz": "Comenta YO y te preparo la de tu clínica, con tu nombre.", "titulo": "¿Quieres la de tu **clínica**?", "tipo": "cierre", "abajo": "y te preparo la de tu clínica,<br>con tu nombre"}
- ]}
+  {
+   "voz": "Estás en plena sesión… y el móvil no para.",
+   "titulo": "Estás en plena sesión… y el **móvil** no para",
+   "tipo": "notis",
+   "hora": "17:42",
+   "notis": [
+    [
+     "Javier",
+     "¿Tenéis cita esta semana?"
+    ],
+    [
+     "Ana",
+     "¿Y el jueves por la tarde?"
+    ],
+    [
+     "Javier",
+     "¿Hola?"
+    ],
+    [
+     "Lucía",
+     "¿Atendéis contracturas?"
+    ]
+   ]
+  },
+  {
+   "voz": "Te escriben para pedir cita.",
+   "titulo": "Te escriben para pedir **cita**",
+   "tipo": "whatsapp",
+   "contacto": "Javier",
+   "mensajes": [
+    {
+     "de": "el",
+     "texto": "Hola, ¿tienes hueco esta semana? Me ha vuelto el dolor de espalda",
+     "hora": "17:10"
+    },
+    {
+     "de": "el",
+     "texto": "¿Hola?",
+     "hora": "17:31"
+    }
+   ]
+  },
+  {
+   "voz": "No contestas a tiempo… y reserva en otro sitio.",
+   "titulo": "No contestas… y reserva en **otro sitio**",
+   "tipo": "whatsapp",
+   "contacto": "Javier",
+   "desde": 2,
+   "sello": "PACIENTE PERDIDO",
+   "mensajes": [
+    {
+     "de": "el",
+     "texto": "Hola, ¿tienes hueco esta semana? Me ha vuelto el dolor de espalda",
+     "hora": "17:10"
+    },
+    {
+     "de": "el",
+     "texto": "¿Hola?",
+     "hora": "17:31"
+    },
+    {
+     "de": "el",
+     "texto": "Vale, ya he pedido en otra clínica. Gracias",
+     "hora": "17:46"
+    }
+   ]
+  },
+  {
+   "voz": "Con tu web de citas, tu paciente elige el tratamiento, el día y la hora.",
+   "titulo": "Con tu web de citas, **elige solo**",
+   "tipo": "capturas",
+   "imagenes": [
+    "cap-fisio/1.png",
+    "cap-fisio/2.png",
+    "cap-fisio/3.png"
+   ],
+   "toques": [
+    [
+     378,
+     867
+    ],
+    [
+     378,
+     579
+    ],
+    [
+     473,
+     831
+    ]
+   ]
+  },
+  {
+   "voz": "Y reserva solo, a cualquier hora.",
+   "titulo": "Y reserva **a cualquier hora**",
+   "tipo": "capturas",
+   "imagenes": [
+    "cap-fisio/4.png",
+    "cap-fisio/5.png"
+   ],
+   "toques": [
+    [
+     473,
+     1104
+    ],
+    null
+   ]
+  },
+  {
+   "voz": "Tú sigues trabajando. Y te llega el aviso.",
+   "titulo": "Tú sigues trabajando… y te llega el **aviso**",
+   "tipo": "aviso",
+   "hora": "17:52",
+   "app": "Tufisio · Nueva cita",
+   "texto": "Javier · Sesión de fisioterapia · jueves 3 a las 17:00",
+   "icono": "📅"
+  },
+  {
+   "voz": "El día antes le llega su recordatorio. Sin llamadas.",
+   "titulo": "El día antes, su **recordatorio**",
+   "tipo": "aviso",
+   "hora": "10:00",
+   "fecha": "miércoles, 2 de diciembre",
+   "app": "Correo · Tufisio",
+   "texto": "Recordatorio: tu cita es mañana jueves a las 17:00",
+   "icono": "✉️",
+   "color": "#3b82f6"
+  },
+  {
+   "voz": "Comenta YO y te preparo la de tu clínica, con tu nombre.",
+   "titulo": "¿Quieres la de tu **clínica**?",
+   "tipo": "cierre",
+   "abajo": "y te preparo la de tu clínica,<br>con tu nombre"
+  }
+ ]
+}

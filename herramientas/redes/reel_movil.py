@@ -14,6 +14,8 @@ Escenas ("tipo"), todas con "voz" y "titulo" (con **palabra** en amarillo):
                "sello": "PACIENTE PERDIDO"}   desde = cuántos mensajes están ya al empezar; el resto entra con «escribiendo…»
   web         {"negocio": "Fisio Ejemplo", "color": "#2e7d6b", "servicio": "...", "dia": "Jueves 10",
                "horas": ["10:00", ...], "elegida": "17:00", "ok": "Cita confirmada"}   se elige la hora, se pulsa y se confirma
+  capturas    {"imagenes": ["cap-fisio/1.png", ...], "toques": [[x, y] | null, ...]}   capturas REALES (756x1156, ruta relativa a la
+               config) que se suceden dentro del móvil; cada una termina con un toque del dedo en (x, y) en píxeles de la imagen
   aviso       {"hora": "17:05", "app": "Fisio Ejemplo · Nueva cita", "texto": "...", "icono": "📅", "color": "#2e7d6b"}
   cierre      {"pregunta": "¿Quieres la de tu clínica?", "abajo": "y te preparo una demo<br>con tu nombre"}
 Negocios, nombres y mensajes, siempre inventados (negocio de ejemplo).
@@ -132,7 +134,14 @@ def esc_cierre(s):
             f'<b style="margin-left:auto;color:#3b82f6;font-size:36px">Publicar</b></div><div class="marca">iando.xyz</div>')
 
 
-TIPOS = {"notis": esc_notis, "whatsapp": esc_whatsapp, "web": esc_web, "aviso": esc_aviso, "cierre": esc_cierre}
+def esc_capturas(s):
+    base = pathlib.Path(s["_base"])
+    imgs = "".join(f'<img class="capi" src="file://{(base / i).resolve()}" style="position:absolute;inset:0;width:100%;height:100%;opacity:0">' for i in s["imagenes"])
+    return (f'<div class="phone" data-caps=\'{json.dumps(s.get("toques", []))}\' style="background:#fff">{imgs}</div>'
+            f'<div class="dedo" data-dedo="1"></div>')
+
+
+TIPOS = {"capturas": esc_capturas, "notis": esc_notis, "whatsapp": esc_whatsapp, "web": esc_web, "aviso": esc_aviso, "cierre": esc_cierre}
 
 JS = r"""
 const E=[...document.querySelectorAll('.esc')];
@@ -159,6 +168,11 @@ window.render=function(t){
     dd.style.opacity=o; dd.style.left=(x-45)+'px'; dd.style.top=(y-45)+'px';
     const sel=p>=t1; h.style.background=sel?col:''; h.style.color=sel?'#fff':''; h.style.fontWeight=sel?800:''; h.style.borderColor=sel?col:'';
     btn.style.transform=(p>=t3&&p<t4)?'scale(.96)':''; const q=ease((p-+ok.dataset.ok)*d.dur/0.3); ok.style.opacity=q; ok.querySelector('.c').style.transform=`scale(${0.5+0.5*q})`;}
+  const cp=el.querySelector('[data-caps]'); if(cp){const T=JSON.parse(cp.dataset.caps), im=[...cp.querySelectorAll('.capi')], n=im.length, dd=el.querySelector('.dedo');
+    const seg=Math.min(n-1,Math.floor(Math.max(0,p)*n)), f=Math.max(0,p)*n-seg; im.forEach((x,i)=>x.style.opacity=i===seg?1:(i===seg-1&&f<0.08?1-f/0.08:0));
+    const tp=T[seg]; const r=cp.getBoundingClientRect(), k=r.width/756;
+    if(tp&&f>0.45){const q=ease((f-0.45)/0.25); dd.style.opacity=f<0.95?1:0; dd.style.left=(r.left+tp[0]*k-45)+'px'; dd.style.top=(r.top+tp[1]*k-45+(1-q)*160)+'px';
+      dd.style.transform=(f>0.78&&f<0.92)?'scale(.8)':'scale(1)';} else dd.style.opacity=0;}
   el.querySelectorAll('[data-baja]').forEach(n=>{const q=ease((p-+n.dataset.baja)*d.dur/0.4); n.style.opacity=q; n.style.transform=`translateY(${(1-q)*-160}px)`;});
   el.querySelectorAll('[data-pop]').forEach(n=>{const q=ease((p-+n.dataset.pop)*d.dur/0.35); n.style.transform=`scale(${0.6+0.4*q+0.04*Math.sin(Math.max(0,loc-0.4)*6)})`; n.style.opacity=q;});
   el.querySelectorAll('[data-teclea]').forEach(n=>{const [w,s0]=n.dataset.teclea.split('|'); const c=Math.floor(Math.max(0,(p-+s0)*d.dur/0.25)); n.textContent=w.slice(0,Math.min(w.length,c))+((Math.floor(loc*2)%2)?'|':' ');});
@@ -167,6 +181,9 @@ window.render=function(t){
 
 
 def pagina(cfg, datos):
+    base = pathlib.Path(cfg.get("_ruta", ".")).parent
+    for s in cfg["escenas"]:
+        s["_base"] = str(base)
     escenas = "".join(f'<div class="esc">{titulo(s["titulo"])}{TIPOS[s["tipo"]](s)}</div>' for s in cfg["escenas"])
     return (f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>{escenas}'
             f'<script>window.D={json.dumps(datos)};{JS}</script></body></html>')
