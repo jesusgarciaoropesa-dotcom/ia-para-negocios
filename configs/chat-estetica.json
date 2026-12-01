@@ -1,0 +1,85 @@
+{
+ "slug": "chat-estetica",
+ "_nota": "Formato chat (prueba de Jesús, 1-12-2026) · clínica de estética. Negocio y clientes inventados; sin cifras.",
+ "palabra": "YO",
+ "musica": "animada",
+ "tema": "color",
+ "escenas": [
+  {
+   "tipo": "frase",
+   "texto": "Cabina ocupada",
+   "sub": "y el móvil **no para**",
+   "voz": "Estás en cabina con una clienta… y el móvil no para.",
+   "clave": "móvil"
+  },
+  {
+   "voz": "Te escriben para pedir cita.",
+   "clave": "cita",
+   "tipo": "chat",
+   "nombre": "Clienta",
+   "inicial": "C",
+   "color": "#25d366",
+   "mensajes": [
+    {
+     "de": "yo",
+     "texto": "¿Tenéis cita para una limpieza facial antes de Navidad?"
+    },
+    {
+     "de": "yo",
+     "texto": "¿Hola?"
+    }
+   ]
+  },
+  {
+   "voz": "No contestas a tiempo… y reserva en otro sitio.",
+   "clave": "otro",
+   "tipo": "frase",
+   "texto": "Reserva en otro sitio",
+   "sub": "porque **nadie contestó**"
+  },
+  {
+   "voz": "Con tu web de citas, elige el servicio, el día y la hora. Sola.",
+   "clave": "Sola",
+   "tipo": "pasos",
+   "pasos": [
+    "Elige el servicio",
+    "Elige día y hora",
+    "Cita confirmada"
+   ]
+  },
+  {
+   "voz": "Tú sigues trabajando. Y te llega el aviso.",
+   "clave": "aviso",
+   "tipo": "aviso",
+   "app": "Tu centro · Nueva cita",
+   "texto": "Limpieza facial · viernes a las 12:00"
+  },
+  {
+   "voz": "El día antes le llega su recordatorio. Sin llamadas.",
+   "clave": "recordatorio",
+   "tipo": "chat",
+   "nombre": "Tu centro",
+   "inicial": "C",
+   "color": "#2f6fdb",
+   "mensajes": [
+    {
+     "de": "ia",
+     "texto": "Te recordamos tu cita de mañana. ¿Nos confirmas?"
+    },
+    {
+     "de": "yo",
+     "texto": "Confirmado 👍"
+    }
+   ]
+  },
+  {
+   "voz": "Comenta YO y te preparo la de tu centro, con tu nombre.",
+   "clave": "YO",
+   "tipo": "cierre",
+   "arriba": "Comenta",
+   "palabra": "YO",
+   "abajo": "y te preparo **la de tu centro**",
+   "caja": true
+  }
+ ]
+}

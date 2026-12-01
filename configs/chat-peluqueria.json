@@ -1,0 +1,90 @@
+{
+ "slug": "chat-peluqueria",
+ "_nota": "Formato chat (prueba de Jesús, 1-12-2026) · peluquería. Negocio y clientes inventados; sin cifras.",
+ "palabra": "YO",
+ "musica": "animada",
+ "tema": "color",
+ "escenas": [
+  {
+   "tipo": "dibujo",
+   "dibujo": "peluqueria",
+   "vibrar": true,
+   "globo": {
+    "titulo": "WhatsApp",
+    "texto": "3 mensajes nuevos",
+    "color": "#25d366"
+   },
+   "voz": "Estás con las tijeras en la mano… y el móvil no para.",
+   "clave": "móvil"
+  },
+  {
+   "voz": "Te escriben para pedir cita.",
+   "clave": "cita",
+   "tipo": "chat",
+   "nombre": "Clienta",
+   "inicial": "C",
+   "color": "#25d366",
+   "mensajes": [
+    {
+     "de": "yo",
+     "texto": "¿Tienes hueco el sábado para corte y color?"
+    },
+    {
+     "de": "yo",
+     "texto": "¿Hola?"
+    }
+   ]
+  },
+  {
+   "voz": "No contestas a tiempo… y reserva en otro sitio.",
+   "clave": "otro",
+   "tipo": "frase",
+   "texto": "Reserva en otro sitio",
+   "sub": "porque **nadie contestó**"
+  },
+  {
+   "voz": "Con tu web de citas, elige el servicio, el día y la hora. Sola.",
+   "clave": "Sola",
+   "tipo": "pasos",
+   "pasos": [
+    "Elige el servicio",
+    "Elige día y hora",
+    "Cita confirmada"
+   ]
+  },
+  {
+   "voz": "Tú sigues trabajando. Y te llega el aviso.",
+   "clave": "aviso",
+   "tipo": "aviso",
+   "app": "Tu peluquería · Nueva cita",
+   "texto": "Corte y color · sábado a las 11:00"
+  },
+  {
+   "voz": "El día antes le llega su recordatorio. Sin llamadas.",
+   "clave": "recordatorio",
+   "tipo": "chat",
+   "nombre": "Tu peluquería",
+   "inicial": "P",
+   "color": "#2f6fdb",
+   "mensajes": [
+    {
+     "de": "ia",
+     "texto": "Te recordamos tu cita de mañana. ¿Nos confirmas?"
+    },
+    {
+     "de": "yo",
+     "texto": "Confirmado 👍"
+    }
+   ]
+  },
+  {
+   "voz": "Comenta YO y te preparo la de tu peluquería, con tu nombre.",
+   "clave": "YO",
+   "tipo": "cierre",
+   "arriba": "Comenta",
+   "palabra": "YO",
+   "abajo": "y te preparo **la de tu peluquería**",
+   "caja": true
+  }
+ ]
+}

@@ -1,0 +1,85 @@
+{
+ "slug": "chat-fisio",
+ "_nota": "Formato chat (prueba de Jesús, 1-12-2026) · clínica de fisioterapia. Negocio y clientes inventados; sin cifras.",
+ "palabra": "YO",
+ "musica": "animada",
+ "tema": "color",
+ "escenas": [
+  {
+   "tipo": "frase",
+   "texto": "Tienes las manos ocupadas",
+   "sub": "y el móvil **no para**",
+   "voz": "Estás en plena sesión… y el móvil no para.",
+   "clave": "móvil"
+  },
+  {
+   "voz": "Te escriben para pedir cita.",
+   "clave": "cita",
+   "tipo": "chat",
+   "nombre": "Paciente",
+   "inicial": "P",
+   "color": "#25d366",
+   "mensajes": [
+    {
+     "de": "yo",
+     "texto": "Hola, ¿tienes hueco esta semana? Me ha vuelto el dolor de espalda"
+    },
+    {
+     "de": "yo",
+     "texto": "¿Hola?"
+    }
+   ]
+  },
+  {
+   "voz": "No contestas a tiempo… y reserva en otro sitio.",
+   "clave": "otro",
+   "tipo": "frase",
+   "texto": "Reserva en otro sitio",
+   "sub": "porque **nadie contestó**"
+  },
+  {
+   "voz": "Con tu web de citas, elige el servicio, el día y la hora. Sola.",
+   "clave": "Sola",
+   "tipo": "pasos",
+   "pasos": [
+    "Elige el servicio",
+    "Elige día y hora",
+    "Cita confirmada"
+   ]
+  },
+  {
+   "voz": "Tú sigues trabajando. Y te llega el aviso.",
+   "clave": "aviso",
+   "tipo": "aviso",
+   "app": "Tu clínica · Nueva cita",
+   "texto": "Sesión de fisio · miércoles a las 17:00"
+  },
+  {
+   "voz": "El día antes le llega su recordatorio. Sin llamadas.",
+   "clave": "recordatorio",
+   "tipo": "chat",
+   "nombre": "Tu clínica",
+   "inicial": "C",
+   "color": "#2f6fdb",
+   "mensajes": [
+    {
+     "de": "ia",
+     "texto": "Te recordamos tu cita de mañana. ¿Nos confirmas?"
+    },
+    {
+     "de": "yo",
+     "texto": "Confirmado 👍"
+    }
+   ]
+  },
+  {
+   "voz": "Comenta YO y te preparo la de tu clínica, con tu nombre.",
+   "clave": "YO",
+   "tipo": "cierre",
+   "arriba": "Comenta",
+   "palabra": "YO",
+   "abajo": "y te preparo **la de tu clínica**",
+   "caja": true
+  }
+ ]
+}
