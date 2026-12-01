@@ -1,0 +1,142 @@
+{
+ "slug": "chat-estetica",
+ "_nota": "Estilo «móvil» (reel_movil.py), 1-12-2026. Negocio, clientes y mensajes inventados; capturas reales de la demo del sector con la base de datos simulada. Recordatorio por correo (así funciona el servicio).",
+ "palabra": "YO",
+ "musica": "animada",
+ "escenas": [
+  {
+   "voz": "Estás con una clienta en la camilla… y el móvil no para.",
+   "titulo": "Con una clienta en la camilla… y el **móvil** no para",
+   "tipo": "notis",
+   "hora": "17:42",
+   "notis": [
+    [
+     "Carmen",
+     "¿Lifting de pestañas esta semana?"
+    ],
+    [
+     "Elena",
+     "¿Precio de la depilación?"
+    ],
+    [
+     "Carmen",
+     "¿Hola?"
+    ],
+    [
+     "Paula",
+     "¿Diseño de cejas el viernes?"
+    ]
+   ]
+  },
+  {
+   "voz": "Te escriben para pedir cita.",
+   "titulo": "Te escriben para pedir **cita**",
+   "tipo": "whatsapp",
+   "contacto": "Carmen",
+   "mensajes": [
+    {
+     "de": "el",
+     "texto": "Hola, ¿tenéis hueco para un lifting de pestañas esta semana?",
+     "hora": "17:10"
+    },
+    {
+     "de": "el",
+     "texto": "¿Hola?",
+     "hora": "17:31"
+    }
+   ]
+  },
+  {
+   "voz": "No contestas a tiempo… y reserva en otro centro.",
+   "titulo": "No contestas… y reserva en **otro centro**",
+   "tipo": "whatsapp",
+   "contacto": "Carmen",
+   "desde": 2,
+   "sello": "CLIENTA PERDIDA",
+   "mensajes": [
+    {
+     "de": "el",
+     "texto": "Hola, ¿tenéis hueco para un lifting de pestañas esta semana?",
+     "hora": "17:10"
+    },
+    {
+     "de": "el",
+     "texto": "¿Hola?",
+     "hora": "17:31"
+    },
+    {
+     "de": "el",
+     "texto": "Vale, ya he reservado en otro centro. Gracias",
+     "hora": "17:46"
+    }
+   ]
+  },
+  {
+   "voz": "Con tu web de citas, tu clienta elige el servicio, el día y la hora.",
+   "titulo": "Con tu web de citas, **elige sola**",
+   "tipo": "capturas",
+   "imagenes": [
+    "cap-estetica/1.png",
+    "cap-estetica/2.png",
+    "cap-estetica/3.png"
+   ],
+   "toques": [
+    [
+     378,
+     831
+    ],
+    [
+     378,
+     542
+    ],
+    [
+     473,
+     794
+    ]
+   ]
+  },
+  {
+   "voz": "Y reserva sola, a cualquier hora.",
+   "titulo": "Y reserva **a cualquier hora**",
+   "tipo": "capturas",
+   "imagenes": [
+    "cap-estetica/4.png",
+    "cap-estetica/5.png"
+   ],
+   "toques": [
+    [
+     473,
+     1104
+    ],
+    null
+   ]
+  },
+  {
+   "voz": "Tú sigues trabajando. Y te llega el aviso.",
+   "titulo": "Tú sigues trabajando… y te llega el **aviso**",
+   "tipo": "aviso",
+   "hora": "17:52",
+   "app": "Tu estudio · Nueva cita",
+   "texto": "Carmen · Lifting de pestañas · jueves 3 a las 17:00",
+   "icono": "📅",
+   "color": "#b0285a"
+  },
+  {
+   "voz": "El día antes le llega su recordatorio. Sin llamadas.",
+   "titulo": "El día antes, su **recordatorio**",
+   "tipo": "aviso",
+   "hora": "10:00",
+   "fecha": "miércoles, 2 de diciembre",
+   "app": "Correo · Tu estudio",
+   "texto": "Recordatorio: tu cita es mañana jueves a las 17:00",
+   "icono": "✉️",
+   "color": "#3b82f6"
+  },
+  {
+   "voz": "Comenta YO y te preparo la de tu centro, con tu nombre.",
+   "titulo": "¿Quieres la de tu **centro**?",
+   "tipo": "cierre",
+   "abajo": "y te preparo la de tu centro,<br>con tu nombre"
+  }
+ ]
+}

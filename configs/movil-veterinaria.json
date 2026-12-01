@@ -1,0 +1,142 @@
+{
+ "slug": "chat-veterinaria",
+ "_nota": "Estilo «móvil» (reel_movil.py), 1-12-2026. Negocio, clientes y mensajes inventados; capturas reales de la demo del sector con la base de datos simulada. Recordatorio por correo (así funciona el servicio).",
+ "palabra": "YO",
+ "musica": "animada",
+ "escenas": [
+  {
+   "voz": "Estás con un perro en la camilla… y el móvil no para.",
+   "titulo": "Con un perro en la camilla… y el **móvil** no para",
+   "tipo": "notis",
+   "hora": "17:42",
+   "notis": [
+    [
+     "Rosa",
+     "¿Cita para vacunar a Toby?"
+    ],
+    [
+     "Pedro",
+     "¿Abrís el sábado?"
+    ],
+    [
+     "Rosa",
+     "¿Hola?"
+    ],
+    [
+     "Luis",
+     "¿Hacéis peluquería canina?"
+    ]
+   ]
+  },
+  {
+   "voz": "Te escriben para pedir cita.",
+   "titulo": "Te escriben para pedir **cita**",
+   "tipo": "whatsapp",
+   "contacto": "Rosa",
+   "mensajes": [
+    {
+     "de": "el",
+     "texto": "Hola, ¿tenéis hueco para vacunar a Toby esta semana?",
+     "hora": "17:10"
+    },
+    {
+     "de": "el",
+     "texto": "¿Hola?",
+     "hora": "17:31"
+    }
+   ]
+  },
+  {
+   "voz": "No contestas a tiempo… y reserva en otra clínica.",
+   "titulo": "No contestas… y reserva en **otra clínica**",
+   "tipo": "whatsapp",
+   "contacto": "Rosa",
+   "desde": 2,
+   "sello": "CLIENTE PERDIDO",
+   "mensajes": [
+    {
+     "de": "el",
+     "texto": "Hola, ¿tenéis hueco para vacunar a Toby esta semana?",
+     "hora": "17:10"
+    },
+    {
+     "de": "el",
+     "texto": "¿Hola?",
+     "hora": "17:31"
+    },
+    {
+     "de": "el",
+     "texto": "Vale, ya he pedido en otra clínica. Gracias",
+     "hora": "17:46"
+    }
+   ]
+  },
+  {
+   "voz": "Con tu web de citas, tu cliente elige el servicio, el día y la hora.",
+   "titulo": "Con tu web de citas, **elige solo**",
+   "tipo": "capturas",
+   "imagenes": [
+    "cap-veterinaria/1.png",
+    "cap-veterinaria/2.png",
+    "cap-veterinaria/3.png"
+   ],
+   "toques": [
+    [
+     378,
+     832
+    ],
+    [
+     378,
+     544
+    ],
+    [
+     473,
+     796
+    ]
+   ]
+  },
+  {
+   "voz": "Y reserva solo, a cualquier hora.",
+   "titulo": "Y reserva **a cualquier hora**",
+   "tipo": "capturas",
+   "imagenes": [
+    "cap-veterinaria/4.png",
+    "cap-veterinaria/5.png"
+   ],
+   "toques": [
+    [
+     473,
+     1104
+    ],
+    null
+   ]
+  },
+  {
+   "voz": "Tú sigues trabajando. Y te llega el aviso.",
+   "titulo": "Tú sigues trabajando… y te llega el **aviso**",
+   "tipo": "aviso",
+   "hora": "17:52",
+   "app": "Tu clínica · Nueva cita",
+   "texto": "Rosa · Vacunación · jueves 3 a las 17:00",
+   "icono": "📅",
+   "color": "#1f7a6c"
+  },
+  {
+   "voz": "El día antes le llega su recordatorio. Sin llamadas.",
+   "titulo": "El día antes, su **recordatorio**",
+   "tipo": "aviso",
+   "hora": "10:00",
+   "fecha": "miércoles, 2 de diciembre",
+   "app": "Correo · Tu clínica",
+   "texto": "Recordatorio: tu cita es mañana jueves a las 17:00",
+   "icono": "✉️",
+   "color": "#3b82f6"
+  },
+  {
+   "voz": "Comenta YO y te preparo la de tu clínica, con tu nombre.",
+   "titulo": "¿Quieres la de tu **clínica**?",
+   "tipo": "cierre",
+   "abajo": "y te preparo la de tu clínica,<br>con tu nombre"
+  }
+ ]
+}
