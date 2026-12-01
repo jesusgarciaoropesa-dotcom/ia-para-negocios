@@ -1,0 +1,434 @@
+{
+ "slug": "servicio-movil-dental",
+ "demo": "dental-ejemplo",
+ "musica": "suave",
+ "palabra": "YO",
+ "colores": {
+  "arriba": "#e8f3f7",
+  "abajo": "#c7e0ea",
+  "tinta": "#0b2233",
+  "acento": "#0a6587",
+  "marcador": "#ffd84d"
+ },
+ "pasos": [
+  {
+   "titulo": "Tu web",
+   "frase": "Te encuentran desde el móvil",
+   "clave": "móvil",
+   "chips": [
+    "Hecha para el móvil",
+    "Abierta 24 horas"
+   ],
+   "voz": "¿Suena el teléfono mientras atiendes a un paciente? Así pide cita desde tu web, sin llamarte."
+  },
+  {
+   "titulo": "Citas online",
+   "frase": "Piden cita solos, sin llamarte",
+   "clave": "solos",
+   "chips": [
+    "Sin llamadas",
+    "Elige día y hora"
+   ],
+   "voz": "Elige qué cita necesita, el día y una hora libre. Y la pide solo, a cualquier hora."
+  },
+  {
+   "titulo": "Tu panel privado",
+   "frase": "Todas tus citas en un sitio",
+   "clave": "citas",
+   "chips": [
+    "Confirmas con un toque",
+    "Desde tu móvil"
+   ],
+   "voz": "Tú la ves en tu panel privado y la confirmas con un toque."
+  },
+  {
+   "titulo": "Recordatorio",
+   "frase": "Solo el día y la hora",
+   "clave": "día",
+   "chips": [
+    "Mensaje ya escrito",
+    "Sin datos de salud"
+   ],
+   "voz": "Y el recordatorio ya va escrito, y solo dice el día y la hora."
+  }
+ ],
+ "sectores": [
+  "Clínicas dentales",
+  "Fisios",
+  "Peluquerías",
+  "Talleres",
+  "Restaurantes",
+  "Uñas y estética",
+  "Gimnasios",
+  "Autoescuelas"
+ ],
+ "mocks": {
+  "servicios": [
+   {
+    "id": "s1",
+    "nombre": "Primera visita y revisión",
+    "duracion_minutos": 30
+   },
+   {
+    "id": "s2",
+    "nombre": "Limpieza dental",
+    "duracion_minutos": 45
+   },
+   {
+    "id": "s3",
+    "nombre": "Urgencia dental",
+    "duracion_minutos": 30
+   },
+   {
+    "id": "s4",
+    "nombre": "Blanqueamiento (valoración)",
+    "duracion_minutos": 30
+   },
+   {
+    "id": "s5",
+    "nombre": "Ortodoncia invisible (valoración)",
+    "duracion_minutos": 30
+   }
+  ],
+  "huecos": [
+   "10:00",
+   "10:30",
+   "11:00",
+   "17:00",
+   "17:30",
+   "18:00"
+  ],
+  "tablas": {
+   "negocios": [
+    {
+     "id": "demo",
+     "nombre": "Tu clínica dental",
+     "config": {
+      "intervalo_min": 30,
+      "horario": {
+       "1": [
+        [
+         "09:00",
+         "14:00"
+        ],
+        [
+         "16:00",
+         "20:00"
+        ]
+       ],
+       "2": [
+        [
+         "09:00",
+         "14:00"
+        ],
+        [
+         "16:00",
+         "20:00"
+        ]
+       ],
+       "3": [
+        [
+         "09:00",
+         "14:00"
+        ],
+        [
+         "16:00",
+         "20:00"
+        ]
+       ],
+       "4": [
+        [
+         "09:00",
+         "14:00"
+        ],
+        [
+         "16:00",
+         "20:00"
+        ]
+       ],
+       "5": [
+        [
+         "09:00",
+         "14:00"
+        ]
+       ],
+       "6": [],
+       "7": []
+      },
+      "tema": {
+       "nombre": "Tu clínica dental",
+       "colores": {
+        "fondo": "#f1f7fa",
+        "tarjeta": "#ffffff",
+        "borde": "#cfe0e8",
+        "primario": "#0a6587",
+        "oscuro": "#0b2233"
+       },
+       "fuentes": {
+        "titulos": "Plus Jakarta Sans:wght@700;800",
+        "texto": "Manrope:wght@400;600;700"
+       }
+      },
+      "sanitario": true
+     }
+    }
+   ],
+   "servicios": [
+    {
+     "id": "s1",
+     "negocio_id": "demo",
+     "nombre": "Primera visita y revisión",
+     "precio_desde": null,
+     "duracion_minutos": 30
+    },
+    {
+     "id": "s2",
+     "negocio_id": "demo",
+     "nombre": "Limpieza dental",
+     "precio_desde": null,
+     "duracion_minutos": 45
+    },
+    {
+     "id": "s3",
+     "negocio_id": "demo",
+     "nombre": "Urgencia dental",
+     "precio_desde": null,
+     "duracion_minutos": 30
+    },
+    {
+     "id": "s4",
+     "negocio_id": "demo",
+     "nombre": "Blanqueamiento (valoración)",
+     "precio_desde": null,
+     "duracion_minutos": 30
+    },
+    {
+     "id": "s5",
+     "negocio_id": "demo",
+     "nombre": "Ortodoncia invisible (valoración)",
+     "precio_desde": null,
+     "duracion_minutos": 30
+    }
+   ],
+   "clientes": [
+    {
+     "id": "c1",
+     "negocio_id": "demo",
+     "nombre": "Lucía",
+     "telefono": "600123456",
+     "email": "lucia@ejemplo.com",
+     "created_at": "2026-11-01T10:00:00"
+    },
+    {
+     "id": "c2",
+     "negocio_id": "demo",
+     "nombre": "Marcos",
+     "telefono": "600222333",
+     "email": null,
+     "created_at": "2026-10-10T10:00:00"
+    },
+    {
+     "id": "c3",
+     "negocio_id": "demo",
+     "nombre": "Elena",
+     "telefono": "600444555",
+     "email": null,
+     "created_at": "2026-09-12T10:00:00"
+    },
+    {
+     "id": "c4",
+     "negocio_id": "demo",
+     "nombre": "Andrés",
+     "telefono": "600666777",
+     "email": null,
+     "created_at": "2026-08-20T10:00:00"
+    }
+   ],
+   "reservas": [
+    {
+     "id": "r1",
+     "negocio_id": "demo",
+     "fecha": "MANANA",
+     "hora": "10:30:00",
+     "estado": "pendiente",
+     "notas": null,
+     "servicio_id": "s2",
+     "cliente_id": "c1",
+     "created_at": "2026-11-24T08:00:00",
+     "clientes": {
+      "nombre": "Lucía",
+      "telefono": "600123456",
+      "email": "lucia@ejemplo.com"
+     }
+    },
+    {
+     "id": "r2",
+     "negocio_id": "demo",
+     "fecha": "HOY",
+     "hora": "09:30:00",
+     "estado": "confirmada",
+     "notas": null,
+     "servicio_id": "s1",
+     "cliente_id": "c2",
+     "created_at": "2026-11-20T08:00:00",
+     "clientes": {
+      "nombre": "Marcos",
+      "telefono": "600222333"
+     }
+    },
+    {
+     "id": "r3",
+     "negocio_id": "demo",
+     "fecha": "HOY",
+     "hora": "11:00:00",
+     "estado": "confirmada",
+     "notas": null,
+     "servicio_id": "s2",
+     "cliente_id": "c3",
+     "created_at": "2026-11-21T08:00:00",
+     "clientes": {
+      "nombre": "Elena",
+      "telefono": "600444555"
+     }
+    },
+    {
+     "id": "r4",
+     "negocio_id": "demo",
+     "fecha": "HOY",
+     "hora": "17:00:00",
+     "estado": "confirmada",
+     "notas": null,
+     "servicio_id": "s4",
+     "cliente_id": "c4",
+     "created_at": "2026-11-22T08:00:00",
+     "clientes": {
+      "nombre": "Andrés",
+      "telefono": "600666777"
+     }
+    },
+    {
+     "id": "r5",
+     "negocio_id": "demo",
+     "fecha": "MANANA",
+     "hora": "17:30:00",
+     "estado": "confirmada",
+     "notas": null,
+     "servicio_id": "s1",
+     "cliente_id": "c3",
+     "created_at": "2026-11-22T08:00:00",
+     "clientes": {
+      "nombre": "Elena",
+      "telefono": "600444555"
+     }
+    }
+   ],
+   "dias_bloqueados": []
+  }
+ },
+ "acciones": [
+  {
+   "paso": 1
+  },
+  {
+   "esperar": 2600
+  },
+  {
+   "deslizar": "#servicios",
+   "ms": 1800
+  },
+  {
+   "esperar": 1200
+  },
+  {
+   "paso": 2
+  },
+  {
+   "tocar": "#servicios [data-serv=\"Limpieza dental\"]"
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "elegir": "#rv-fecha",
+   "valor": "{MANANA}"
+  },
+  {
+   "tocar": "#rv-sig1"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "tocar": "#rv-horas [data-h=\"10:30\"]"
+  },
+  {
+   "tocar": "#rv-sig2"
+  },
+  {
+   "escribir": "#rv-nombre",
+   "texto": "Lucía"
+  },
+  {
+   "escribir": "#rv-tel",
+   "texto": "600123456"
+  },
+  {
+   "escribir": "#rv-email",
+   "texto": "lucia@ejemplo.com"
+  },
+  {
+   "marcar": "#rv-ok"
+  },
+  {
+   "tocar": "#rv-enviar"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "paso": 3
+  },
+  {
+   "ir": "citas/index.html?n=demo"
+  },
+  {
+   "esperar": 1200
+  },
+  {
+   "tocar": "#porConfirmar button, #porConfirmar [data-id]"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "tocar": "#hojaCont [data-h=\"confirmada\"]"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "paso": 4
+  },
+  {
+   "tocar": "#tiraDias [data-f=\"{MANANA}\"]"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "tocar": "#lineaDia [data-abrir=\"r1\"]"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "whatsapp": "#hojaCont a.wa",
+   "nombre": "Lucía"
+  },
+  {
+   "esperar": 1200
+  }
+ ],
+ "voz_cierre": "Sirve para clínicas dentales, fisios y cualquier negocio con citas. Comenta YO y te preparo una demo gratis con el nombre de tu clínica.",
+ "_nota": "Reel de servicio (1-12-2026, iando-redes, ejecución extra). Demo en el móvil (modo sistema, con voz en toda la demo) de demos/dental-ejemplo (clínica inventada). Panel citas/ con tablas de mentira y config.sanitario=true: el recordatorio solo dice día y hora, sin tratamiento. Sin promesas de salud."
+}

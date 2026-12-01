@@ -1,0 +1,78 @@
+{
+ "slug": "servicio-panel-peluqueria",
+ "_nota": "Reel de servicio (1-12-2026, iando-redes, ejecución extra). Formato: el panel del negocio por dentro. Capturas reales del panel citas/ de main con datos de mentira (cap-peluqueria, hechas con montar.py --probar). Recordatorio: el correo automático de la función reservas-correos (día, hora y «¿Necesitas cambiarla o anularla? Escríbenos por WhatsApp»).",
+ "palabra": "YO",
+ "musica": "animada",
+ "tema": "color",
+ "escenas": [
+  {
+   "voz": "¿Cuántas clientas se olvidan de su cita?",
+   "clave": "olvidan",
+   "tipo": "frase",
+   "texto": "¿Cuántas se olvidan?",
+   "sub": "de su cita **en tu peluquería**"
+  },
+  {
+   "voz": "Tú con el tinte preparado… y el sillón vacío.",
+   "clave": "vacío",
+   "tipo": "dibujo",
+   "dibujo": "peluqueria",
+   "sello": "HUECO VACÍO"
+  },
+  {
+   "voz": "Mira tu panel por dentro: las citas de hoy, en tu móvil.",
+   "clave": "panel",
+   "tipo": "captura",
+   "imagen": "cap-peluqueria/panel-03.png"
+  },
+  {
+   "voz": "Cada clienta, con su servicio y su hora.",
+   "clave": "hora",
+   "tipo": "captura",
+   "imagen": "cap-peluqueria/panel-04.png"
+  },
+  {
+   "voz": "Las que reservan desde tu web te salen por confirmar.",
+   "clave": "confirmar",
+   "tipo": "captura",
+   "imagen": "cap-peluqueria/panel-05.png"
+  },
+  {
+   "voz": "Un toque, y confirmada.",
+   "clave": "toque",
+   "tipo": "captura",
+   "imagen": "cap-peluqueria/panel-06.png",
+   "sello": "CONFIRMADA",
+   "tono": "verde"
+  },
+  {
+   "voz": "Y antes de la cita, le llega un recordatorio automático.",
+   "clave": "automático",
+   "tipo": "aviso",
+   "app": "Tu peluquería · Correo",
+   "texto": "Mañana a las 10:30 te esperamos. ¿Necesitas cambiarla? Escríbenos por WhatsApp."
+  },
+  {
+   "voz": "Si no puede venir, te escribe y cambias la hora desde aquí.",
+   "clave": "cambias",
+   "tipo": "captura",
+   "imagen": "cap-peluqueria/panel-13.png"
+  },
+  {
+   "voz": "Sin llamar a nadie, una por una.",
+   "clave": "nadie",
+   "tipo": "frase",
+   "texto": "Sin llamar",
+   "sub": "a nadie, **una por una**"
+  },
+  {
+   "voz": "Comenta YO y te preparo una demo gratis con el nombre de tu peluquería.",
+   "clave": "YO",
+   "tipo": "cierre",
+   "arriba": "Comenta",
+   "palabra": "YO",
+   "abajo": "y te preparo **una demo gratis** con el nombre de tu peluquería",
+   "caja": true
+  }
+ ]
+}

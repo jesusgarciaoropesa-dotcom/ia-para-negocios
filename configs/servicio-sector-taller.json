@@ -1,0 +1,86 @@
+{
+ "slug": "servicio-sector-taller",
+ "_nota": "Reel de servicio (1-12-2026, iando-redes, ejecución extra). Serie por sector: TALLER = las llamadas para preguntar si el coche ya está listo (regla del 1-12-2026). El aviso «tu coche está listo» es una automatización a medida (servicios.html: «Automatizaciones con IA a medida… recordatorios a clientes»), no viene en la demo. Dibujos taller*.svg y capturas cap-taller (demo taller-ejemplo, datos de mentira). Sin cifras.",
+ "palabra": "YO",
+ "musica": "animada",
+ "tema": "color",
+ "escenas": [
+  {
+   "voz": "¿Cuántas veces te llaman para preguntar si el coche ya está?",
+   "clave": "llaman",
+   "tipo": "frase",
+   "texto": "¿Ya está mi coche?",
+   "sub": "la llamada **de todos los días**"
+  },
+  {
+   "voz": "Estás debajo de un coche… y suena el teléfono.",
+   "clave": "teléfono",
+   "tipo": "dibujo",
+   "dibujo": "taller-bajo-coche",
+   "vibrar": true,
+   "globo": {
+    "titulo": "Teléfono",
+    "texto": "Llamada entrante…",
+    "color": "#e0413a"
+   }
+  },
+  {
+   "voz": "Otro cliente: ¿mi coche ya está listo?",
+   "clave": "listo",
+   "tipo": "dibujo",
+   "dibujo": "taller-cliente",
+   "vibrar": true,
+   "globo": {
+    "titulo": "WhatsApp · a Tu taller",
+    "texto": "Hola, ¿mi coche ya está listo?",
+    "color": "#1f9d55",
+    "x": 440,
+    "y": 40
+   }
+  },
+  {
+   "voz": "Sueltas la llave, te limpias las manos y contestas. Otra vez.",
+   "clave": "Otra",
+   "tipo": "dibujo",
+   "dibujo": "taller-agobio",
+   "sello": "OTRA VEZ"
+  },
+  {
+   "voz": "Te montamos un aviso: tú marcas el coche como terminado.",
+   "clave": "terminado",
+   "tipo": "captura",
+   "imagen": "cap-taller/panel-movil.png"
+  },
+  {
+   "voz": "Y al cliente le llega solo: tu coche está listo.",
+   "clave": "solo",
+   "tipo": "aviso",
+   "app": "Tu taller · Aviso",
+   "texto": "Tu coche ya está listo. Puedes pasar a recogerlo cuando quieras."
+  },
+  {
+   "voz": "Tú sigues con el siguiente, sin coger el teléfono.",
+   "clave": "siguiente",
+   "tipo": "dibujo",
+   "dibujo": "taller",
+   "sello": "SIN LLAMADAS",
+   "tono": "verde"
+  },
+  {
+   "voz": "Y las citas nuevas entran solas desde tu web.",
+   "clave": "citas",
+   "tipo": "captura",
+   "imagen": "cap-taller/movil-pedir-cita.png",
+   "desplazar": true
+  },
+  {
+   "voz": "Comenta YO y te preparo una demo gratis con el nombre de tu taller.",
+   "clave": "YO",
+   "tipo": "cierre",
+   "arriba": "Comenta",
+   "palabra": "YO",
+   "abajo": "y te preparo **una demo gratis** con el nombre de tu taller",
+   "caja": true
+  }
+ ]
+}

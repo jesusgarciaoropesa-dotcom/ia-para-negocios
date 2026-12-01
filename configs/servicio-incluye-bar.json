@@ -1,0 +1,90 @@
+{
+ "slug": "servicio-incluye-bar",
+ "_nota": "Reel de servicio (1-12-2026, iando-redes, ejecución extra). Formato: qué incluye y cómo trabajamos. Precio y pasos copiados de servicios.html (main): web «Desde 350 €, precio cerrado»; citas y reservas «Presupuesto cerrado según lo que necesites»; «Cómo trabajo» en 4 pasos. servicios.html no da plazos de entrega: no se dicen. Capturas de la demo bar-ejemplo (cap-bar2 y cap-bar).",
+ "palabra": "YO",
+ "musica": "animada",
+ "tema": "color",
+ "escenas": [
+  {
+   "voz": "Tu bar cierra. Tus clientes, no.",
+   "clave": "clientes",
+   "tipo": "frase",
+   "texto": "Tu bar cierra.",
+   "sub": "Tus clientes, **no.**"
+  },
+  {
+   "voz": "A medianoche, alguien quiere mesa para el sábado.",
+   "clave": "mesa",
+   "tipo": "dibujo",
+   "dibujo": "bar-cerrado",
+   "vibrar": true,
+   "globo": {
+    "titulo": "WhatsApp · a Tu bar",
+    "texto": "¿Tenéis mesa el sábado para seis?",
+    "color": "#1f9d55",
+    "x": 440,
+    "y": 40
+   }
+  },
+  {
+   "voz": "Así trabajamos. Primero, una demo gratis con el nombre de tu bar.",
+   "clave": "gratis",
+   "tipo": "captura",
+   "imagen": "cap-bar2/web-portada.png",
+   "sello": "DEMO GRATIS",
+   "tono": "verde"
+  },
+  {
+   "voz": "Una web rápida, hecha para el móvil, con lo que ofreces.",
+   "clave": "móvil",
+   "tipo": "captura",
+   "imagen": "cap-bar2/web-carta.png"
+  },
+  {
+   "voz": "Con tu horario, cómo llegar y botón de WhatsApp.",
+   "clave": "horario",
+   "tipo": "captura",
+   "imagen": "cap-bar2/web-donde.png"
+  },
+  {
+   "voz": "La web, desde 350 euros, con precio cerrado.",
+   "clave": "cerrado",
+   "tipo": "frase",
+   "texto": "Desde 350 €",
+   "sub": "la web, **precio cerrado**"
+  },
+  {
+   "voz": "Si quieres reservas online, presupuesto cerrado según lo que necesites.",
+   "clave": "reservas",
+   "tipo": "captura",
+   "imagen": "cap-bar/movil-reserva-hora.png"
+  },
+  {
+   "voz": "Me cuentas qué necesitas, te doy precio cerrado, lo monto y te enseño a usarlo.",
+   "clave": "monto",
+   "tipo": "pasos",
+   "pasos": [
+    "Me cuentas qué necesitas",
+    "Precio cerrado, sin tecnicismos",
+    "Lo monto y te enseño",
+    "Mantenimiento opcional"
+   ]
+  },
+  {
+   "voz": "Tú no tocas nada técnico: lo usas desde el móvil.",
+   "clave": "técnico",
+   "tipo": "frase",
+   "texto": "Nada técnico",
+   "sub": "lo usas **desde el móvil**"
+  },
+  {
+   "voz": "Comenta YO y te preparo una demo gratis con el nombre de tu bar.",
+   "clave": "YO",
+   "tipo": "cierre",
+   "arriba": "Comenta",
+   "palabra": "YO",
+   "abajo": "y te preparo **una demo gratis** con el nombre de tu bar",
+   "caja": true
+  }
+ ]
+}
