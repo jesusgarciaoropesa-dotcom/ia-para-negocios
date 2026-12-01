@@ -1,0 +1,28 @@
+{
+ "etiqueta": "CLÍNICAS VETERINARIAS",
+ "titular": "Cada mensaje sin contestar es un **cliente** que se va",
+ "hora": "21:47",
+ "globo": "7",
+ "mensajes": [
+  [
+   "Rosa",
+   "¿Cita para vacunar a Toby?",
+   "21:09"
+  ],
+  [
+   "Pedro",
+   "¿Abrís el sábado?",
+   "21:26"
+  ],
+  [
+   "Rosa",
+   "¿Hola?",
+   "21:40"
+  ],
+  [
+   "Luis",
+   "Vale, llamo a otra clínica",
+   "21:46"
+  ]
+ ]
+}

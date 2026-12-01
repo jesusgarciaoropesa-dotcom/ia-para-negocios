@@ -1,0 +1,28 @@
+{
+ "etiqueta": "FISIOTERAPIA",
+ "titular": "Cada mensaje sin contestar es un **paciente** que se va",
+ "hora": "21:47",
+ "globo": "7",
+ "mensajes": [
+  [
+   "Javier",
+   "Me duele la espalda, ¿cita esta semana?",
+   "21:10"
+  ],
+  [
+   "Ana",
+   "¿Tenéis algo el jueves?",
+   "21:28"
+  ],
+  [
+   "Javier",
+   "¿Hola?",
+   "21:40"
+  ],
+  [
+   "Lucía",
+   "Vale, voy a otra clínica",
+   "21:46"
+  ]
+ ]
+}
