@@ -1,0 +1,11 @@
+window.FRASES=[[0.32,6.65,"Jueves, seis de la tarde. El centro de Carla, con la camilla vacía… y el de enfrente, con lista de espera.","vacía…"],
+[7.34,13.38,"Carla no existe, pero seguro que conoces a alguien como ella. Y se pregunta: ¿qué estoy haciendo mal?","mal?"],
+[14.02,18.75,"Ella cree que son los precios. O que le faltan ofertas. Pero rebobinemos al domingo.","rebobinemos"],
+[19.39,23.33,"Domingo por la noche. Lucía quiere un lifting de pestañas para el viernes.","Lucía"],
+[23.60,29.61,"Escribe a Carla por WhatsApp… pero Carla está cenando con su familia, y no contesta.","contesta."],
+[29.92,33.95,"En el centro de enfrente, elige día y hora en un minuto. Reservado.","Reservado."],
+[34.33,38.87,"No eran los precios. Era que no podían pedir cita cuando les venía bien.","precios."],
+[39.20,44.57,"Así que Carla monta una web de citas: sus tratamientos, sus horas libres y un botón para reservar.","web"],
+[44.94,51.63,"Ahora las citas entran solas, incluso un domingo por la noche. Y el día antes, a cada clienta le llega un recordatorio por correo.","solas,"],
+[51.97,55.22,"Y el jueves a las seis… la camilla de Carla, por fin, ocupada.","ocupada."],
+[55.64,58.09,"Comenta YO y te preparo la demo de tu centro, con tu nombre.","YO"]];

@@ -1,0 +1,261 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:I;src:url(file:///home/claude/ia-para-negocios/herramientas/redes/fuentes/inter-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:I;src:url(file:///home/claude/ia-para-negocios/herramientas/redes/fuentes/inter-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:I;src:url(file:///home/claude/ia-para-negocios/herramientas/redes/fuentes/inter-latin-400-normal.woff2);font-weight:400}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;overflow:hidden;font-family:I,sans-serif;color:#fff;position:relative;background:#2a1530}
+#vp{position:absolute;inset:0;overflow:hidden;z-index:0}
+#mundo{position:absolute;left:0;top:0;width:4300px;height:2100px;transform-origin:0 0}
+#sombra{position:absolute;left:0;right:0;top:0;height:640px;background:linear-gradient(rgba(20,6,24,.8),rgba(20,6,24,0));z-index:2}
+#cap{position:absolute;z-index:3;top:210px;left:60px;right:60px;text-align:center;font-weight:800;font-size:76px;line-height:1.12;text-shadow:0 4px 18px rgba(0,0,0,.55)}
+#cap span{display:inline-block;margin:0 9px}
+#cap .k{background:#ffd23f;color:#3a0f24;padding:0 12px;border-radius:12px;text-shadow:none}
+#hud{position:absolute;left:60px;top:1660px;display:flex;align-items:center;gap:16px;background:rgba(30,8,20,.6);border:3px solid rgba(255,255,255,.25);
+ padding:10px 26px 10px 12px;border-radius:50px;font-weight:800;font-size:40px;transform-origin:0 50%;z-index:6}
+#hud svg{width:64px;height:64px}
+#marca{position:absolute;z-index:3;bottom:60px;right:60px;font-weight:600;font-size:34px;opacity:.8;text-shadow:0 3px 12px rgba(0,0,0,.7)}
+#vhs{position:absolute;inset:0;pointer-events:none;opacity:0;z-index:4;background:repeating-linear-gradient(0deg,rgba(255,255,255,.08) 0 3px,transparent 3px 7px)}
+#rew{position:absolute;left:0;right:0;top:1180px;text-align:center;font-weight:800;font-size:110px;letter-spacing:.08em;opacity:0;z-index:6;text-shadow:0 0 30px rgba(0,0,0,.6)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:9}
+/* móvil grande */
+#movil{position:absolute;left:160px;top:560px;width:760px;height:1300px;border-radius:84px;background:#0b0b14;border:14px solid #2b2b3d;box-shadow:0 40px 120px rgba(0,0,0,.6);overflow:hidden;z-index:5;opacity:0}
+.pan{position:absolute;inset:0;display:none;color:#111}
+.pan.on{display:block}
+.g-top{background:#fff;padding:70px 36px 24px}
+.busca{border:3px solid #ddd;border-radius:50px;padding:22px 30px;font-size:34px;color:#222;display:flex;gap:16px;align-items:center}
+.res{margin:22px 36px;background:#f6f6f9;border-radius:24px;padding:26px 28px;font-size:30px;color:#222;opacity:0}
+.res b{display:block;font-size:34px;margin-bottom:6px}.res small{color:#777}
+.wa-top{background:#1f2c34;height:160px;display:flex;align-items:center;gap:22px;padding:50px 34px 0;color:#fff}
+.av{width:78px;height:78px;border-radius:50%;background:#d4458a;display:grid;place-items:center;font-weight:800;font-size:36px;color:#fff;flex:none}
+.wa-top b{font-size:36px}.wa-top small{display:block;font-size:24px;color:#8696a0;font-weight:400}
+.chat{position:absolute;top:160px;left:0;right:0;bottom:0;background:#0b141a;padding:30px 28px;display:flex;flex-direction:column;gap:20px}
+.m{align-self:flex-end;max-width:84%;font-size:36px;line-height:1.3;padding:20px 26px;border-radius:26px;background:#005c4b;color:#fff;opacity:0}
+.m small{display:block;text-align:right;font-size:22px;color:#9fd3c4;margin-top:6px}
+.web2{background:#fff;color:#1d1d2b}
+.web2 .cab{background:#5b3b8c;color:#fff;padding:80px 40px 34px}
+.horas{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:16px 36px 40px}
+.h{border:3px solid #ddd;border-radius:18px;padding:22px;text-align:center;font-size:34px}
+.btn{margin:0 36px;background:#5b3b8c;color:#fff;border-radius:24px;padding:30px;text-align:center;font-size:40px;font-weight:800}
+.ok{position:absolute;inset:0;background:rgba(255,255,255,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;opacity:0}
+.ok .c{width:200px;height:200px;border-radius:50%;background:#5b3b8c;display:grid;place-items:center;color:#fff;font-size:120px;font-weight:800}
+.ok b{font-size:54px}
+.capi{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.dedo{position:absolute;width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,.55);border:6px solid rgba(255,255,255,.95);box-shadow:0 0 0 4px rgba(0,0,0,.2);opacity:0;z-index:7}
+.noti{position:absolute;left:30px;right:30px;top:120px;background:rgba(255,255,255,.97);border-radius:30px;padding:24px 26px;display:flex;gap:18px;align-items:center;color:#111;opacity:0;z-index:3}
+.noti i{flex:none;width:70px;height:70px;border-radius:18px;display:grid;place-items:center;font-style:normal;font-size:36px}
+.noti b{display:block;font-size:28px}.noti span{font-size:30px;color:#333}
+.lock{background:linear-gradient(#2a1838,#120a1a)}
+.reloj{text-align:center;font-size:150px;font-weight:600;color:#eee;margin-top:300px}
+#fin{position:absolute;inset:0;z-index:7;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(30,8,24,.55)}
+#fin .yo{background:#ffd23f;color:#3a0f24;font-weight:800;font-size:260px;line-height:1;padding:20px 70px;border-radius:40px;margin:30px 0}
+#fin .caja{margin-top:60px;width:840px;background:#fff;border-radius:60px;padding:30px 40px;display:flex;align-items:center;gap:24px;color:#111;font-size:44px}
+</style></head><body>
+<script src="frases.js"></script><div id="vp"><svg id="mundo" viewBox="0 0 4300 2100">
+<defs><linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop id="c1" offset="0" stop-color="#ff9a7a"/><stop id="c2" offset="1" stop-color="#ffd2a0"/></linearGradient>
+<radialGradient id="luzB" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#fff3f8"/><stop offset="1" stop-color="#ffd1e6"/></radialGradient>
+<filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="4300" height="2100" fill="url(#cielo)"/>
+<rect id="noche" width="4300" height="2100" fill="#141733" opacity="0"/>
+<g id="estrellas" opacity="0"></g>
+<circle id="sol" cx="1500" cy="260" r="90" fill="#fff1c9" opacity=".9"/>
+<rect y="1700" width="4300" height="400" fill="#5a5466"/>
+<g transform="translate(0 350)">
+<rect x="0" y="1010" width="4300" height="210" fill="#6d6678"/>
+<rect x="1250" y="1010" width="500" height="210" fill="#4e4859"/>
+<g><rect x="1290" y="1100" width="80" height="14" rx="6" fill="#efe6d0"/><rect x="1460" y="1100" width="80" height="14" rx="6" fill="#efe6d0"/><rect x="1630" y="1100" width="80" height="14" rx="6" fill="#efe6d0"/></g>
+<!-- CENTRO DE CARLA -->
+<rect x="40" y="170" width="1210" height="840" fill="#e8b4c8"/>
+<rect x="40" y="170" width="1210" height="40" fill="#c98aa6"/>
+<rect x="330" y="230" width="640" height="120" rx="60" fill="#fff" stroke="#c45a8a" stroke-width="6"/>
+<text x="650" y="312" text-anchor="middle" font-family="I" font-weight="800" font-size="64" fill="#c45a8a">Estética Carla</text>
+<rect x="110" y="390" width="1070" height="600" rx="16" fill="#fff4f8"/>
+<rect id="oscuroC" x="110" y="390" width="1070" height="600" rx="16" fill="#1d1028" opacity="0"/>
+<g id="cerrado" opacity="0"><rect x="520" y="420" width="250" height="90" rx="14" fill="#c0392b"/><text x="645" y="482" text-anchor="middle" font-family="I" font-weight="800" font-size="46" fill="#fff">CERRADO</text></g>
+<!-- camilla -->
+<g transform="translate(330 770)"><rect x="-200" y="0" width="400" height="44" rx="20" fill="#f3e9ee" stroke="#c98aa6" stroke-width="6"/><rect x="-230" y="-18" width="90" height="34" rx="14" fill="#fff" stroke="#c98aa6" stroke-width="5"/>
+ <rect x="-170" y="44" width="18" height="170" fill="#b07a92"/><rect x="152" y="44" width="18" height="170" fill="#b07a92"/>
+ <g id="clientaC" opacity="0"><rect x="-150" y="-40" width="330" height="56" rx="26" fill="#7fb3d5"/><circle cx="-185" cy="-22" r="40" fill="#f1c27d"/><path d="M-225 -30 q40 -50 80 0" fill="#5a3a22"/></g></g>
+<!-- planta y espejo -->
+<rect x="700" y="470" width="180" height="260" rx="90" fill="#dfeaf2" stroke="#c98aa6" stroke-width="6"/>
+<g transform="translate(160 900)"><rect x="-30" y="0" width="60" height="80" rx="10" fill="#c45a8a"/><path d="M0 0 q-40 -80 -10 -140 M0 0 q40 -90 20 -150 M0 0 q-10 -100 0 -170" stroke="#3f8f5a" stroke-width="14" fill="none" stroke-linecap="round"/></g>
+<!-- CARLA -->
+<g id="carla" transform="translate(960 560)">
+ <g id="cuerpo"><path d="M-60 130 q65 -20 130 0 l20 300 h-170z" fill="#f06aa6"/><rect x="-40" y="420" width="34" height="70" rx="10" fill="#3a2a40"/><rect x="16" y="420" width="34" height="70" rx="10" fill="#3a2a40"/></g>
+ <g id="brazoI" style="transform-origin:-50px 170px"><path d="M-50 170 q-40 90 -10 170" stroke="#f06aa6" stroke-width="32" fill="none" stroke-linecap="round"/><circle cx="-60" cy="342" r="18" fill="#e9b48a"/></g>
+ <g id="cabeza"><circle cx="5" cy="50" r="62" fill="#e9b48a"/>
+  <path d="M-60 55 q-5 -90 65 -95 q70 5 65 95 q-10 -45 -65 -55 q-55 10 -65 55z" fill="#5a2e1c"/><circle cx="5" cy="-52" r="34" fill="#5a2e1c"/>
+  <g id="ojos"><circle cx="-18" cy="54" r="7" fill="#17162b"/><circle cx="28" cy="54" r="7" fill="#17162b"/></g>
+  <path id="boca" d="M-12 88 q17 -10 34 0" stroke="#17162b" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path id="gota" d="M62 20 q12 22 0 32 q-12 -10 0 -32z" fill="#7cc4ff" opacity="0"/></g>
+ <g id="brazoD" style="transform-origin:60px 170px"><path d="M60 170 q45 80 15 165" stroke="#f06aa6" stroke-width="32" fill="none" stroke-linecap="round"/><circle cx="75" cy="338" r="18" fill="#e9b48a"/>
+  <g id="movilC" opacity="0"><rect x="52" y="300" width="50" height="86" rx="10" fill="#17162b"/><rect x="58" y="308" width="38" height="68" rx="6" fill="#8fd3ff"/></g></g>
+</g>
+<g id="piensa" opacity="0" transform="translate(1140 300)">
+ <circle cx="-185" cy="250" r="14" fill="#fff"/><circle cx="-145" cy="205" r="22" fill="#fff"/>
+ <rect x="-200" y="-70" width="400" height="230" rx="110" fill="#fff"/>
+ <text id="interroga" x="0" y="80" text-anchor="middle" font-family="I" font-weight="800" font-size="150" fill="#c45a8a">?</text>
+ <g id="precio" opacity="0"><path d="M-170 10 h110 l40 45 l-40 45 h-110z" fill="#ffd23f" stroke="#3a0f24" stroke-width="6"/><text x="-115" y="78" text-anchor="middle" font-family="I" font-weight="800" font-size="56" fill="#3a0f24">€</text></g>
+ <g id="oferta" opacity="0"><rect x="10" y="5" width="170" height="100" rx="16" fill="#e0413a"/><text x="95" y="72" text-anchor="middle" font-family="I" font-weight="800" font-size="40" fill="#fff">-20%</text></g>
+ <g id="tacha" opacity="0"><path d="M-185 -40 L185 140 M185 -40 L-185 140" stroke="#e0413a" stroke-width="16" stroke-linecap="round"/></g>
+</g>
+<!-- CENTRO DE ENFRENTE -->
+<rect x="1760" y="170" width="1200" height="840" fill="#8e6bbf"/>
+<rect x="1760" y="170" width="1200" height="40" fill="#6f4fa0"/>
+<g id="letrero2" filter="url(#glow)"><rect x="2050" y="230" width="620" height="120" rx="60" fill="#3b2366" stroke="#ffd23f" stroke-width="6"/>
+<text x="2360" y="312" text-anchor="middle" font-family="I" font-weight="800" font-size="64" fill="#ffd23f">Centro Luna</text></g>
+<rect x="1830" y="390" width="1060" height="600" rx="16" fill="url(#luzB)"/>
+<g transform="translate(2050 640)"><rect x="-120" y="120" width="420" height="30" rx="10" fill="#b089d6"/><text x="90" y="-60" text-anchor="middle" font-family="I" font-weight="800" font-size="36" fill="#5b3b8c">SALA DE ESPERA</text></g>
+<g id="gente"></g>
+<g id="pantallaL" transform="translate(2650 470)"><rect x="-150" y="0" width="300" height="200" rx="16" fill="#2b1d44"/><text x="0" y="50" text-anchor="middle" font-family="I" font-weight="800" font-size="26" fill="#d9c7f5">VIERNES</text>
+ <rect id="hueco" x="-120" y="80" width="240" height="70" rx="12" fill="#4a3570"/><text id="huecoT" x="0" y="126" text-anchor="middle" font-family="I" font-weight="800" font-size="30" fill="#d9c7f5">17:00 · libre</text></g>
+<!-- CASA DE LUCÍA -->
+<rect x="3150" y="300" width="1050" height="710" fill="#5d7a9a"/>
+<polygon points="3110,300 3675,90 4240,300" fill="#3f566f"/>
+<rect x="3260" y="430" width="830" height="500" rx="16" fill="#ffe2a8"/>
+<rect id="oscuroL" x="3260" y="430" width="830" height="500" rx="16" fill="#1d1028" opacity="0"/>
+<g transform="translate(3675 760)"><rect x="-260" y="0" width="520" height="120" rx="40" fill="#c0587e"/><rect x="-280" y="-80" width="80" height="200" rx="30" fill="#a8466b"/><rect x="200" y="-80" width="80" height="200" rx="30" fill="#a8466b"/>
+ <g id="lucia"><path d="M-40 -170 q40 -20 80 0 l10 180 h-100z" fill="#2a9d8f"/><circle cx="0" cy="-220" r="52" fill="#f1c27d"/>
+  <path d="M-58 -210 q-6 -80 58 -84 q64 4 58 84 l10 90 q-30 -60 -68 -96 q-38 36 -68 96z" fill="#2b1d14"/>
+  <g id="ojosL"><circle cx="-16" cy="-214" r="6" fill="#17162b"/><circle cx="18" cy="-214" r="6" fill="#17162b"/></g>
+  <path d="M-40 -110 q60 40 80 0" stroke="#2a9d8f" stroke-width="28" fill="none" stroke-linecap="round"/>
+  <rect x="-22" y="-140" width="44" height="76" rx="10" fill="#17162b"/><rect id="brilloL" x="-16" y="-133" width="32" height="60" rx="6" fill="#8fd3ff"/></g></g>
+</g>
+</svg><div id="vhs"></div></div>
+<div id="sombra"></div>
+<div id="cap"></div>
+<div id="hud"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#fff" stroke="#3a0f24" stroke-width="5"/>
+<line id="hh" x1="32" y1="32" x2="32" y2="18" stroke="#3a0f24" stroke-width="5" stroke-linecap="round"/><line id="mh" x1="32" y1="32" x2="32" y2="10" stroke="#e0413a" stroke-width="4" stroke-linecap="round"/></svg><span id="hudt">JUE · 18:00</span></div>
+<div id="rew">◀◀ DOMINGO</div>
+<!-- MÓVIL -->
+<div id="movil">
+ <div class="pan" id="pBusca" style="background:#fff"><div class="g-top"><div style="font-size:44px;font-weight:800;color:#4285f4;margin-bottom:24px">Buscar</div><div class="busca">🔍 <span id="tecleo"></span></div></div>
+  <div class="res" data-r="0"><b>Centro Luna</b><small>Estética · Abierto · Pide cita online</small></div>
+  <div class="res" data-r="1"><b>Estética Carla</b><small>Estética · Escribe por WhatsApp</small></div>
+  <div class="res" data-r="2"><b>Belleza Norte</b><small>Estética · Cerrado</small></div></div>
+ <div class="pan" id="pChat"><div class="wa-top"><div class="av">C</div><div><b>Estética Carla</b><small id="visto">últ. vez hoy a las 14:02</small></div></div>
+  <div class="chat"><div class="m" data-m="0">Hola, ¿tienes hueco el viernes para un lifting de pestañas?<small>21:10 ✓✓</small></div><div class="m" data-m="1">¿Hola?<small id="h2">21:32 ✓✓</small></div></div></div>
+ <div class="pan web2" id="pWeb2"><div class="cab"><div style="font-size:28px;opacity:.85">Centro Luna</div><div style="font-size:50px;font-weight:800">Pide tu cita</div></div>
+  <div style="padding:30px 36px 0;font-size:28px;font-weight:600;color:#666">Lifting de pestañas · Viernes</div>
+  <div class="horas"><div class="h">10:00</div><div class="h">12:00</div><div class="h">16:00</div><div class="h" id="h17">17:00</div><div class="h">18:00</div><div class="h">19:00</div></div>
+  <div class="btn" id="btn2">Reservar</div>
+  <div class="ok" id="ok2"><div class="c">✓</div><b style="color:#1d1d2b">Reservado</b><span style="font-size:34px;color:#555">Viernes · 17:00</span></div></div>
+ <div class="pan" id="pCaps" style="background:#fff">
+  <img class="capi" src="file:///home/claude/ia-para-negocios/configs/cap-estetica/1.png"><img class="capi" src="file:///home/claude/ia-para-negocios/configs/cap-estetica/2.png">
+  <img class="capi" src="file:///home/claude/ia-para-negocios/configs/cap-estetica/3.png"><img class="capi" src="file:///home/claude/ia-para-negocios/configs/cap-estetica/4.png">
+  <img class="capi" src="file:///home/claude/ia-para-negocios/configs/cap-estetica/5.png"></div>
+ <div class="pan lock" id="pLock"><div class="reloj" id="lockH">21:52</div><div style="text-align:center;font-size:32px;color:#bbb">domingo, 6 de diciembre</div>
+  <div class="noti" id="n1"><i style="background:#c45a8a">📅</i><div><b>Estética Carla · Nueva cita</b><span>Lucía · Lifting de pestañas · viernes 17:00</span></div></div>
+  <div class="noti" id="n2" style="top:300px"><i style="background:#3b82f6">✉️</i><div><b>Correo · Estética Carla</b><span>Recordatorio: tu cita es mañana a las 17:00</span></div></div></div>
+ <div class="dedo" id="dedo"></div>
+</div>
+<div id="fin"><div style="font-size:70px;font-weight:600">Comenta</div><div class="yo">YO</div><div style="font-size:54px;font-weight:600;text-align:center">y te preparo la demo<br>de tu centro</div>
+ <div class="caja"><div class="av" style="width:70px;height:70px;font-size:30px;background:#5b5bd6">T</div><span id="teclea"></span><b style="margin-left:auto;color:#3b82f6;font-size:36px">Publicar</b></div></div>
+<div id="flash"></div>
+<div id="marca">iando.xyz</div>
+<script>
+const $=id=>document.getElementById(id);
+const ease=x=>{x=Math.min(1,Math.max(0,x));return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const cl=(x,a,b)=>Math.min(b,Math.max(a,x));
+// F: [inicio, fin, texto, clave]  (se rellenan con los tiempos medidos de la voz)
+const F=window.FRASES;
+const P=(k,f)=>F[k][0]+(F[k][1]-F[k][0])*f;   // instante dentro de la frase k
+let s="";for(let i=0;i<70;i++){const x=(i*397)%4300,y=(i*131)%180+10;s+=`<circle class="st" cx="${x}" cy="${y}" r="${2+(i%3)}" fill="#fff"/>`}$("estrellas").innerHTML=s;
+const COL=["#e76f51","#2a9d8f","#f4a261","#3d5a80","#16a085"];
+let g="";for(let i=0;i<4;i++){const x=1900+i*95,y=630;g+=`<g class="per" transform="translate(${x} ${y})"><rect x="-34" y="40" width="68" height="150" rx="26" fill="${COL[i]}"/><circle cx="0" cy="0" r="38" fill="${["#e0a77a","#c68b59","#f1c27d","#8d5524"][i%4]}"/><path d="M-40 -6 q40 -60 80 0" fill="${["#2b1d14","#a0522d","#111","#5a3a22"][i]}"/></g>`}
+g+=`<g transform="translate(2400 770)"><rect x="-200" y="0" width="400" height="44" rx="20" fill="#f3e9ee"/><rect x="-150" y="-40" width="330" height="56" rx="26" fill="#f4a261"/><circle cx="-185" cy="-22" r="40" fill="#e0a77a"/><rect x="-170" y="44" width="18" height="170" fill="#9b7cc0"/><rect x="152" y="44" width="18" height="170" fill="#9b7cc0"/></g>`;
+g+=`<g class="per2" transform="translate(2580 560)"><path d="M-55 130 q60 -20 120 0 l18 300 h-156z" fill="#fff"/><circle cx="5" cy="50" r="58" fill="#c68b59"/><path d="M-55 50 q0 -80 60 -82 q60 2 60 82 q-20 -40 -60 -44 q-40 4 -60 44z" fill="#111"/></g>`;
+$("gente").innerHTML=g;
+// subtítulos en trozos cortos (máx. ~6 palabras, corta en la puntuación)
+const TROZOS=[];F.forEach(([a,z,txt,key],k)=>{const w=txt.split(" ");let cur=[];const ch=[];
+ w.forEach((x,i)=>{cur.push(x);const punt=/[.,…?:!]$/.test(x);if((punt&&cur.length>=2)||cur.length>=6||i===w.length-1){ch.push(cur);cur=[]}});
+ const n=w.length;let acc=0;ch.forEach(c=>{const a1=a+(z-a)*acc/n;acc+=c.length;const z1=a+(z-a)*acc/n;TROZOS.push([a1,z1,c,key])})});
+function caption(t){let k=-1;for(let i=0;i<TROZOS.length;i++)if(t>=TROZOS[i][0]-.1)k=i;if(k<0){$("cap").innerHTML="";return}
+ const [a,z,w,key]=TROZOS[k];const n=w.length;const vis=Math.max(1,Math.ceil(cl((t-a)/(z-a),0,1)*n+0.01));
+ const norm=x=>x.replace(/[.,…?¿:¡!]/g,"").toLowerCase();
+ $("cap").innerHTML=w.map((x,i)=>{const on=i<vis;const isk=norm(x)===norm(key);
+  return `<span class="${isk&&on?"k":""}">${on?x:`<span style="opacity:.35">${x}</span>`}</span>`}).join("");}
+// cámara [t,cx,cy,zoom] — se construye en función de las frases
+function C(){return [[0,640,830,1.3],[P(0,.45),470,920,1.75],[P(0,.62),520,900,1.8],[P(0,.8),2360,830,1.4],[F[1][0]-.1,2380,820,1.55],[F[1][0]+.5,980,780,1.85],
+ [P(1,.6),1060,700,1.55],[F[2][1],1060,700,1.5],[F[3][0]+.2,3675,900,1.35],[P(3,.7),3675,820,1.6],[F[4][0]+.3,3675,820,1.6],[P(4,.45),640,830,1.3],[P(4,.75),640,830,1.35],
+ [F[5][0]+.3,2360,830,1.35],[F[5][1],2600,740,1.9],[F[6][0]+.4,1060,700,1.5],[F[7][0],980,760,1.9],[F[9][0],980,760,1.9],[F[9][0]+.6,620,860,1.15],[P(9,.9),540,860,1.12],[F[10][1]+2,540,860,1.12]];}
+let CAM=null;
+function cam(t){if(!CAM)CAM=C();let i=0;while(i<CAM.length-2&&t>CAM[i+1][0])i++;const A=CAM[i],B=CAM[i+1];const f=ease((t-A[0])/Math.max(.01,B[0]-A[0]));
+ const cx=A[1]+(B[1]-A[1])*f,cy=A[2]+(B[2]-A[2])*f,z=A[3]+(B[3]-A[3])*f;const vel=Math.abs(B[1]-A[1])/Math.max(.01,B[0]-A[0]);const blur=vel>1500?Math.sin(f*Math.PI)*10:0;
+ $("mundo").style.transform=`translate(${540-cx*z}px,${960-cy*z}px) scale(${z})`;$("mundo").style.filter=`blur(${blur}px)`+(window.GRIS?" grayscale(1) contrast(1.1)":"");}
+function movil(t,a,b){return t>a&&t<b?ease((t-a)/.35)*(1-ease((t-b+.35)/.35)):0}
+function pan(id){document.querySelectorAll(".pan").forEach(e=>e.classList.toggle("on",e.id===id))}
+function dedo(x,y,o,pres){const d=$("dedo");d.style.opacity=o;d.style.left=(x-45)+"px";d.style.top=(y-45)+"px";d.style.transform=pres?"scale(.8)":"scale(1)"}
+window.render=function(t){
+ caption(t);
+ const R0=F[2][1]+.05, R1=R0+1.1;           // rebobinado tras «rebobinemos al domingo»
+ const FF0=F[9][0]-0.05, FF1=FF0+0.6;      // avance rápido al jueves
+ const domingo=t>R0+.8&&t<FF0+.4;
+ // cielo: tarde ↔ noche
+ const nf=domingo?1:0; $("noche").setAttribute("opacity",nf*.88); $("estrellas").setAttribute("opacity",nf); $("sol").setAttribute("opacity",domingo?0:.9);
+ $("oscuroC").setAttribute("opacity",domingo?.75:0); $("cerrado").setAttribute("opacity",domingo?1:0);
+ document.querySelectorAll(".st").forEach((e,i)=>e.setAttribute("opacity",.4+.6*Math.abs(Math.sin(t*1.3+i))));
+ document.querySelectorAll(".per").forEach((e,i)=>{const x=1900+i*95;e.setAttribute("transform",`translate(${x} ${630+Math.sin(t*(3+i))*6}) rotate(${Math.sin(t*2+i)*3})`)});
+ $("letrero2").setAttribute("opacity",Math.sin(t*15)>.94?.6:1);
+ // Carla
+ const resp=Math.sin(t*2.4)*4;$("cuerpo").setAttribute("transform",`translate(0 ${resp*.5})`);
+ const blink=[1.8,5.6,9.1,12.4,15.9,19.7,24.2,29.5,34.8,39.9,44.1,49.6,54.3].some(b=>t>b&&t<b+.14);
+ const mira=(t>P(0,.7)&&t<F[1][0]+.4)?6:0;
+ $("ojos").setAttribute("transform",(blink?"translate(0 54) scale(1 .15) translate(0 -54) ":"")+`translate(${mira} 0)`);
+ let enc=0;const e0=P(1,.25);if(t>e0&&t<e0+2){const q=t-e0;enc=Math.sin(Math.min(1,q/.35)*Math.PI/2)*(q>1.5?1-ease((q-1.5)/.5):1)}
+ let ang=-35*enc;const r0=P(1,.75);if(t>r0&&t<F[2][0]+.6){const q=t-r0;ang=150*ease(q/.4)+(q>.4?Math.sin(q*22)*12:0);if(t>F[2][0]+.2)ang=150*(1-ease((t-F[2][0]-.2)/.4))}
+ const final=t>FF1; const conMovil=t>F[7][0]-.2&&t<F[9][0];
+ if(conMovil)ang=-20; if(final)ang=-15*Math.sin(t*3);
+ $("brazoD").style.transform=`rotate(${ang}deg)`;$("brazoI").style.transform=`rotate(${35*enc+(final?20*Math.abs(Math.sin(t*3)):0)}deg)`;
+ $("movilC").setAttribute("opacity",conMovil?1:0);
+ $("cabeza").setAttribute("transform",`translate(0 ${resp+12*enc}) rotate(${-6*enc} 5 50)`);
+ const triste=t>r0&&t<F[7][0];$("boca").setAttribute("d",final||conMovil?"M-14 82 q19 18 38 0":triste?"M-12 92 q17 -14 34 0":"M-12 88 q17 -10 34 0");
+ const gp=t>r0+.6&&t<F[7][0]?((t-r0)%1.6)/1.6:-1;$("gota").setAttribute("opacity",gp>=0?1-gp:0);$("gota").setAttribute("transform",`translate(0 ${Math.max(0,gp)*60})`);
+ // pensamiento: ? → € → -20% ; luego tachado (giro)
+ const pa=t>r0&&t<R0?ease((t-r0)/.35):(t>F[6][0]&&t<F[7][0]?1:0);$("piensa").setAttribute("opacity",pa);
+ $("piensa").setAttribute("transform",`translate(1140 300) scale(${.6+.4*pa})`);
+ const pr=t>F[2][0]?1:0,of=t>P(2,.4)?1:0;$("interroga").setAttribute("opacity",pr?0:1);$("precio").setAttribute("opacity",pr);$("oferta").setAttribute("opacity",of);
+ const tc=t>P(6,.2)?ease((t-P(6,.2))/.25):0;$("tacha").setAttribute("opacity",tc);$("tacha").setAttribute("transform",`scale(${1.4-.4*tc})`);
+ // camilla ocupada al final
+ $("clientaC").setAttribute("opacity",final?1:0);
+ // Lucía
+ $("oscuroL").setAttribute("opacity",domingo?.25:0);
+ $("brilloL").setAttribute("opacity",.6+.4*Math.abs(Math.sin(t*2)));
+ const bl2=[23.1,27.4,31.2].some(b=>t>b&&t<b+.14);$("ojosL").setAttribute("transform",bl2?"translate(0 -214) scale(1 .15) translate(0 214)":"");
+ // pantalla de Centro Luna: se ocupa el hueco
+ const oc=t>P(5,.8);$("hueco").setAttribute("fill",oc?"#2bb673":"#4a3570");$("huecoT").textContent=oc?"17:00 · Lucía ✓":"17:00 · libre";
+ $("pantallaL").setAttribute("transform",`translate(2650 470) scale(${oc&&t<P(5,.8)+.3?1.1:1})`);
+ // MÓVIL grande
+ const mv=Math.max(movil(t,P(3,.35),F[4][1]+.2),movil(t,F[5][0],P(5,.8)),movil(t,F[7][0]+.3,F[8][1]+.3));
+ $("movil").style.opacity=mv;$("movil").style.transform=`translateY(${(1-mv)*300}px)`;
+ let dO=0;
+ if(t<F[4][0]+.1){pan("pBusca");const q="lifting de pestañas cerca de mí";const c=Math.floor(cl((t-P(3,.4))/1.4,0,1)*q.length);$("tecleo").textContent=q.slice(0,c)+(Math.floor(t*2)%2?"|":"");
+   document.querySelectorAll(".res").forEach((e,i)=>e.style.opacity=t>P(3,.4)+1.5+i*.15?1:0);
+   const rr=document.querySelector('.res[data-r="1"]');if(t>F[3][1]-.3){const r=rr.getBoundingClientRect();dedo(r.left-160+r.width/2,r.top-560+r.height/2,1,t>F[3][1]);rr.style.background="#ffe3ef"}}
+ else if(t<F[5][0]+.05){pan("pChat");document.querySelectorAll(".m").forEach((e,i)=>e.style.opacity=t>F[4][0]+.3+i*1.6?1:0);
+   const hh=21*60+32+Math.floor(cl((t-P(4,.6))/1.5,0,1)*12);$("h2").textContent=`${Math.floor(hh/60)}:${String(hh%60).padStart(2,"0")} ✓✓`;}
+ else if(t<F[7][0]){pan("pWeb2");const h=$("h17"),btn=$("btn2");const sel=t>P(5,.3);h.style.background=sel?"#5b3b8c":"";h.style.color=sel?"#fff":"";
+   const r=sel&&t>P(5,.5)?btn.getBoundingClientRect():h.getBoundingClientRect();dO=t>P(5,.1)&&t<P(5,.65)?1:0;dedo(r.left-160+r.width/2,r.top-560+r.height/2,dO,t>P(5,.25)&&t<P(5,.32)||t>P(5,.55)&&t<P(5,.62));
+   $("ok2").style.opacity=t>P(5,.62)?1:0;}
+ else if(t<F[8][0]+.2){pan("pCaps");const im=[...document.querySelectorAll(".capi")];const T=[[378,831],[378,542],[473,794],[473,1104],null];
+   const a=F[7][0]+.4,b=F[8][0]+.2;const p=cl((t-a)/(b-a),0,.999);const seg=Math.floor(p*5),f=p*5-seg;im.forEach((x,i)=>x.style.opacity=i===seg?1:0);
+   const tp=T[seg];const k=732/756;if(tp&&f>.45)dedo(tp[0]*k,tp[1]*k+(1-ease((f-.45)/.25))*120,f<.95?1:0,f>.78&&f<.92);else dedo(0,0,0)}
+ else {pan("pLock");$("n1").style.opacity=t>F[8][0]+.4?1:0;$("n1").style.transform=`translateY(${(1-ease((t-F[8][0]-.4)/.4))*-140}px)`;
+   const tn2=P(8,.55);$("n2").style.opacity=t>tn2?1:0;$("n2").style.transform=`translateY(${(1-ease((t-tn2)/.4))*-140}px)`;$("lockH").textContent=t>tn2?"10:00":"21:52";dedo(0,0,0)}
+ if(mv<.05)dedo(0,0,0);
+ // reloj HUD
+ let lbl="JUE · 18:00",rot=t*30;
+ if(t>R0&&t<FF0){const p=cl((t-R0)/(R1-R0),0,1);rot=R0*30-p*2600;lbl=p>.85?"DOM · 21:10":"JUE · 18:00";
+   if(t>F[4][0]){const m=10+Math.floor(cl((t-F[4][0])/(F[4][1]-F[4][0]),0,1)*36);lbl=`DOM · 21:${String(m).padStart(2,"0")}`}}
+ if(t>=FF0){const p=cl((t-FF0)/(FF1-FF0),0,1);rot=FF0*30+p*2600;lbl=p>.7?"JUE · 18:00":"DOM · 21:52"}
+ $("mh").setAttribute("transform",`rotate(${rot} 32 32)`);$("hh").setAttribute("transform",`rotate(${rot/12} 32 32)`);$("hudt").textContent=lbl;
+ const big=Math.max(t>R0?ease((t-R0)/.35)*(t<R1?1:1-ease((t-R1)/.3)):0, t>FF0?ease((t-FF0)/.2)*(t<FF1?1:1-ease((t-FF1)/.3)):0);
+ $("hud").style.transform=`translate(${big*20}px,${-big*800}px) scale(${1+big*1.25})`;
+ const vh=(t>R0&&t<R1+.1);const vf=(t>FF0&&t<FF1+.05);$("vhs").style.opacity=vh||vf?.9:0;$("vhs").style.backgroundPositionY=`${t*900}px`;
+ $("rew").textContent=vf?"JUEVES ▶▶":"◀◀ DOMINGO";$("rew").style.opacity=vh||vf?(Math.sin(t*14)>0?1:.6):0;window.GRIS=vh?1:0;
+ cam(t);
+ $("flash").style.opacity=Math.max(t>R1?ease((t-R1)/.12)*(1-ease((t-R1-.15)/.35)):0,t>FF1?ease((t-FF1)/.1)*(1-ease((t-FF1-.12)/.3)):0);
+ // cierre
+ const fo=t>F[10][0]-.1?ease((t-F[10][0]+.1)/.4):0;$("fin").style.opacity=fo;$("fin").querySelector(".yo").style.transform=`scale(${.6+.4*fo+.04*Math.sin(t*6)})`;
+ const c=Math.floor(Math.max(0,(t-F[10][0]-.6)/.25));$("teclea").textContent="YO".slice(0,Math.min(2,c))+(Math.floor(t*2)%2?"|":" ");
+};
+</script></body></html>

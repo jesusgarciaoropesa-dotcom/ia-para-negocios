@@ -1,6 +1,6 @@
 {
  "slug": "historia-bar-toni-v2",
- "_nota": "Prueba del «bucle» en 4 pasos (apuestas con reloj, gran pregunta, giro, reenganche), pedida por Jesús el 2-12-2026 tras ver un vídeo de storytelling. Toni y su bar son inventados y se dice en la segunda frase. Sin cifras inventadas. El reenganche promete un vídeo sobre reservas que no aparecen: hay que hacerlo.",
+ "_nota": "Prueba del «bucle» en 4 pasos (apuestas con reloj, gran pregunta, giro, reenganche), pedida por Jesús el 2-12-2026 tras ver un vídeo de storytelling. Toni y su bar son inventados y se dice en la segunda frase. Sin cifras inventadas. 2-12: Jesús quitó la promesa del «próximo vídeo»; cierra en bucle volviendo a la escena inicial, resuelta.",
  "palabra": "YO",
  "musica": "suave",
  "tema": "color",
@@ -92,10 +92,10 @@
    "texto": "Mesa para 6 · sábado a las 21:30"
   },
   {
-   "voz": "Pero reservar no es lo mismo que venir. En el próximo vídeo, lo que hace Toni con los que reservan… y no aparecen.",
-   "clave": "aparecen",
+   "voz": "Y el sábado por la noche, el bar de Toni… por fin, lleno.",
+   "clave": "lleno",
    "tipo": "dibujo",
-   "dibujo": "bar-mesa-vacia"
+   "dibujo": "bar"
   },
   {
    "voz": "Comenta YO y te preparo una demo gratis de tu bar, con su nombre.",
