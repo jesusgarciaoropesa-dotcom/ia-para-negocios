@@ -436,6 +436,9 @@ def pagina(cfg, datos):
                   "linear-gradient(90deg,#ecebe4 2px,transparent 2px);background-size:60px 60px;opacity:.7}.pz text{font-family:inherit;font-weight:800}")
     if cfg.get("tema") == "verde":   # MiHuertoUrbano: mismo estilo con verdes de huerto
         extra = extra.replace("#2e2a8f 0%,#4f46e5 45%,#7c3aed 100%", "#14532d 0%,#1f7a3d 45%,#3f9b4a 100%").replace("background:#3f37c9", "background:#1f7a3d").replace("#22d3ee", "#a3e635").replace("#f472b6", "#fbbf24")
+    if cfg.get("degradado"):   # 2-12-2026: fondo con los colores del sector en vez del morado (["#inicio", "#medio", "#fin"])
+        a, b, c = cfg["degradado"]
+        extra = extra.replace("#2e2a8f 0%,#4f46e5 45%,#7c3aed 100%", f"{a} 0%,{b} 45%,{c} 100%").replace("background:#3f37c9", f"background:{a}")
     if cfg.get("formato") == "4:5":   # diapositiva de carrusel en vídeo (1080x1350), prueba MiHuerto 27-11-2026
         extra += ("body{height:1350px}#cap{top:60px!important;font-size:66px!important;left:50px;right:50px}"
                   ".esc{top:300px!important;transform:scale(1)!important}.marca{bottom:34px;font-size:34px}"
