@@ -18,10 +18,14 @@ def tick():
 def tecla():
     n=int(SR*.025); return rng.standard_normal(n)*np.exp(-np.arange(n)/SR*250)*.12
 for k in np.arange(0.3,F[2][1],1.0): add(k,tick())
-for t in [P(0,.62),F[1][0]+.05,F[3][0]+.1,P(4,.42),F[5][0]+.1,F[6][0]+.25]: add(t,whoosh())
+for t in [P(0,.62),F[1][0]+.05,F[3][0]+.1,P(4,.27),P(4,.8),F[5][0]+.1,F[6][0]+.25]: add(t,whoosh())
 add(P(1,.75),pop(700)); add(F[2][0],pop(900)); add(P(2,.4),pop(1100))
 for i in range(30): add(P(3,.4)+i*0.047,tecla())
-add(F[4][0]+.3,pop(1200)); add(F[4][0]+1.9,pop(1200))
+add(F[4][0]+.3,pop(1200)); add(F[4][0]+1.1,pop(1200))
+def zumbido(d=.5):
+    n=int(SR*d); t=np.arange(n)/SR; return np.sign(np.sin(2*np.pi*150*t))*np.sin(2*np.pi*3*t/d*0.5)**2*0.06
+k=P(4,.45)
+while k<F[5][0]-.3: add(k,zumbido()); k+=1.0
 add(P(5,.27),pop(1500)); add(P(5,.57),pop(1500)); add(P(5,.62),ding(1568)); add(P(5,.8),ding(1760))
 add(P(6,.2),thud())
 for k in range(5): add(F[7][0]+.4+(k+0.85)*(F[8][0]+.2-F[7][0]-.4)/5,pop(1400))

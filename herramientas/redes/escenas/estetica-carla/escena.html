@@ -5,7 +5,7 @@
 *{box-sizing:border-box;margin:0}
 body{width:1080px;height:1920px;overflow:hidden;font-family:I,sans-serif;color:#fff;position:relative;background:#2a1530}
 #vp{position:absolute;inset:0;overflow:hidden;z-index:0}
-#mundo{position:absolute;left:0;top:0;width:4300px;height:2100px;transform-origin:0 0}
+#mundo{position:absolute;left:0;top:0;width:5500px;height:2100px;transform-origin:0 0}
 #sombra{position:absolute;left:0;right:0;top:0;height:640px;background:linear-gradient(rgba(20,6,24,.8),rgba(20,6,24,0));z-index:2}
 #cap{position:absolute;z-index:3;top:210px;left:60px;right:60px;text-align:center;font-weight:800;font-size:76px;line-height:1.12;text-shadow:0 4px 18px rgba(0,0,0,.55)}
 #cap span{display:inline-block;margin:0 9px}
@@ -50,17 +50,17 @@ body{width:1080px;height:1920px;overflow:hidden;font-family:I,sans-serif;color:#
 #fin .yo{background:#ffd23f;color:#3a0f24;font-weight:800;font-size:260px;line-height:1;padding:20px 70px;border-radius:40px;margin:30px 0}
 #fin .caja{margin-top:60px;width:840px;background:#fff;border-radius:60px;padding:30px 40px;display:flex;align-items:center;gap:24px;color:#111;font-size:44px}
 </style></head><body>
-<script src="frases.js"></script><div id="vp"><svg id="mundo" viewBox="0 0 4300 2100">
+<script src="frases.js"></script><div id="vp"><svg id="mundo" viewBox="0 0 5500 2100">
 <defs><linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop id="c1" offset="0" stop-color="#ff9a7a"/><stop id="c2" offset="1" stop-color="#ffd2a0"/></linearGradient>
 <radialGradient id="luzB" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#fff3f8"/><stop offset="1" stop-color="#ffd1e6"/></radialGradient>
 <filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-<rect width="4300" height="2100" fill="url(#cielo)"/>
-<rect id="noche" width="4300" height="2100" fill="#141733" opacity="0"/>
+<rect width="5500" height="2100" fill="url(#cielo)"/>
+<rect id="noche" width="5500" height="2100" fill="#141733" opacity="0"/>
 <g id="estrellas" opacity="0"></g>
 <circle id="sol" cx="1500" cy="260" r="90" fill="#fff1c9" opacity=".9"/>
-<rect y="1500" width="4300" height="600" fill="#5a5466"/>
+<rect y="1500" width="5500" height="600" fill="#5a5466"/>
 <g transform="translate(0 350)">
-<rect x="0" y="1010" width="4300" height="210" fill="#6d6678"/>
+<rect x="0" y="1010" width="5500" height="210" fill="#6d6678"/>
 <rect x="1250" y="1010" width="500" height="210" fill="#4e4859"/>
 <g><rect x="1290" y="1100" width="80" height="14" rx="6" fill="#efe6d0"/><rect x="1460" y="1100" width="80" height="14" rx="6" fill="#efe6d0"/><rect x="1630" y="1100" width="80" height="14" rx="6" fill="#efe6d0"/></g>
 <!-- CENTRO DE CARLA -->
@@ -119,6 +119,32 @@ body{width:1080px;height:1920px;overflow:hidden;font-family:I,sans-serif;color:#
   <g id="ojosL"><circle cx="-16" cy="-214" r="6" fill="#17162b"/><circle cx="18" cy="-214" r="6" fill="#17162b"/></g>
   <path d="M-40 -110 q60 40 80 0" stroke="#2a9d8f" stroke-width="28" fill="none" stroke-linecap="round"/>
   <rect x="-22" y="-140" width="44" height="76" rx="10" fill="#17162b"/><rect id="brilloL" x="-16" y="-133" width="32" height="60" rx="6" fill="#8fd3ff"/></g></g>
+<!-- CASA DE CARLA (cena en familia) -->
+<rect id="casaC" x="4400" y="300" width="1050" height="710" fill="#9a7bb0"/>
+<polygon points="4360,300 4925,90 5490,300" fill="#6f5585"/>
+<rect x="4510" y="430" width="830" height="500" rx="16" fill="#ffe7b8"/>
+<g id="lamparaC"><line x1="4960" y1="430" x2="4960" y2="520" stroke="#3a2a2a" stroke-width="6"/><path d="M4905 520 h110 l-25 45 h-60z" fill="#c45a8a"/><circle cx="4960" cy="572" r="14" fill="#fff6c9"/></g>
+<g id="familia">
+ <g id="papa" transform="translate(4760 700)"><path d="M-55 40 q55 -25 110 0 l10 140 h-130z" fill="#3d5a80"/><circle cx="0" cy="-10" r="48" fill="#c68b59"/><path d="M-48 -18 q48 -55 96 0 q-10 -30 -48 -32 q-38 2 -48 32z" fill="#2b1d14"/>
+  <circle cx="-15" cy="-8" r="5" fill="#17162b"/><circle cx="17" cy="-8" r="5" fill="#17162b"/><path d="M-14 16 q15 12 30 0" stroke="#17162b" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+ <g id="nino" transform="translate(5170 735)"><path d="M-40 30 q40 -20 80 0 l8 110 h-96z" fill="#f4a261"/><circle cx="0" cy="-10" r="38" fill="#f1c27d"/><path d="M-38 -18 q38 -45 76 0 q-10 -20 -38 -22 q-28 2 -38 22z" fill="#5a3a22"/>
+  <circle cx="-12" cy="-8" r="4" fill="#17162b"/><circle cx="13" cy="-8" r="4" fill="#17162b"/><path d="M-10 12 q11 9 22 0" stroke="#17162b" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+ <g id="carlaCasa" transform="translate(4965 690)"><path d="M-58 45 q58 -25 116 0 l10 150 h-136z" fill="#f06aa6"/><circle cx="0" cy="-8" r="50" fill="#e9b48a"/>
+  <path d="M-52 -2 q-4 -72 52 -76 q56 4 52 76 q-8 -36 -52 -44 q-44 8 -52 44z" fill="#5a2e1c"/><circle cx="0" cy="-86" r="26" fill="#5a2e1c"/>
+  <path id="ojosCasa" d="M-22 -8 q8 -8 16 0 M8 -8 q8 -8 16 0" stroke="#17162b" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M-16 18 q16 18 32 0" stroke="#17162b" stroke-width="5" fill="#fff" stroke-linecap="round"/>
+  <g id="tenedor"><path d="M50 70 q30 -10 40 -60" stroke="#f06aa6" stroke-width="26" fill="none" stroke-linecap="round"/><rect x="84" y="-40" width="6" height="40" fill="#999"/></g></g>
+ <rect x="4640" y="820" width="610" height="26" rx="10" fill="#8a5a34"/><rect x="4680" y="846" width="20" height="84" fill="#6d4426"/><rect x="5190" y="846" width="20" height="84" fill="#6d4426"/>
+ <g><ellipse cx="4760" cy="815" rx="60" ry="14" fill="#fff"/><ellipse cx="4965" cy="815" rx="60" ry="14" fill="#fff"/><ellipse cx="5170" cy="815" rx="50" ry="12" fill="#fff"/>
+  <ellipse cx="4965" cy="808" rx="34" ry="9" fill="#e76f51"/><ellipse cx="4760" cy="808" rx="34" ry="9" fill="#2a9d8f"/></g>
+ <g id="vapor"><path d="M4950 790 q12 -25 0 -50 M4980 790 q12 -25 0 -50 M4745 790 q12 -25 0 -50" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".7"/></g>
+</g>
+<!-- mueble con el móvil de Carla -->
+<rect x="4540" y="860" width="150" height="70" rx="8" fill="#6d4426"/>
+<g id="movilMesa" transform="translate(4615 830)"><rect x="-30" y="-6" width="60" height="34" rx="8" fill="#17162b"/><rect id="pantMesa" x="-25" y="-2" width="50" height="26" rx="5" fill="#2a2a40"/></g>
+<g id="notiMesa" opacity="0" transform="translate(4615 720)"><rect x="-105" y="-40" width="210" height="80" rx="18" fill="#fff"/><circle cx="-72" cy="0" r="22" fill="#25d366"/>
+ <text x="15" y="-6" text-anchor="middle" font-family="I" font-weight="800" font-size="22" fill="#17162b">Lucía</text><text x="15" y="24" text-anchor="middle" font-family="I" font-size="22" fill="#333">¿Hola?</text>
+ <circle cx="95" cy="-38" r="20" fill="#ff3b30"/><text x="95" y="-30" text-anchor="middle" font-family="I" font-weight="800" font-size="22" fill="#fff">2</text></g>
 </g>
 </svg><div id="vhs"></div></div>
 <div id="sombra"></div>
@@ -159,7 +185,7 @@ const cl=(x,a,b)=>Math.min(b,Math.max(a,x));
 // F: [inicio, fin, texto, clave]  (se rellenan con los tiempos medidos de la voz)
 const F=window.FRASES;
 const P=(k,f)=>F[k][0]+(F[k][1]-F[k][0])*f;   // instante dentro de la frase k
-let s="";for(let i=0;i<70;i++){const x=(i*397)%4300,y=(i*131)%180+10;s+=`<circle class="st" cx="${x}" cy="${y}" r="${2+(i%3)}" fill="#fff"/>`}$("estrellas").innerHTML=s;
+let s="";for(let i=0;i<70;i++){const x=(i*397)%5500,y=(i*131)%180+10;s+=`<circle class="st" cx="${x}" cy="${y}" r="${2+(i%3)}" fill="#fff"/>`}$("estrellas").innerHTML=s;
 const COL=["#e76f51","#2a9d8f","#f4a261","#3d5a80","#16a085"];
 let g="";for(let i=0;i<4;i++){const x=1900+i*95,y=630;g+=`<g class="per" transform="translate(${x} ${y})"><rect x="-34" y="40" width="68" height="150" rx="26" fill="${COL[i]}"/><circle cx="0" cy="0" r="38" fill="${["#e0a77a","#c68b59","#f1c27d","#8d5524"][i%4]}"/><path d="M-40 -6 q40 -60 80 0" fill="${["#2b1d14","#a0522d","#111","#5a3a22"][i]}"/></g>`}
 g+=`<g transform="translate(2400 770)"><rect x="-200" y="0" width="400" height="44" rx="20" fill="#f3e9ee"/><rect x="-150" y="-40" width="330" height="56" rx="26" fill="#f4a261"/><circle cx="-185" cy="-22" r="40" fill="#e0a77a"/><rect x="-170" y="44" width="18" height="170" fill="#9b7cc0"/><rect x="152" y="44" width="18" height="170" fill="#9b7cc0"/></g>`;
@@ -178,17 +204,17 @@ function caption(t){let k=-1;for(let i=0;i<TROZOS.length;i++)if(t>=TROZOS[i][0]-
 // encuadre automático: mide cada elemento en el dibujo y centra la cámara en él
 const CAJAS={};
 function medir(){const m=$("mundo");const prev=m.style.transform;m.style.transform="none";m.style.filter="none";
- for(const id of ["fachadaC","camilla","fachadaL","casaL","pantallaL","carla"]){const r=$(id).getBoundingClientRect();CAJAS[id]={x:r.left+r.width/2,y:r.top+r.height/2,w:r.width,h:r.height,top:r.top}}
+ for(const id of ["fachadaC","camilla","fachadaL","casaL","pantallaL","carla","casaC","movilMesa"]){const r=$(id).getBoundingClientRect();CAJAS[id]={x:r.left+r.width/2,y:r.top+r.height/2,w:r.width,h:r.height,top:r.top}}
  m.style.transform=prev;}
 // plano(id, ancho que ocupa en pantalla (0-1) o alto en px con {alto}, y en pantalla del centro)
 function plano(id,llenar,sy,alto){const c=CAJAS[id];const z=alto?alto/c.h:1080*llenar/c.w;return [c.x,c.y-(sy-960)/z,z]}
 function C(){medir();
  const A=plano("fachadaC",.96,1010), CAM=plano("camilla",.8,1060), L=plano("fachadaL",.96,1010), CA=plano("carla",0,1240,820), CA2=plano("carla",0,1240,880),
-  CASA=plano("casaL",.92,1060), CASA2=plano("casaL",1.25,1120), PANT=plano("pantallaL",.95,1000);
+  CASA=plano("casaL",.92,1060), CASA2=plano("casaL",1.25,1120), PANT=plano("pantallaL",.95,1000), CENA=plano("casaC",.95,1060), CENA2=plano("casaC",1.15,1060), MOVM=plano("movilMesa",.18,1150);
  // bocadillo de Carla, justo encima de su cabeza (coordenadas del grupo, que va desplazado 350)
  const c=CAJAS.carla;window.PIENSA=[c.x-30,c.top-350-210];
  return [[0,...A],[P(0,.3),...A],[P(0,.5),...CAM],[P(0,.62),...CAM],[P(0,.8),...L],[F[1][0]-.1,...L],
- [F[1][0]+.5,...CA],[P(1,.6),...CA2],[F[2][1],...CA],[F[3][0]+.2,...CASA],[P(3,.7),...CASA2],[F[4][0]+.3,...CASA2],[P(4,.45),...CA],[P(4,.75),...CA],
+ [F[1][0]+.5,...CA],[P(1,.6),...CA2],[F[2][1],...CA],[F[3][0]+.2,...CASA],[P(3,.7),...CASA2],[F[4][0]+.3,...CASA2],[P(4,.27),...CASA2],[P(4,.33),...CENA],[P(4,.72),...CENA2],[P(4,.82),...MOVM],[F[4][1]+.1,...MOVM],
  [F[5][0]+.3,...L],[P(5,.75),...L],[F[5][1],...PANT],[F[6][0]+.4,...CA],[F[7][0],...CA],[F[9][0],...CA],[F[9][0]+.6,...A],[F[10][1]+2,...A]];}
 let CAM=null;
 function cam(t){if(!CAM)CAM=C();let i=0;while(i<CAM.length-2&&t>CAM[i+1][0])i++;const A=CAM[i],B=CAM[i+1];const f=ease((t-A[0])/Math.max(.01,B[0]-A[0]));
@@ -233,18 +259,26 @@ window.render=function(t){
  $("oscuroL").setAttribute("opacity",domingo?.25:0);
  $("brilloL").setAttribute("opacity",.6+.4*Math.abs(Math.sin(t*2)));
  const bl2=[23.1,27.4,31.2].some(b=>t>b&&t<b+.14);$("ojosL").setAttribute("transform",bl2?"translate(0 -214) scale(1 .15) translate(0 214)":"");
+ // cena: Carla ríe y come, vapor, el móvil del mueble vibra y se enciende sin que nadie lo mire
+ $("carlaCasa").setAttribute("transform",`translate(4965 ${690+Math.sin(t*5)*4}) rotate(${Math.sin(t*3)*3})`);
+ $("tenedor").setAttribute("transform",`rotate(${-25*Math.abs(Math.sin(t*2.2))} 50 70)`);
+ $("papa").setAttribute("transform",`translate(4760 ${700+Math.sin(t*4+1)*4})`);$("nino").setAttribute("transform",`translate(5170 ${735+Math.abs(Math.sin(t*6))*-8})`);
+ $("vapor").setAttribute("transform",`translate(0 ${-((t*30)%20)})`);$("vapor").setAttribute("opacity",.5+.3*Math.sin(t*4));
+ const vib=t>P(4,.45)&&t<F[5][0];const pul=vib&&(t*2%1)<.55;
+ $("movilMesa").setAttribute("transform",`translate(${4615+(pul?Math.sin(t*90)*4:0)} 830)`);$("pantMesa").setAttribute("fill",vib?"#8fd3ff":"#2a2a40");
+ $("notiMesa").setAttribute("opacity",vib?ease((t-P(4,.45))/.3):0);
  // pantalla de Centro Luna: se ocupa el hueco
  const oc=t>P(5,.8);$("hueco").setAttribute("fill",oc?"#2bb673":"#4a3570");$("huecoT").textContent=oc?"17:00 · Lucía ✓":"17:00 · libre";
  $("pantallaL").setAttribute("transform",`translate(2650 470) scale(${oc&&t<P(5,.8)+.3?1.1:1})`);
  // MÓVIL grande
- const mv=Math.max(movil(t,P(3,.35),F[4][1]+.2),movil(t,F[5][0],P(5,.8)),movil(t,F[7][0]+.3,F[8][1]+.3));
+ const mv=Math.max(movil(t,P(3,.35),P(4,.3)),movil(t,F[5][0],P(5,.8)),movil(t,F[7][0]+.3,F[8][1]+.3));
  $("movil").style.opacity=mv;window.MV=mv;$("movil").style.transform=`translateY(${(1-mv)*300}px)`;
  let dO=0;dedo(0,0,0);
  if(t<F[4][0]+.1){pan("pBusca");const q="lifting de pestañas cerca de mí";const c=Math.floor(cl((t-P(3,.4))/1.4,0,1)*q.length);$("tecleo").textContent=q.slice(0,c)+(Math.floor(t*2)%2?"|":"");
    document.querySelectorAll(".res").forEach((e,i)=>e.style.opacity=t>P(3,.4)+1.5+i*.15?1:0);
    const rr=document.querySelector('.res[data-r="1"]');if(t>F[3][1]-.3){const r=rr.getBoundingClientRect();dedo(r.left-160+r.width/2,r.top-560+r.height/2,1,t>F[3][1]);rr.style.background="#ffe3ef"}}
- else if(t<F[5][0]+.05){pan("pChat");document.querySelectorAll(".m").forEach((e,i)=>e.style.opacity=t>F[4][0]+.3+i*1.6?1:0);
-   const hh=21*60+32+Math.floor(cl((t-P(4,.6))/1.5,0,1)*12);$("h2").textContent=`${Math.floor(hh/60)}:${String(hh%60).padStart(2,"0")} ✓✓`;}
+ else if(t<F[5][0]+.05){pan("pChat");document.querySelectorAll(".m").forEach((e,i)=>e.style.opacity=t>F[4][0]+.3+i*.8?1:0);
+   const hh=21*60+32;$("h2").textContent=`${Math.floor(hh/60)}:${String(hh%60).padStart(2,"0")} ✓✓`;}
  else if(t<F[7][0]){pan("pWeb2");const h=$("h17"),btn=$("btn2");const sel=t>P(5,.3);h.style.background=sel?"#5b3b8c":"";h.style.color=sel?"#fff":"";
    const r=sel&&t>P(5,.5)?btn.getBoundingClientRect():h.getBoundingClientRect();dO=t>P(5,.1)&&t<P(5,.65)?1:0;dedo(r.left-160+r.width/2,r.top-560+r.height/2,dO,t>P(5,.25)&&t<P(5,.32)||t>P(5,.55)&&t<P(5,.62));
    $("ok2").style.opacity=t>P(5,.62)?1:0;}
