@@ -34,6 +34,8 @@ Hay que cumplir esta guía ANTES de enseñarle un vídeo a Jesús.
   - Si un cartel estorba, se cambia el dibujo (más pequeño, recolocado).
 - **Detrás del móvil grande,** el fondo se oscurece y se desenfoca: que no asomen trozos raros.
 - **Subtítulos:**
+  - **sincronizados palabra a palabra:** cada palabra aparece cuando la voz la dice, nunca la frase entera antes de tiempo (pedido por Jesús el 2-12-2026);
+  - los tiempos se sacan con `herramientas/redes/tiempos_palabras.py voz.wav frases.js palabras.js`, que alinea el guion con la voz usando las pausas y las sílabas;
   - en trozos cortos (6 palabras como mucho, cortando en la puntuación);
   - sobre una pastilla oscura semitransparente;
   - con la palabra clave en amarillo.
