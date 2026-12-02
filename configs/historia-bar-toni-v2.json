@@ -1,0 +1,15 @@
+{"slug": "historia-bar-toni-v2", "_nota": "Prueba del «bucle» en 4 pasos (apuestas con reloj, gran pregunta, giro, reenganche), pedida por Jesús el 2-12-2026 tras ver un vídeo de storytelling. Toni y su bar son inventados y se dice en la segunda frase. Sin cifras inventadas. El reenganche promete un vídeo sobre reservas que no aparecen: hay que hacerlo.", "palabra": "YO", "musica": "suave", "tema": "color", "degradado": ["#5a1a12", "#b0402a", "#e0703a"],
+ "escenas": [
+  {"voz": "Sábado por la noche. El bar de Toni, con mesas vacías… y el de enfrente, lleno.", "clave": "vacías", "tipo": "dibujo", "dibujo": "bar-mesa-sola"},
+  {"voz": "Toni no existe, pero seguro que conoces a alguien como él. Y se pregunta: ¿qué estoy haciendo mal?", "clave": "mal", "tipo": "dibujo", "dibujo": "bar", "globo": {"titulo": "Toni", "texto": "¿Qué estoy haciendo mal?", "color": "#b0402a"}},
+  {"voz": "Él cree que es la cocina. O los precios. Pero rebobinemos al jueves.", "clave": "rebobinemos", "tipo": "dibujo", "dibujo": "bar-agobio", "globo": {"titulo": "Toni piensa", "texto": "¿Será la cocina? ¿Los precios?", "color": "#6b7280"}},
+  {"voz": "Jueves, nueve y cuarenta y siete de la noche. Un grupo de seis busca dónde cenar el sábado.", "clave": "seis", "tipo": "dibujo", "dibujo": "movil-busca-bar", "globo": {"titulo": "Jueves · 21:47", "texto": "Grupo de 6 busca cena para el sábado", "color": "#e0413a"}},
+  {"voz": "Encuentran el bar de Toni. Pero no hay carta, ni horario, ni forma de reservar.", "clave": "reservar", "tipo": "frase", "texto": "Sin carta. Sin horario. Sin reservas.", "tono": "rojo"},
+  {"voz": "En el de enfrente, sí. Dos toques… y mesa para seis.", "clave": "enfrente", "tipo": "dibujo", "dibujo": "bar-enfrente", "sello": "MESA PERDIDA"},
+  {"voz": "Ese era el problema. No era la cocina: es que no le podían reservar.", "clave": "cocina", "tipo": "dibujo", "dibujo": "bar-mesa-sola", "sello": "NO ERA LA COCINA"},
+  {"voz": "Así que Toni monta una web sencilla, con su carta y su horario.", "clave": "carta", "tipo": "captura", "imagen": "cap-bar2/web-carta.png"},
+  {"voz": "Y un botón para reservar mesa, a cualquier hora.", "clave": "reservar", "tipo": "captura", "imagen": "cap-bar/movil-reserva-hora.png"},
+  {"voz": "Ahora, las reservas le llegan mientras atiende la barra.", "clave": "barra", "tipo": "aviso", "app": "Bar de Toni · Nueva reserva", "texto": "Mesa para 6 · sábado a las 21:30"},
+  {"voz": "Pero reservar no es lo mismo que venir. En el próximo vídeo, lo que hace Toni con los que reservan… y no aparecen.", "clave": "aparecen", "tipo": "dibujo", "dibujo": "bar-mesa-vacia"},
+  {"voz": "Comenta YO y te preparo una demo gratis de tu bar, con su nombre.", "clave": "YO", "tipo": "cierre", "arriba": "Comenta", "palabra": "YO", "abajo": "y te preparo **la demo de tu bar**", "caja": true}
+ ]}
