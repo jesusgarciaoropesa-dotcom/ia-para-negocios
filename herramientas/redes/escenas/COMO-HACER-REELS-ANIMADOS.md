@@ -1,0 +1,75 @@
+# Cómo hacer los reels animados de iando (y errores que no se repiten)
+
+Aprendido con Jesús el 1 y el 2 de diciembre de 2026, con la calle de Toni y la clínica de Carla.
+Referencia buena: `estetica-carla/` (escena.html, frases.js, sfx.py) → `reels/historia-estetica-carla.mp4`.
+Hay que cumplir esta guía ANTES de enseñarle un vídeo a Jesús.
+
+## 1. Guion
+- Estructura en 4 pasos:
+  1. **Apuestas:** personaje, lo que pierde y un reloj.
+  2. **Gran pregunta:** se plantea pronto y no se resuelve enseguida.
+  3. **Giro:** él cree A y resulta que es B.
+  4. **Solución.**
+- **Cierre en bucle:** se vuelve a la escena del principio, ya resuelta, y termina con «Comenta YO».
+- **Nada de «en el próximo vídeo…».** Jesús lo quitó: no se promete lo que no está hecho.
+- **El personaje es inventado y se dice** en las primeras frases («Carla no existe, pero…»). Sin cifras inventadas.
+- **Lo que hace el servicio, tal cual:** web de citas y recordatorio **por correo** (no por WhatsApp).
+
+## 2. Lo que dice la voz, se ve
+- **Cada frase de la voz tiene su imagen.** Si la voz dice «Carla está cenando con su familia», se ve la cena, no el móvil de antes.
+- Antes de animar, hacer una tabla frase → qué se ve. Al revisar, comprobar frase a frase.
+- **Los dibujos cuadran con lo que se dice:**
+  - sexo del personaje;
+  - no sale un botón de «Reservar» si la voz dice que no se puede reservar;
+  - no sale un cartel de «Reservado» en una mesa que nadie ha reservado;
+  - no hay una clienta en el sillón si el aviso dice que no ha venido.
+
+## 3. Imagen
+- **Pantalla completa**, sin franja aparte para los subtítulos.
+- **Sin fondo morado:** cada reel lleva el color de su sector (opción `degradado`). Nunca empieza con una escena de solo texto.
+- **Protagonista centrado y entero.**
+  - Usar el encuadre automático `plano(id, llenar, y)`, que mide el elemento en el dibujo.
+  - Nunca poner la cámara con coordenadas a mano.
+- **Carteles y textos: o enteros o fuera del plano.** Nunca «Estética Ca…» ni «tro Luna».
+  - Si un cartel estorba, se cambia el dibujo (más pequeño, recolocado).
+- **Detrás del móvil grande,** el fondo se oscurece y se desenfoca: que no asomen trozos raros.
+- **Subtítulos:**
+  - en trozos cortos (6 palabras como mucho, cortando en la puntuación);
+  - sobre una pastilla oscura semitransparente;
+  - con la palabra clave en amarillo.
+- **El reloj de la historia,** abajo a la izquierda. Al hacerse grande (rebobinado o avance) no se monta sobre otros textos.
+- **El cierre «Comenta YO»** va opaco: no se ve el cartel por detrás.
+- **El suelo y el cielo** cubren todo el dibujo, sin franjas de otro color.
+
+## 4. Movimiento
+- **Nunca más de 1,5 s sin que pase algo:** cámara, gesto, objeto o sonido.
+- **Cámara que viaja entre planos limpios.** El barrido rápido va entre medias, desenfocado.
+- **Personajes vivos:** respiran, parpadean, miran, se encogen de hombros, se rascan, sudan, comen.
+- **Un solo escenario por historia,** con varios sitios por los que viaja la cámara (centro, competencia, casa).
+
+## 5. Sonido
+- **Los efectos siempre por debajo de la voz.**
+- **Rebobinado y avance:**
+  - con el propio audio del vídeo al revés o acelerado, a volumen bajo;
+  - DESPUÉS de la frase, sin pisar la voz;
+  - nada de sonidos sintetizados estridentes.
+- **Efectos sintetizados** (sin derechos): tictac, barridos, «pops», golpe, campanita, tecleo y vibración.
+
+## 6. Portada
+- **Portada gancho aparte**, con `portada_gancho.py`. Va en el campo portada (Instagram la usa como cover_url).
+- **NUNCA dentro del vídeo.** A Jesús le pareció raro.
+
+## 7. Capturas de la web
+- **Siempre capturas reales de la demo del sector,** sacadas con `captura_demo.py`.
+- **La base de datos va simulada:** nunca se crea una reserva ni se envía un correo de verdad.
+
+## 8. Revisión obligatoria antes de enseñarlo
+1. **Hoja de contacto con un fotograma cada 0,5 s** de TODO el vídeo, y mirarla entera.
+2. **Fotogramas grandes con una cruz amarilla en el centro** para comprobar que el protagonista está centrado.
+3. **Lista de comprobación:**
+   - cortes de carteles;
+   - solapes de textos;
+   - elementos sueltos (un dedo que se queda en pantalla);
+   - imagen que no cuadra con la voz;
+   - franjas de color.
+4. **Arreglar y volver a revisar.** No se envía nada a Jesús con un fallo conocido sin decírselo.
