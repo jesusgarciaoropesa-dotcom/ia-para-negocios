@@ -26,6 +26,9 @@ iconos/) y la hoja de comentarios de Instagram donde se escribe y publica la pal
 Voz (opcional, añadida el 24-11-2026 a petición de Jesús): "voz" en cada paso y "voz_cierre" (frases cortas que caben en
 lo que dura cada paso; si la voz es más larga, se congela el último fotograma del paso). Se pide como en los reels
 «historia»: --pedido-voz imprime la sentencia SQL (UN audio Gemini «Achird» para todo); --sin-voz hace una vista previa muda.
+Voz en la demo normal (añadida el 02-12-2026 a petición de Jesús: «que la voz vaya acorde a lo que aparece en pantalla»):
+"voz_tramos": [{"voz": "..."}, ...] y "voz_cierre"; en acciones, {"paso": n} (1, 2, …) marca dónde empieza el tramo n.
+Cada tramo dura lo que su trozo de demo o lo que tarda su frase (si es más larga, se congela el último fotograma).
 Necesita: node + playwright (ya instalados), ffmpeg, y `pip install --break-system-packages fonttools brotli pillow`.
 """
 import json, os, re, subprocess, sys, shutil, socket, time, http.server, threading, functools
@@ -412,7 +415,31 @@ def main():
     if sistema:
         return montar_sistema(cfg, trabajo, reels, slug, ff, run)
     piezas(cfg, trabajo)
-    run([ff, '-y', '-f', 'concat', '-safe', '0', '-i', 'cuadros.txt', '-vf', f'scale={SW}:{SH}:flags=lanczos,fps=30,format=yuv420p', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', 'pantalla.mp4'])
+    voces = None
+    if cfg.get('voz_tramos'):
+        voces, grupos = voces_sistema(cfg)
+        if not voces and not cfg.get('_sin_voz'):
+            sys.exit('Falta la voz. Pídela con --pedido-voz (o usa --sin-voz para una vista previa).')
+    run([ff, '-y', '-f', 'concat', '-safe', '0', '-i', 'cuadros.txt', '-vf', f'scale={SW}:{SH}:flags=lanczos,fps=30,format=yuv420p', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18',
+         'pantalla0.mp4' if voces else 'pantalla.mp4'])
+    ANTES, DESPUES = 0.3, 0.45
+    if voces:   # cada tramo dura lo que su trozo de demo o lo que tarda su frase
+        dura = lambda f: float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', os.path.join(trabajo, f)]).decode().strip())
+        dur0 = dura('pantalla0.mp4'); n = len(cfg['voz_tramos'])
+        marcas = json.load(open(os.path.join(trabajo, 'pasos.json'))); ini = {}
+        for m in marcas: ini.setdefault(int(m['paso']), float(m['t']))
+        t0 = [0.0] + [ini.get(k + 1) for k in range(1, n)]
+        for k in range(1, n):
+            if t0[k] is None: t0[k] = t0[k - 1]
+        seg0 = [(t0[k], t0[k + 1] if k + 1 < n else dur0) for k in range(n)]
+        largos, extra = [], []
+        for k, (a, b) in enumerate(seg0):
+            v = len(voces[k][0]) / 2 / voces[k][1]
+            L = max(b - a, ANTES + v + DESPUES); largos.append(L); extra.append(max(0.0, L - (b - a)))
+        fc = ''.join(f"[0:v]trim=start={a:.3f}:end={b:.3f},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration={e:.3f}[s{k}];" for k, ((a, b), e) in enumerate(zip(seg0, extra)))
+        fc += ''.join(f'[s{k}]' for k in range(n)) + f'concat=n={n}:v=1:a=0[v]'
+        run([ff, '-y', '-i', 'pantalla0.mp4', '-filter_complex', fc, '-map', '[v]', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', 'pantalla.mp4'])
+        tiempos = [sum(largos[:k]) for k in range(n)]
     dur = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', os.path.join(trabajo, 'pantalla.mp4')]).decode().strip())
     cierre = 2.8
     # "cierre_comentarios": true → el mismo cierre animado del modo sistema («Para tu negocio» + hoja de comentarios
@@ -421,7 +448,22 @@ def main():
         cierre_sistema(cfg, trabajo, ttf('600'), ttf('800'))
         run([ff, '-y', '-f', 'concat', '-safe', '0', '-i', 'cierre.txt', '-vf', 'fps=30,format=yuv420p,setsar=1', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', 'cierre.mp4'])
         cierre = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', os.path.join(trabajo, 'cierre.mp4')]).decode().strip())
+        if voces and len(voces) > len(cfg['voz_tramos']):   # que la frase del cierre quepa entera
+            vc = len(voces[-1][0]) / 2 / voces[-1][1]
+            if ANTES + vc + 1.0 > cierre:
+                run([ff, '-y', '-i', 'cierre.mp4', '-vf', f'tpad=stop_mode=clone:stop_duration={ANTES + vc + 1.0 - cierre:.3f}', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', 'cierre2.mp4'])
+                os.replace(os.path.join(trabajo, 'cierre2.mp4'), os.path.join(trabajo, 'cierre.mp4')); cierre = ANTES + vc + 1.0
     total = dur + cierre
+    audio_in = []
+    if voces:
+        import wave
+        sr = voces[0][1]; buf = bytearray(int((total + 0.5) * sr) * 2)
+        inicios_voz = [t + ANTES for t in tiempos] + [dur + ANTES]
+        for (pcm, _), ti in zip(voces, inicios_voz):
+            i0 = int(ti * sr) * 2; buf[i0:i0 + len(pcm)] = pcm[:max(0, len(buf) - i0)]
+        with wave.open(os.path.join(trabajo, 'voz.wav'), 'wb') as w:
+            w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(bytes(buf))
+        audio_in = ['-i', 'voz.wav']
     musica = os.path.join(REDES, 'musica', f"{cfg.get('musica', 'suave')}.wav")
     fin_in = (['-i', 'cierre.mp4'] if cfg.get('cierre_comentarios') else ['-i', 'cierre.png'])
     fin_f = ("[4:v]fps=30,format=yuv420p,setsar=1,fade=t=in:st=0:d=0.35[fin];" if cfg.get('cierre_comentarios') else
@@ -429,15 +471,18 @@ def main():
     filtro = (f"[1:v]format=rgba[p];[p][3:v]alphamerge[pr];[0:v][pr]overlay={X}:{Y}[a];[a][2:v]overlay=0:0,format=yuv420p,setsar=1[demo];"
               f"{fin_f}"
               f"[demo][fin]concat=n=2:v=1:a=0[v];"
-              f"[5:a]atrim=0:{total:.2f},afade=t=in:d=0.6,afade=t=out:st={total - 1.2:.2f}:d=1.2,volume=0.55[m]")
+              + (f"[6:a]aresample=44100,apad,atrim=0:{total:.2f},asplit=2[vz][sc];"
+                 f"[5:a]aresample=44100,atrim=0:{total:.2f},volume=0.22,afade=t=in:d=0.6,afade=t=out:st={total - 1.2:.2f}:d=1.2[mu];"
+                 "[mu][sc]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[md];[vz][md]amix=inputs=2:duration=first:normalize=0[m]"
+                 if voces else f"[5:a]atrim=0:{total:.2f},afade=t=in:d=0.6,afade=t=out:st={total - 1.2:.2f}:d=1.2,volume=0.55[m]"))
     run([ff, '-y', '-loop', '1', '-t', f'{dur:.2f}', '-i', 'fondo.png', '-i', 'pantalla.mp4', '-loop', '1', '-t', f'{dur:.2f}', '-i', 'marco.png',
-         '-loop', '1', '-t', f'{dur:.2f}', '-i', 'mascara.png'] + fin_in + ['-stream_loop', '-1', '-i', musica,
+         '-loop', '1', '-t', f'{dur:.2f}', '-i', 'mascara.png'] + fin_in + ['-stream_loop', '-1', '-i', musica] + audio_in + [
          '-filter_complex', filtro, '-map', '[v]', '-map', '[m]', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-r', '30',
          '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', '-t', f'{total:.2f}', os.path.join(reels, f'{slug}.mp4')])
     run([ff, '-y', '-ss', '1.2', '-i', os.path.join(reels, f'{slug}.mp4'), '-frames:v', '1', '-q:v', '2', os.path.join(reels, f'{slug}-portada.jpg')])
     shutil.rmtree(trabajo, ignore_errors=True)
     print(json.dumps({'reel': f'reels/{slug}.mp4', 'portada': f'reels/{slug}-portada.jpg', 'segundos': round(total, 1)}, ensure_ascii=False))
-    if total > 30:
+    if total > (40 if voces else 30):
         print('Aviso: dura más de 30 s; quita esperas o acciones.')
 
 
@@ -452,7 +497,8 @@ def frases_voz(cfg):
     """Frases que lee la voz: las de cada paso ("voz") y las del cierre ("voz_cierre"), partidas por frases."""
     def partir(t):
         return [f.strip() for f in re.split(r'(?<=[.!?])\s+', (t or '').strip()) if f.strip()]
-    grupos = [partir(ps.get('voz')) for ps in cfg['pasos']] + [partir(cfg.get('voz_cierre'))]
+    tramos = cfg.get('pasos') or cfg.get('voz_tramos') or []
+    grupos = [partir(ps.get('voz')) for ps in tramos] + [partir(cfg.get('voz_cierre'))]
     return grupos
 
 

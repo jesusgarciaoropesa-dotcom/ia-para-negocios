@@ -205,6 +205,9 @@ reserva de principio a fin. Música suave, sin voz; un titular arriba y el cierr
 - Publicación: `tipo` reel, `comentario` = `Demo en el móvil · <demo>`, texto con el beneficio para ese tipo de
   negocio y la línea de comentar; `guia` = `https://iando.xyz/servicios.html?utm_source=instagram&utm_medium=dm`.
   El cierre del vídeo dice «Comenta PALABRA y te enseño cómo sería la tuya».
+- **Voz** (opcional, Jesús la pidió el 02-12-2026 para la de veterinaria: «que vaya acorde a lo que aparece en pantalla»):
+  `"voz_tramos": [{"voz": ...}]` (una frase corta por tramo, contando lo que hace el dedo en ese momento), `{"paso": n}`
+  en `acciones` donde empieza el tramo n, y `"voz_cierre"`. Pídela con `--pedido-voz` como en el modo sistema. Ejemplo: `configs/veterinaria-ejemplo-movil.json`.
 
 ### Sistema completo en 4 pasos (añadido el 24-11-2026)
 Variante de la demo en el móvil que vende **el paquete entero** en un reel de 20-30 s: **Web → Citas online →
