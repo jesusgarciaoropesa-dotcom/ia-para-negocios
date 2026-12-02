@@ -1,0 +1,135 @@
+{
+ "slug": "servicio-panel-gimnasio",
+ "_nota": "Reel de servicio (2-12-2026, iando-redes). Formato: el panel del negocio por dentro, estilo «móvil» (reel_movil.py). Gimnasio inventado (demos/gimnasio-ejemplo). Capturas reales de la web (captura_demo.py, base de datos simulada) y del panel citas/ de main con tablas de mentira (montar.py --probar con configs/cap-gimnasio-panel.json). Mensajes y nombres inventados. Sin cifras ni precios.",
+ "palabra": "YO",
+ "musica": "animada",
+ "escenas": [
+  {
+   "voz": "¿Cuántas horas reservadas se te quedan vacías en el gimnasio?",
+   "titulo": "¿Cuántas horas se te quedan **vacías**?",
+   "tipo": "notis",
+   "hora": "19:12",
+   "notis": [
+    [
+     "Álex",
+     "¡Perdona! Se me pasó la de las 7"
+    ],
+    [
+     "Sara",
+     "¿Mañana tenía funcional?"
+    ],
+    [
+     "Marcos",
+     "Hoy no llego, lo siento"
+    ]
+   ],
+   "fecha": "sábado, 12 de diciembre"
+  },
+  {
+   "voz": "Se le olvidó. Y tú, con el entrenador esperando y la hora perdida.",
+   "titulo": "Se le olvidó… y la hora, **perdida**",
+   "tipo": "whatsapp",
+   "contacto": "Álex",
+   "sello": "HORA PERDIDA",
+   "mensajes": [
+    {
+     "de": "el",
+     "texto": "¡Perdona! Se me pasó por completo la de las 19:00 🙈",
+     "hora": "19:12"
+    }
+   ]
+  },
+  {
+   "voz": "Con tu web, reservan solos: entrenamiento, día y hora libre.",
+   "titulo": "Reservan **solos**, desde tu web",
+   "tipo": "capturas",
+   "imagenes": [
+    "cap-gimnasio/1.png",
+    "cap-gimnasio/3.png",
+    "cap-gimnasio/5.png"
+   ],
+   "toques": [
+    [
+     378,
+     865
+    ],
+    [
+     473,
+     829
+    ],
+    null
+   ]
+  },
+  {
+   "voz": "Y así es tu panel por dentro: las horas de hoy, en tu móvil.",
+   "titulo": "Tu **panel** por dentro",
+   "tipo": "capturas",
+   "imagenes": [
+    "cap-gimnasio/panel-dia.png"
+   ],
+   "toques": [
+    [
+     657,
+     570
+    ]
+   ]
+  },
+  {
+   "voz": "Las reservas nuevas te salen por confirmar. Un toque, y confirmada.",
+   "titulo": "Un **toque**, y confirmada",
+   "tipo": "capturas",
+   "imagenes": [
+    "cap-gimnasio/panel-confirmar.png",
+    "cap-gimnasio/panel-confirmada.png"
+   ],
+   "toques": [
+    [
+     378,
+     966
+    ],
+    null
+   ]
+  },
+  {
+   "voz": "El día antes, el recordatorio por WhatsApp ya va escrito. Lo mandas con un toque.",
+   "titulo": "El **recordatorio**, ya escrito",
+   "tipo": "capturas",
+   "imagenes": [
+    "cap-gimnasio/panel-recordar.png",
+    "cap-gimnasio/panel-whatsapp.png"
+   ],
+   "toques": [
+    [
+     192,
+     846
+    ],
+    null
+   ]
+  },
+  {
+   "voz": "Y si no puede venir, te avisa a tiempo y le cambias la hora.",
+   "titulo": "Te avisa **a tiempo**",
+   "tipo": "whatsapp",
+   "contacto": "Álex",
+   "desde": 1,
+   "mensajes": [
+    {
+     "de": "yo",
+     "texto": "Hola Álex, te recuerdo tu cita mañana a las 19:00 para Entrenamiento personal en Tu gimnasio. Si no puedes venir, avísame por aquí. ¡Gracias!",
+     "hora": "10:57"
+    },
+    {
+     "de": "el",
+     "texto": "Mañana no llego, ¿me la cambias al viernes?",
+     "hora": "11:04"
+    }
+   ]
+  },
+  {
+   "voz": "Comenta YO y te preparo una demo gratis con el nombre de tu gimnasio.",
+   "titulo": "¿Quieres el de tu **gimnasio**?",
+   "tipo": "cierre",
+   "abajo": "y te preparo una demo gratis<br>con el nombre de tu gimnasio"
+  }
+ ]
+}

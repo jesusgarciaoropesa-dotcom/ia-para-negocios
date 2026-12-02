@@ -1,0 +1,7 @@
+{"etiqueta": "GIMNASIOS",
+ "titular": "Cada reserva olvidada es una **hora** que pierdes",
+ "hora": "19:12", "globo": "4",
+ "mensajes": [["Álex", "¡Perdona! Se me pasó la clase", "19:05"],
+              ["Sara", "¿Mañana tenía funcional?", "19:08"],
+              ["Marcos", "Hoy no llego, lo siento", "19:10"],
+              ["Rubén", "Al final no voy, ¡otro día!", "19:12"]]}

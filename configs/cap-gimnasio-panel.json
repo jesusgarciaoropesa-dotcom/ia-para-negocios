@@ -1,0 +1,391 @@
+{
+ "slug": "cap-gimnasio-panel",
+ "demo": "gimnasio-ejemplo",
+ "musica": "suave",
+ "palabra": "YO",
+ "colores": {
+  "arriba": "#eef5f0",
+  "abajo": "#cfe3d6",
+  "tinta": "#15201a",
+  "acento": "#12753a",
+  "marcador": "#ffd84d"
+ },
+ "pasos": [
+  {
+   "titulo": "Tu web",
+   "frase": "Te encuentran desde el móvil",
+   "clave": "móvil",
+   "chips": [
+    "Hecha para el móvil",
+    "Abierta 24 horas"
+   ],
+   "voz": "¿Te llaman para coger clase justo mientras estás dando otra? Así la reserva tu alumno desde tu web, sin llamarte."
+  },
+  {
+   "titulo": "Clases online",
+   "frase": "Cogen su clase solos",
+   "clave": "solos",
+   "chips": [
+    "Sin llamadas",
+    "Coche o moto"
+   ],
+   "voz": "Elige coche o moto, el día y una hora libre. Y la coge solo, a cualquier hora."
+  },
+  {
+   "titulo": "Tu panel privado",
+   "frase": "Todas tus clases en un sitio",
+   "clave": "clases",
+   "chips": [
+    "Confirmas con un toque",
+    "Desde tu móvil"
+   ],
+   "voz": "Tú la ves en tu panel privado y la confirmas con un toque."
+  },
+  {
+   "titulo": "Recordatorio",
+   "frase": "Ya escrito, con un toque",
+   "clave": "toque",
+   "chips": [
+    "Mensaje ya escrito",
+    "Por WhatsApp"
+   ],
+   "voz": "Y el día antes, el recordatorio por WhatsApp ya va escrito. Lo mandas con un toque."
+  }
+ ],
+ "sectores": [
+  "Autoescuelas",
+  "Gimnasios",
+  "Academias",
+  "Fisios",
+  "Peluquerías",
+  "Talleres",
+  "Restaurantes",
+  "Uñas y estética"
+ ],
+ "mocks": {
+  "servicios": [
+   {
+    "id": "s1",
+    "nombre": "Primera visita y valoración",
+    "duracion_minutos": 30
+   },
+   {
+    "id": "s2",
+    "nombre": "Entrenamiento personal",
+    "duracion_minutos": 60
+   },
+   {
+    "id": "s3",
+    "nombre": "Clase de funcional",
+    "duracion_minutos": 45
+   }
+  ],
+  "huecos": [
+   "16:00",
+   "16:45",
+   "17:30",
+   "18:15",
+   "19:00",
+   "19:45"
+  ],
+  "tablas": {
+   "negocios": [
+    {
+     "id": "demo",
+     "nombre": "Tu gimnasio",
+     "config": {
+      "intervalo_min": 30,
+      "horario": {
+       "1": [
+        [
+         "07:00",
+         "22:00"
+        ]
+       ],
+       "2": [
+        [
+         "07:00",
+         "22:00"
+        ]
+       ],
+       "3": [
+        [
+         "07:00",
+         "22:00"
+        ]
+       ],
+       "4": [
+        [
+         "07:00",
+         "22:00"
+        ]
+       ],
+       "5": [
+        [
+         "07:00",
+         "22:00"
+        ]
+       ],
+       "6": [
+        [
+         "09:00",
+         "14:00"
+        ]
+       ],
+       "7": []
+      },
+      "tema": {
+       "nombre": "Tu gimnasio",
+       "colores": {
+        "fondo": "#f3f3f1",
+        "tarjeta": "#ffffff",
+        "borde": "#d6d8db",
+        "primario": "#e3262d",
+        "oscuro": "#16181b"
+       },
+       "fuentes": {
+        "titulos": "Teko:wght@500;600",
+        "texto": "Libre Franklin:wght@400;600;700"
+       }
+      }
+     }
+    }
+   ],
+   "servicios": [
+    {
+     "id": "s1",
+     "negocio_id": "demo",
+     "nombre": "Primera visita y valoración",
+     "precio_desde": null,
+     "duracion_minutos": 30
+    },
+    {
+     "id": "s2",
+     "negocio_id": "demo",
+     "nombre": "Entrenamiento personal",
+     "precio_desde": null,
+     "duracion_minutos": 60
+    },
+    {
+     "id": "s3",
+     "negocio_id": "demo",
+     "nombre": "Clase de funcional",
+     "precio_desde": null,
+     "duracion_minutos": 45
+    }
+   ],
+   "clientes": [
+    {
+     "id": "c1",
+     "negocio_id": "demo",
+     "nombre": "Álex",
+     "telefono": "600123456",
+     "email": null,
+     "created_at": "2026-11-01T10:00:00"
+    },
+    {
+     "id": "c2",
+     "negocio_id": "demo",
+     "nombre": "Marcos",
+     "telefono": "600222333",
+     "email": null,
+     "created_at": "2026-11-01T10:00:00"
+    },
+    {
+     "id": "c3",
+     "negocio_id": "demo",
+     "nombre": "Elena",
+     "telefono": "600444555",
+     "email": null,
+     "created_at": "2026-11-01T10:00:00"
+    },
+    {
+     "id": "c4",
+     "negocio_id": "demo",
+     "nombre": "Sara",
+     "telefono": "600666777",
+     "email": null,
+     "created_at": "2026-11-01T10:00:00"
+    },
+    {
+     "id": "c5",
+     "negocio_id": "demo",
+     "nombre": "Rubén",
+     "telefono": "600888999",
+     "email": null,
+     "created_at": "2026-11-01T10:00:00"
+    }
+   ],
+   "reservas": [
+    {
+     "id": "r1",
+     "negocio_id": "demo",
+     "fecha": "MANANA",
+     "hora": "19:00:00",
+     "estado": "pendiente",
+     "notas": null,
+     "servicio_id": "s2",
+     "cliente_id": "c1",
+     "created_at": "2026-11-24T08:00:00",
+     "clientes": {
+      "nombre": "Álex",
+      "telefono": "600123456"
+     }
+    },
+    {
+     "id": "r2",
+     "negocio_id": "demo",
+     "fecha": "HOY",
+     "hora": "07:30:00",
+     "estado": "confirmada",
+     "notas": null,
+     "servicio_id": "s3",
+     "cliente_id": "c2",
+     "created_at": "2026-11-24T08:00:00",
+     "clientes": {
+      "nombre": "Marcos",
+      "telefono": "600222333"
+     }
+    },
+    {
+     "id": "r3",
+     "negocio_id": "demo",
+     "fecha": "HOY",
+     "hora": "09:00:00",
+     "estado": "confirmada",
+     "notas": null,
+     "servicio_id": "s2",
+     "cliente_id": "c3",
+     "created_at": "2026-11-24T08:00:00",
+     "clientes": {
+      "nombre": "Elena",
+      "telefono": "600444555"
+     }
+    },
+    {
+     "id": "r4",
+     "negocio_id": "demo",
+     "fecha": "HOY",
+     "hora": "10:00:00",
+     "estado": "pendiente",
+     "notas": null,
+     "servicio_id": "s1",
+     "cliente_id": "c5",
+     "created_at": "2026-11-24T08:00:00",
+     "clientes": {
+      "nombre": "Rubén",
+      "telefono": "600888999"
+     }
+    },
+    {
+     "id": "r5",
+     "negocio_id": "demo",
+     "fecha": "MANANA",
+     "hora": "18:00:00",
+     "estado": "confirmada",
+     "notas": null,
+     "servicio_id": "s3",
+     "cliente_id": "c4",
+     "created_at": "2026-11-24T08:00:00",
+     "clientes": {
+      "nombre": "Sara",
+      "telefono": "600666777"
+     }
+    },
+    {
+     "id": "r6",
+     "negocio_id": "demo",
+     "fecha": "HOY",
+     "hora": "11:00:00",
+     "estado": "confirmada",
+     "notas": null,
+     "servicio_id": "s3",
+     "cliente_id": "c4",
+     "created_at": "2026-11-24T08:00:00",
+     "clientes": {
+      "nombre": "Sara",
+      "telefono": "600666777"
+     }
+    }
+   ],
+   "dias_bloqueados": []
+  }
+ },
+ "acciones": [
+  {
+   "paso": 1
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "paso": 2
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "paso": 3
+  },
+  {
+   "ir": "citas/index.html?n=demo"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "tocar": "#porConfirmar button, #porConfirmar [data-id]"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "tocar": "#hojaCont [data-h=\"confirmada\"]"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "paso": 4
+  },
+  {
+   "tocar": "#tiraDias [data-f=\"{MANANA}\"]"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "tocar": "#lineaDia [data-abrir=\"r1\"]"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "tocar": "#hojaCont [data-h=\"editar\"]"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "tocar": "#edClose"
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "tocar": "#lineaDia [data-abrir=\"r1\"]"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "whatsapp": "#hojaCont a.wa",
+   "nombre": "Álex"
+  },
+  {
+   "esperar": 1200
+  }
+ ],
+ "voz_cierre": "Sirve para autoescuelas, gimnasios y cualquier negocio con citas. Comenta YO y te preparo una demo gratis con el nombre de tu autoescuela.",
+ "_nota": "Reel de servicio (2-12-2026, iando-redes). Demo en el móvil (modo sistema, voz en toda la demo) de demos/autoescuela-ejemplo (autoescuela inventada). Panel citas/ con tablas de mentira. Servicios y duraciones copiados de la demo; sin precios."
+}

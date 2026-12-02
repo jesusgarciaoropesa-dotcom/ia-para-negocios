@@ -1,0 +1,412 @@
+{
+ "slug": "servicio-movil-autoescuela",
+ "demo": "autoescuela-ejemplo",
+ "musica": "suave",
+ "palabra": "YO",
+ "colores": {
+  "arriba": "#eef5f0",
+  "abajo": "#cfe3d6",
+  "tinta": "#15201a",
+  "acento": "#12753a",
+  "marcador": "#ffd84d"
+ },
+ "pasos": [
+  {
+   "titulo": "Tu web",
+   "frase": "Te encuentran desde el móvil",
+   "clave": "móvil",
+   "chips": [
+    "Hecha para el móvil",
+    "Abierta 24 horas"
+   ],
+   "voz": "¿Te llaman para coger clase justo mientras estás dando otra? Así la reserva tu alumno desde tu web, sin llamarte."
+  },
+  {
+   "titulo": "Clases online",
+   "frase": "Cogen su clase solos",
+   "clave": "solos",
+   "chips": [
+    "Sin llamadas",
+    "Coche o moto"
+   ],
+   "voz": "Elige coche o moto, el día y una hora libre. Y la coge solo, a cualquier hora."
+  },
+  {
+   "titulo": "Tu panel privado",
+   "frase": "Todas tus clases en un sitio",
+   "clave": "clases",
+   "chips": [
+    "Confirmas con un toque",
+    "Desde tu móvil"
+   ],
+   "voz": "Tú la ves en tu panel privado y la confirmas con un toque."
+  },
+  {
+   "titulo": "Recordatorio",
+   "frase": "Ya escrito, con un toque",
+   "clave": "toque",
+   "chips": [
+    "Mensaje ya escrito",
+    "Por WhatsApp"
+   ],
+   "voz": "Y el día antes, el recordatorio por WhatsApp ya va escrito. Lo mandas con un toque."
+  }
+ ],
+ "sectores": [
+  "Autoescuelas",
+  "Gimnasios",
+  "Academias",
+  "Fisios",
+  "Peluquerías",
+  "Talleres",
+  "Restaurantes",
+  "Uñas y estética"
+ ],
+ "mocks": {
+  "servicios": [
+   {
+    "id": "s1",
+    "nombre": "Clase práctica de coche",
+    "duracion_minutos": 45
+   },
+   {
+    "id": "s2",
+    "nombre": "Clase práctica de moto",
+    "duracion_minutos": 45
+   },
+   {
+    "id": "s3",
+    "nombre": "Información y matrícula",
+    "duracion_minutos": 20
+   }
+  ],
+  "huecos": [
+   "16:00",
+   "16:45",
+   "17:30",
+   "18:15",
+   "19:00",
+   "19:45"
+  ],
+  "tablas": {
+   "negocios": [
+    {
+     "id": "demo",
+     "nombre": "Tu autoescuela",
+     "config": {
+      "intervalo_min": 45,
+      "horario": {
+       "1": [
+        [
+         "08:00",
+         "14:00"
+        ],
+        [
+         "16:00",
+         "21:00"
+        ]
+       ],
+       "2": [
+        [
+         "08:00",
+         "14:00"
+        ],
+        [
+         "16:00",
+         "21:00"
+        ]
+       ],
+       "3": [
+        [
+         "08:00",
+         "14:00"
+        ],
+        [
+         "16:00",
+         "21:00"
+        ]
+       ],
+       "4": [
+        [
+         "08:00",
+         "14:00"
+        ],
+        [
+         "16:00",
+         "21:00"
+        ]
+       ],
+       "5": [
+        [
+         "08:00",
+         "14:00"
+        ],
+        [
+         "16:00",
+         "21:00"
+        ]
+       ],
+       "6": [],
+       "7": []
+      },
+      "tema": {
+       "nombre": "Tu autoescuela",
+       "colores": {
+        "fondo": "#f5f7f5",
+        "tarjeta": "#ffffff",
+        "borde": "#cfd8d2",
+        "primario": "#12753a",
+        "oscuro": "#0c3a20"
+       },
+       "fuentes": {
+        "titulos": "Nunito:wght@700;800",
+        "texto": "Nunito Sans:wght@400;600;700"
+       }
+      }
+     }
+    }
+   ],
+   "servicios": [
+    {
+     "id": "s1",
+     "negocio_id": "demo",
+     "nombre": "Clase práctica de coche",
+     "precio_desde": null,
+     "duracion_minutos": 45
+    },
+    {
+     "id": "s2",
+     "negocio_id": "demo",
+     "nombre": "Clase práctica de moto",
+     "precio_desde": null,
+     "duracion_minutos": 45
+    },
+    {
+     "id": "s3",
+     "negocio_id": "demo",
+     "nombre": "Información y matrícula",
+     "precio_desde": null,
+     "duracion_minutos": 20
+    }
+   ],
+   "clientes": [
+    {
+     "id": "c1",
+     "negocio_id": "demo",
+     "nombre": "Lucía",
+     "telefono": "600123456",
+     "email": "lucia@ejemplo.com",
+     "created_at": "2026-11-01T10:00:00"
+    },
+    {
+     "id": "c2",
+     "negocio_id": "demo",
+     "nombre": "Marcos",
+     "telefono": "600222333",
+     "email": null,
+     "created_at": "2026-11-01T10:00:00"
+    },
+    {
+     "id": "c3",
+     "negocio_id": "demo",
+     "nombre": "Elena",
+     "telefono": "600444555",
+     "email": null,
+     "created_at": "2026-11-01T10:00:00"
+    },
+    {
+     "id": "c4",
+     "negocio_id": "demo",
+     "nombre": "Andrés",
+     "telefono": "600666777",
+     "email": null,
+     "created_at": "2026-11-01T10:00:00"
+    }
+   ],
+   "reservas": [
+    {
+     "id": "r1",
+     "negocio_id": "demo",
+     "fecha": "MANANA",
+     "hora": "17:30:00",
+     "estado": "pendiente",
+     "notas": null,
+     "servicio_id": "s1",
+     "cliente_id": "c1",
+     "created_at": "2026-11-24T08:00:00",
+     "clientes": {
+      "nombre": "Lucía",
+      "telefono": "600123456"
+     }
+    },
+    {
+     "id": "r2",
+     "negocio_id": "demo",
+     "fecha": "HOY",
+     "hora": "08:45:00",
+     "estado": "confirmada",
+     "notas": null,
+     "servicio_id": "s1",
+     "cliente_id": "c2",
+     "created_at": "2026-11-24T08:00:00",
+     "clientes": {
+      "nombre": "Marcos",
+      "telefono": "600222333"
+     }
+    },
+    {
+     "id": "r3",
+     "negocio_id": "demo",
+     "fecha": "HOY",
+     "hora": "16:00:00",
+     "estado": "confirmada",
+     "notas": null,
+     "servicio_id": "s2",
+     "cliente_id": "c3",
+     "created_at": "2026-11-24T08:00:00",
+     "clientes": {
+      "nombre": "Elena",
+      "telefono": "600444555"
+     }
+    },
+    {
+     "id": "r4",
+     "negocio_id": "demo",
+     "fecha": "HOY",
+     "hora": "18:15:00",
+     "estado": "confirmada",
+     "notas": null,
+     "servicio_id": "s1",
+     "cliente_id": "c4",
+     "created_at": "2026-11-24T08:00:00",
+     "clientes": {
+      "nombre": "Andrés",
+      "telefono": "600666777"
+     }
+    },
+    {
+     "id": "r5",
+     "negocio_id": "demo",
+     "fecha": "MANANA",
+     "hora": "16:45:00",
+     "estado": "confirmada",
+     "notas": null,
+     "servicio_id": "s1",
+     "cliente_id": "c3",
+     "created_at": "2026-11-24T08:00:00",
+     "clientes": {
+      "nombre": "Elena",
+      "telefono": "600444555"
+     }
+    }
+   ],
+   "dias_bloqueados": []
+  }
+ },
+ "acciones": [
+  {
+   "paso": 1
+  },
+  {
+   "esperar": 2600
+  },
+  {
+   "deslizar": "#clases",
+   "ms": 1800
+  },
+  {
+   "esperar": 1200
+  },
+  {
+   "paso": 2
+  },
+  {
+   "tocar": "#clases [data-serv=\"Clase práctica de coche\"]"
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "elegir": "#rv-fecha",
+   "valor": "{MANANA}"
+  },
+  {
+   "tocar": "#rv-sig1"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "tocar": "#rv-horas [data-h=\"17:30\"]"
+  },
+  {
+   "tocar": "#rv-sig2"
+  },
+  {
+   "escribir": "#rv-nombre",
+   "texto": "Lucía"
+  },
+  {
+   "escribir": "#rv-tel",
+   "texto": "600123456"
+  },
+  {
+   "escribir": "#rv-email",
+   "texto": "lucia@ejemplo.com"
+  },
+  {
+   "marcar": "#rv-ok"
+  },
+  {
+   "tocar": "#rv-enviar"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "paso": 3
+  },
+  {
+   "ir": "citas/index.html?n=demo"
+  },
+  {
+   "esperar": 1200
+  },
+  {
+   "tocar": "#porConfirmar button, #porConfirmar [data-id]"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "tocar": "#hojaCont [data-h=\"confirmada\"]"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "paso": 4
+  },
+  {
+   "tocar": "#tiraDias [data-f=\"{MANANA}\"]"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "tocar": "#lineaDia [data-abrir=\"r1\"]"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "whatsapp": "#hojaCont a.wa",
+   "nombre": "Lucía"
+  },
+  {
+   "esperar": 1200
+  }
+ ],
+ "voz_cierre": "Sirve para autoescuelas, gimnasios y cualquier negocio con citas. Comenta YO y te preparo una demo gratis con el nombre de tu autoescuela.",
+ "_nota": "Reel de servicio (2-12-2026, iando-redes). Demo en el móvil (modo sistema, voz en toda la demo) de demos/autoescuela-ejemplo (autoescuela inventada). Panel citas/ con tablas de mentira. Servicios y duraciones copiados de la demo; sin precios."
+}
