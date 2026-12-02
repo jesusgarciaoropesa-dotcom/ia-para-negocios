@@ -87,5 +87,10 @@
    "abajo": "y te preparo **una demo gratis** con el nombre de tu taller",
    "caja": true
   }
+ ],
+ "degradado": [
+  "#0c2a5b",
+  "#1d4ed8",
+  "#3b82f6"
  ]
 }

@@ -181,11 +181,15 @@ window.render=function(t){
 
 
 def pagina(cfg, datos):
+    css = CSS
+    if cfg.get("degradado"):   # 2-12-2026 (estilo C de Jesús): color del sector en vez del morado
+        a, b, c = cfg["degradado"]
+        css = css.replace("#3a1f8f 0%,#1a0f45 55%,#0d0826 100%", f"{c} 0%,{b} 45%,{a} 100%").replace("border:10px solid #1a0f45", f"border:10px solid {a}")
     base = pathlib.Path(cfg.get("_ruta", ".")).parent
     for s in cfg["escenas"]:
         s["_base"] = str(base)
     escenas = "".join(f'<div class="esc">{titulo(s["titulo"])}{TIPOS[s["tipo"]](s)}</div>' for s in cfg["escenas"])
-    return (f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>{escenas}'
+    return (f'<!doctype html><html><head><meta charset="utf-8"><style>{css}</style></head><body>{escenas}'
             f'<script>window.D={json.dumps(datos)};{JS}</script></body></html>')
 
 

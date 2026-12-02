@@ -79,5 +79,10 @@
    "abajo": "y te preparo **una demo gratis** con el nombre de tu peluquería",
    "caja": true
   }
+ ],
+ "degradado": [
+  "#5c4210",
+  "#a87a1f",
+  "#d9a441"
  ]
 }

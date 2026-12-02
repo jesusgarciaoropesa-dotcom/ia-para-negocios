@@ -80,5 +80,10 @@
    "abajo": "y te enseño **la tuya con tu nombre**",
    "caja": true
   }
+ ],
+ "degradado": [
+  "#0b4f48",
+  "#0f766e",
+  "#14b8a6"
  ]
 }

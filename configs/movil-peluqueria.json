@@ -138,5 +138,10 @@
    "tipo": "cierre",
    "abajo": "y te preparo la de tu peluquería,<br>con tu nombre"
   }
+ ],
+ "degradado": [
+  "#5c4210",
+  "#a87a1f",
+  "#d9a441"
  ]
 }

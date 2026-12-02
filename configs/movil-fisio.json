@@ -137,5 +137,10 @@
    "tipo": "cierre",
    "abajo": "y te preparo la de tu clínica,<br>con tu nombre"
   }
+ ],
+ "degradado": [
+  "#0f3d33",
+  "#2e7d6b",
+  "#4fb39a"
  ]
 }

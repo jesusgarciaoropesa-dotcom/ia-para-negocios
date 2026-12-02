@@ -89,5 +89,10 @@
    "abajo": "y te preparo **la demo de tu bar**",
    "caja": true
   }
+ ],
+ "degradado": [
+  "#5a1a12",
+  "#b0402a",
+  "#e0703a"
  ]
 }

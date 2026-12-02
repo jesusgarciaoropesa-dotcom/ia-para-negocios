@@ -138,5 +138,10 @@
    "tipo": "cierre",
    "abajo": "y te preparo la de tu centro,<br>con tu nombre"
   }
+ ],
+ "degradado": [
+  "#4a0f2a",
+  "#b0285a",
+  "#e0679a"
  ]
 }
