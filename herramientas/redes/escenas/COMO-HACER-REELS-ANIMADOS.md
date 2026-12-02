@@ -12,7 +12,9 @@ Hay que cumplir esta guía ANTES de enseñarle un vídeo a Jesús.
   4. **Solución.**
 - **Cierre en bucle:** se vuelve a la escena del principio, ya resuelta, y termina con «Comenta YO».
 - **Nada de «en el próximo vídeo…».** Jesús lo quitó: no se promete lo que no está hecho.
-- **El personaje es inventado y se dice** en las primeras frases («Carla no existe, pero…»). Sin cifras inventadas.
+- **No se dice ni se etiqueta que la historia es inventada** (Jesús, 2-12-2026: ilustra lo que pasa en cualquier negocio sin este servicio). Pero **nunca** se presenta como caso real o cliente nuestro («una clienta nuestra», «historia real»), ni se inventan resultados o cifras, ni se usan nombres de negocios reales.
+- **Arranque: la pregunta y el contraste en los 2-3 primeros segundos.** En Carla, la curva de retención cayó del 57 % al 40 % entre el segundo 5 y el 9, con el arranque lento («Jueves, seis de la tarde…») y el «Carla no existe». Del segundo 9 al 55 la curva fue casi plana: la historia retiene, el arranque es lo que hay que afinar.
+- **Medir cada reel:** retención (tasa de salto, tiempo medio y curva en la app). `leer-redes` guarda `tasa_salto`, `media_visionado_ms` y `visionado_total_ms` a diario.
 - **Lo que hace el servicio, tal cual:** web de citas y recordatorio **por correo** (no por WhatsApp).
 
 ## 2. Lo que dice la voz, se ve
