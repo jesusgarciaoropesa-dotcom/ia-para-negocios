@@ -1,0 +1,197 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:I;src:url(file:///home/claude/ia-para-negocios/herramientas/redes/fuentes/inter-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:I;src:url(file:///home/claude/ia-para-negocios/herramientas/redes/fuentes/inter-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:I;src:url(file:///home/claude/ia-para-negocios/herramientas/redes/fuentes/inter-latin-400-normal.woff2);font-weight:400}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;overflow:hidden;font-family:I,sans-serif;color:#fff;position:relative;background:#3a2a10}
+#vp{position:absolute;inset:0;overflow:hidden;z-index:0}
+#mundo{position:absolute;left:0;top:0;width:3200px;height:2100px;transform-origin:0 0}
+#sombra{position:absolute;left:0;right:0;top:0;height:640px;background:linear-gradient(rgba(30,18,4,.75),rgba(30,18,4,0));z-index:2}
+#cap{position:absolute;z-index:6;top:210px;left:60px;right:60px;text-align:center;font-weight:800;font-size:76px;line-height:1.12;text-shadow:0 4px 18px rgba(0,0,0,.5)}
+#cap span{display:inline-block;margin:0 9px}
+#cap .k{background:#ffd23f;color:#3a2006;padding:0 12px;border-radius:12px;text-shadow:none}
+#marca{position:absolute;z-index:6;bottom:60px;right:60px;font-weight:600;font-size:34px;opacity:.85;text-shadow:0 3px 12px rgba(0,0,0,.7)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:9}
+.sello{position:absolute;left:0;right:0;margin:auto;width:fit-content;font-weight:800;font-size:76px;padding:12px 40px;border-radius:18px;border:12px solid;opacity:0;z-index:7;background:rgba(255,255,255,.9)}
+#sHueco{top:1560px;color:#d6283f;border-color:#d6283f}
+#sOk{top:1150px;color:#1f8a4c;border-color:#1f8a4c}
+#movil{position:absolute;left:200px;top:470px;width:680px;height:1440px;border-radius:80px;background:#0b0b14;border:14px solid #2b2b3d;box-shadow:0 40px 120px rgba(0,0,0,.6);overflow:hidden;z-index:5;opacity:0}
+#movil .pan{position:absolute;inset:0;display:none}
+#movil .pan.on{display:block}
+.capi{position:absolute;left:0;top:0;width:100%}
+.dedo{position:absolute;width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,.55);border:6px solid rgba(255,255,255,.95);box-shadow:0 0 0 4px rgba(0,0,0,.25);opacity:0;z-index:7}
+.marco{position:absolute;border:8px solid #ffd23f;border-radius:24px;opacity:0;box-shadow:0 0 0 2000px rgba(0,0,0,.25)}
+.lock{background:linear-gradient(#2a1838,#120a1a)}
+.reloj{text-align:center;font-size:150px;font-weight:600;color:#eee;margin-top:300px}
+.noti{position:absolute;left:28px;right:28px;top:520px;background:rgba(255,255,255,.97);border-radius:30px;padding:24px 26px;display:flex;gap:18px;align-items:flex-start;color:#111;opacity:0}
+.noti i{flex:none;width:70px;height:70px;border-radius:18px;display:grid;place-items:center;font-style:normal;font-size:36px;background:#3b82f6}
+.noti b{display:block;font-size:28px}.noti span{font-size:29px;color:#333;line-height:1.3}
+#fin{position:absolute;inset:0;z-index:8;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(40,24,4,.92)}
+#fin .yo{background:#ffd23f;color:#3a2006;font-weight:800;font-size:260px;line-height:1;padding:20px 70px;border-radius:40px;margin:30px 0}
+#fin .caja{margin-top:60px;width:840px;background:#fff;border-radius:60px;padding:30px 40px;display:flex;align-items:center;gap:24px;color:#111;font-size:44px}
+.av{width:70px;height:70px;border-radius:50%;background:#5b5bd6;display:grid;place-items:center;font-weight:800;font-size:30px;color:#fff;flex:none}
+</style></head><body>
+<script src="frases.js"></script><script src="palabras.js"></script>
+<div id="vp"><svg id="mundo" viewBox="0 0 3200 2100">
+<rect width="3200" height="2100" fill="#f3e3c8"/>
+<g transform="translate(0 350)">
+ <!-- suelo -->
+ <rect x="0" y="1010" width="3200" height="800" fill="#d9c29e"/>
+ <g opacity=".35">${''}</g>
+ <rect x="0" y="1000" width="3200" height="16" fill="#b89a70"/>
+ <!-- letrero -->
+ <g id="letrero"><rect x="1300" y="60" width="600" height="110" rx="55" fill="#3a2006"/><text x="1600" y="135" text-anchor="middle" font-family="I" font-weight="800" font-size="54" fill="#ffd23f">Tu peluquería</text></g>
+ <!-- reloj de pared -->
+ <g id="relojP" transform="translate(320 250)"><circle r="105" fill="#fff" stroke="#3a2006" stroke-width="14"/>
+  <g fill="#3a2006">${''}</g>
+  <line id="rh" x1="0" y1="0" x2="0" y2="-55" stroke="#3a2006" stroke-width="12" stroke-linecap="round"/>
+  <line id="rm" x1="0" y1="0" x2="0" y2="-80" stroke="#d6283f" stroke-width="8" stroke-linecap="round"/><circle r="10" fill="#3a2006"/></g>
+ <!-- puesto 1 (protagonista) -->
+ <g id="puesto1">
+  <rect x="620" y="230" width="300" height="420" rx="150" fill="#dff0f7" stroke="#b89a70" stroke-width="12"/>
+  <rect x="560" y="650" width="420" height="40" rx="10" fill="#7a5a30"/>
+  <rect x="600" y="600" width="30" height="50" rx="6" fill="#e76f51"/><rect x="640" y="590" width="26" height="60" rx="6" fill="#2a9d8f"/>
+  <g id="movilT" transform="translate(900 628)"><rect x="-34" y="-8" width="68" height="34" rx="8" fill="#17162b"/><rect id="pantT" x="-29" y="-4" width="58" height="26" rx="5" fill="#2a2a40"/></g>
+  <g id="sillon1" transform="translate(770 760)"><ellipse cx="0" cy="250" rx="140" ry="20" fill="#3a2a10" opacity=".35"/><rect x="-15" y="130" width="30" height="120" fill="#2c2b45"/>
+   <rect x="-120" y="100" width="240" height="46" rx="20" fill="#17162b"/><rect x="-100" y="-90" width="200" height="200" rx="40" fill="#17162b"/>
+   <g id="clienta1" opacity="0"><path d="M-95 120 L-70 -10 Q0 -45 70 -10 L95 120 Z" fill="#ffd43b"/><circle cx="0" cy="-60" r="52" fill="#f2c4a2"/>
+    <path d="M-52 -60 Q-58 -125 0 -128 Q60 -125 54 -60 Q40 -95 0 -96 Q-40 -95 -52 -60z" fill="#5b2a6e"/>
+    <circle cx="-17" cy="-55" r="5" fill="#17162b"/><circle cx="17" cy="-55" r="5" fill="#17162b"/><path d="M-12 -30 q12 10 24 0" stroke="#17162b" stroke-width="5" fill="none" stroke-linecap="round"/></g></g>
+ </g>
+ <!-- puesto 2 -->
+ <g id="puesto2">
+  <rect x="1460" y="230" width="300" height="420" rx="150" fill="#dff0f7" stroke="#b89a70" stroke-width="12"/>
+  <rect x="1400" y="650" width="420" height="40" rx="10" fill="#7a5a30"/>
+  <rect x="1440" y="600" width="30" height="50" rx="6" fill="#8e44ad"/><rect x="1480" y="590" width="26" height="60" rx="6" fill="#f4a261"/>
+  <g id="sillon2" transform="translate(1610 760)"><ellipse cx="0" cy="250" rx="140" ry="20" fill="#3a2a10" opacity=".35"/><rect x="-15" y="130" width="30" height="120" fill="#2c2b45"/>
+   <rect x="-120" y="100" width="240" height="46" rx="20" fill="#17162b"/><rect x="-100" y="-90" width="200" height="200" rx="40" fill="#17162b"/>
+   <g id="clienta2" opacity="0"><path d="M-95 120 L-70 -10 Q0 -45 70 -10 L95 120 Z" fill="#7fb3d5"/><circle cx="0" cy="-60" r="52" fill="#c68b59"/>
+    <path d="M-54 -50 Q-60 -128 0 -130 Q60 -128 54 -50 l10 60 Q30 -20 0 -95 Q-30 -20 -64 10z" fill="#111"/>
+    <circle cx="-17" cy="-55" r="5" fill="#17162b"/><circle cx="17" cy="-55" r="5" fill="#17162b"/><path d="M-12 -30 q12 10 24 0" stroke="#17162b" stroke-width="5" fill="none" stroke-linecap="round"/></g></g>
+ </g>
+ <!-- planta y puerta -->
+ <g transform="translate(2120 900)"><rect x="-40" y="0" width="80" height="100" rx="12" fill="#c0587e"/><path d="M0 0 q-50 -100 -12 -170 M0 0 q50 -110 24 -180 M0 0 q-10 -120 0 -200" stroke="#3f8f5a" stroke-width="16" fill="none" stroke-linecap="round"/></g>
+ <rect x="2300" y="200" width="620" height="800" rx="10" fill="#9fd0e8" stroke="#7a5a30" stroke-width="16"/>
+ <line x1="2610" y1="200" x2="2610" y2="1000" stroke="#7a5a30" stroke-width="12"/>
+ <!-- PELUQUERA -->
+ <g id="pelu" transform="translate(1120 560)">
+  <g id="cuerpo"><path d="M-60 130 q65 -20 130 0 l20 300 h-170z" fill="#2b2b3d"/><path d="M-40 150 h100 l10 260 h-120z" fill="#3a3a52"/>
+   <rect x="-40" y="420" width="34" height="70" rx="10" fill="#17162b"/><rect x="16" y="420" width="34" height="70" rx="10" fill="#17162b"/></g>
+  <g id="brazoI" style="transform-origin:-50px 170px"><path d="M-50 170 q-55 70 -30 150" stroke="#2b2b3d" stroke-width="32" fill="none" stroke-linecap="round"/>
+   <circle cx="-80" cy="322" r="18" fill="#e9b48a"/><path d="M-130 300 h100 q-8 50 -50 50 q-42 0 -50 -50z" fill="#fff"/><ellipse cx="-80" cy="302" rx="48" ry="10" fill="#7a2e1c"/></g>
+  <g id="cabeza"><circle cx="5" cy="50" r="62" fill="#e9b48a"/>
+   <path d="M-60 55 q-5 -90 65 -95 q70 5 65 95 q-10 -45 -65 -55 q-55 10 -65 55z" fill="#6b2a7a"/><circle cx="40" cy="-40" r="34" fill="#6b2a7a"/>
+   <g id="ojos"><circle cx="-18" cy="54" r="7" fill="#17162b"/><circle cx="28" cy="54" r="7" fill="#17162b"/></g>
+   <path id="boca" d="M-12 88 q17 -10 34 0" stroke="#17162b" stroke-width="6" fill="none" stroke-linecap="round"/>
+   <path id="gota" d="M-62 20 q12 22 0 32 q-12 -10 0 -32z" fill="#7cc4ff" opacity="0"/></g>
+  <g id="brazoD" style="transform-origin:60px 170px"><path d="M60 170 q45 80 15 165" stroke="#2b2b3d" stroke-width="32" fill="none" stroke-linecap="round"/><circle cx="75" cy="338" r="18" fill="#e9b48a"/>
+   <g id="pincel"><rect x="70" y="250" width="14" height="90" rx="5" fill="#3a2006"/><rect x="66" y="232" width="22" height="26" rx="5" fill="#7a2e1c"/></g></g>
+ </g>
+ <g id="piensa" opacity="0" transform="translate(1100 380)"><circle cx="10" cy="195" r="24" fill="#fff"/><circle cx="25" cy="245" r="14" fill="#fff"/>
+  <rect x="-200" y="-70" width="400" height="230" rx="110" fill="#fff"/>
+  <text x="0" y="80" text-anchor="middle" font-family="I" font-weight="800" font-size="150" fill="#a87a1f">?</text></g>
+ <g id="notiT" opacity="0" transform="translate(770 625)"><rect x="-200" y="-50" width="400" height="100" rx="20" fill="#fff" stroke="#e0413a" stroke-width="5"/>
+  <text x="0" y="-8" text-anchor="middle" font-family="I" font-weight="800" font-size="26" fill="#e0413a">Agenda</text>
+  <text x="0" y="28" text-anchor="middle" font-family="I" font-size="26" fill="#222">Laura · 11:00 · no ha venido</text></g>
+</g>
+</svg></div>
+<div id="sombra"></div>
+<div id="cap"></div>
+<div class="sello" id="sHueco">HUECO VACÍO</div>
+<div id="movil">
+ <div class="pan" id="pA" style="background:#fbf3e6"><img class="capi" id="c03" src="file:///home/claude/ia-para-negocios/configs/cap-peluqueria/panel-03.png"></div>
+ <div class="pan" id="pB" style="background:#fbf3e6"><img class="capi" id="c04" src="file:///home/claude/ia-para-negocios/configs/cap-peluqueria/panel-04.png"></div>
+ <div class="pan" id="pC" style="background:#fbf3e6"><img class="capi" src="file:///home/claude/ia-para-negocios/configs/cap-peluqueria/panel-03.png"><div class="marco" id="mC"></div></div>
+ <div class="pan" id="pD" style="background:#fbf3e6"><img class="capi" src="file:///home/claude/ia-para-negocios/configs/cap-peluqueria/panel-06.png"></div>
+ <div class="pan lock" id="pE"><div class="reloj">20:00</div><div style="text-align:center;font-size:32px;color:#bbb">lunes, 30 de noviembre</div>
+  <div class="noti" id="nE"><i>✉️</i><div><b>Correo · Tu peluquería</b><span>Mañana a las 10:30 te esperamos. ¿Necesitas cambiarla? Escríbenos por WhatsApp.</span></div></div></div>
+ <div class="pan" id="pF" style="background:#fbf3e6"><img class="capi" src="file:///home/claude/ia-para-negocios/configs/cap-peluqueria/panel-13.png"></div>
+ <div class="dedo" id="dedo"></div>
+</div>
+<div class="sello" id="sOk">CONFIRMADA</div>
+<div id="fin"><div style="font-size:70px;font-weight:600">Comenta</div><div class="yo">YO</div><div style="font-size:54px;font-weight:600;text-align:center">y te preparo una demo gratis<br>con el nombre de tu peluquería</div>
+ <div class="caja"><div class="av">T</div><span id="teclea"></span><b style="margin-left:auto;color:#3b82f6;font-size:36px">Publicar</b></div></div>
+<div id="flash"></div>
+<div id="marca">iando.xyz</div>
+<script>
+const $=id=>document.getElementById(id);
+const ease=x=>{x=Math.min(1,Math.max(0,x));return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const cl=(x,a,b)=>Math.min(b,Math.max(a,x));
+const F=window.FRASES, PW=window.PALABRAS;
+const P=(k,f)=>F[k][0]+(F[k][1]-F[k][0])*f;
+const W=k=>PW.filter(w=>w[2]===k);            // palabras de la frase k
+const WT=(k,i)=>W(k)[Math.min(i,W(k).length-1)][0];   // instante de la palabra i de la frase k
+// marcas del reloj
+// subtítulos palabra a palabra
+const TROZOS=[];{let cur=[];PW.forEach(w=>{if(cur.length&&(cur.length>=6||w[2]!==cur[cur.length-1][2])){TROZOS.push(cur);cur=[]}
+ cur.push(w);if(/[.,…?:!]$/.test(w[1])&&cur.length>=2){TROZOS.push(cur);cur=[]}});if(cur.length)TROZOS.push(cur);}
+function caption(t){let k=-1;for(let i=0;i<TROZOS.length;i++)if(t>=TROZOS[i][0][0])k=i;
+ const fin=k>=0?TROZOS[k][TROZOS[k].length-1][0]+1.4:0;if(k<0||(t>fin&&(k===TROZOS.length-1||t<TROZOS[k+1][0][0]))){$("cap").innerHTML="";return}
+ const tr=TROZOS[k];const key=F[tr[0][2]][3]||"";const norm=x=>x.replace(/[.,…?¿:¡!]/g,"").toLowerCase();
+ $("cap").innerHTML='<div style="display:inline-block;background:rgba(30,18,4,.55);border-radius:30px;padding:14px 16px">'+tr.filter(w=>t>=w[0]).map(w=>{
+  const isk=key&&norm(w[1])===norm(key);const q=Math.min(1,(t-w[0])/.12);
+  return `<span class="${isk?"k":""}" style="opacity:${q};transform:translateY(${(1-q)*10}px) scale(${isk?1+.12*Math.max(0,1-(t-w[0])*3):1})">${w[1]}</span>`}).join("")+'</div>';}
+// encuadre automático
+const CAJAS={};
+function medir(){const m=$("mundo");m.style.transform="none";m.style.filter="none";
+ for(const id of ["relojP","pelu","sillon1","movilT","puesto1","puesto2","letrero"]){const r=$(id).getBoundingClientRect();CAJAS[id]={x:r.left+r.width/2,y:r.top+r.height/2,w:r.width,h:r.height,top:r.top}}
+ // salón entero: de puesto1 a puesto2
+ const a=CAJAS.puesto1,b=CAJAS.puesto2;CAJAS.salon={x:(a.x+b.x)/2,y:(a.y+b.y)/2+120,w:(b.x+b.w/2)-(a.x-a.w/2)+120,h:a.h};}
+function plano(id,llenar,sy,alto){const c=CAJAS[id];const z=alto?alto/c.h:1080*llenar/c.w;return [c.x,c.y-(sy-960)/z,z]}
+let CAM=null;
+function C(){medir();
+ const RELOJ=plano("relojP",.5,1000), PELU=plano("pelu",0,1150,900), SILLON=plano("sillon1",.62,1150), SALON=plano("salon",1.0,1120), MOV=plano("movilT",.25,1150);
+ return [[0,...RELOJ],[WT(0,3)-.1,...RELOJ],[WT(0,4)+.05,...PELU],[WT(0,7)-.15,...PELU],[WT(0,8)+.15,...SILLON],[F[0][1],...SILLON],
+  [F[1][0]+.3,...SALON],[F[1][1],...SALON],[F[2][0]+.6,...MOV],[F[8][0]-.1,...MOV],[F[8][0]+.5,...SALON],[F[9][1]+2,...SALON]];}
+function cam(t){if(!CAM)CAM=C();let i=0;while(i<CAM.length-2&&t>CAM[i+1][0])i++;const A=CAM[i],B=CAM[i+1];const f=ease((t-A[0])/Math.max(.01,B[0]-A[0]));
+ const cx=A[1]+(B[1]-A[1])*f,cy=A[2]+(B[2]-A[2])*f,z=A[3]+(B[3]-A[3])*f;const vel=Math.abs(B[1]-A[1])/Math.max(.01,B[0]-A[0]);const blur=vel>900?Math.sin(f*Math.PI)*9:0;
+ const mv=window.MV||0;$("mundo").style.transform=`translate(${540-cx*z}px,${960-cy*z}px) scale(${z})`;$("mundo").style.filter=`blur(${blur+mv*14}px) brightness(${1-mv*.5})`;}
+function movil(t,a,b){return t>a&&t<b?ease((t-a)/.35)*(1-ease((t-b+.35)/.35)):0}
+function pan(id){document.querySelectorAll("#movil .pan").forEach(e=>e.classList.toggle("on",e.id===id))}
+const KX=652/780;   // escala de la captura dentro del móvil
+function dedo(x,y,o,pres){const d=$("dedo");d.style.opacity=o;d.style.left=(x*KX-45)+"px";d.style.top=(y*KX-45)+"px";d.style.transform=pres?"scale(.8)":"scale(1)"}
+function toque(t,a,x,y){ // el dedo llega en 0,35 s, pulsa y se va
+ if(t<a-.4||t>a+.45)return false;const q=ease((t-a+.4)/.35);dedo(x,y+(1-q)*160,1,t>a&&t<a+.15);return true}
+window.render=function(t){
+ caption(t);
+ const final=t>F[8][0];
+ // reloj de pared: 11:10 corriendo; al final, las 10:30 con el salón lleno
+ const min=final?30:10+t*0.4, hor=final?10:11;
+ $("rm").setAttribute("transform",`rotate(${min*6})`);$("rh").setAttribute("transform",`rotate(${(hor%12)*30+min*.5})`);
+ // peluquera
+ const resp=Math.sin(t*2.4)*4;$("cuerpo").setAttribute("transform",`translate(0 ${resp*.5})`);
+ const blink=[1.4,4.9,8.6,13.1,17.4,21.9,26.2,29.8].some(b=>t>b&&t<b+.14);
+ const miraR=t>WT(0,0)&&t<WT(0,4)?-7:0;
+ $("ojos").setAttribute("transform",(blink?"translate(0 54) scale(1 .15) translate(0 -54) ":"")+`translate(${miraR} ${miraR?-4:0})`);
+ let ang=0;const r0=WT(1,3);if(t>r0&&t<F[2][0]+.3){const q=t-r0;ang=150*ease(q/.4)+(q>.4?Math.sin(q*22)*12:0);if(t>F[1][1]-.2)ang=150*(1-ease((t-F[1][1]+.2)/.4))}
+ if(final)ang=-25+18*Math.sin(t*6);     // trabajando con el pincel
+ $("brazoD").style.transform=`rotate(${ang}deg)`;$("brazoI").style.transform=`rotate(${final?-10+6*Math.sin(t*3):Math.sin(t*1.5)*3}deg)`;
+ $("cabeza").setAttribute("transform",`translate(0 ${resp}) rotate(${t>F[1][0]&&t<F[2][0]?-4:0} 5 50)`);
+ $("boca").setAttribute("d",final?"M-14 82 q19 18 38 0":(t>F[0][0]+2.5&&t<F[2][0])?"M-12 92 q17 -14 34 0":"M-12 88 q17 -10 34 0");
+ const gp=t>r0&&t<F[2][0]?((t-r0)%1.4)/1.4:-1;$("gota").setAttribute("opacity",gp>=0?1-gp:0);$("gota").setAttribute("transform",`translate(0 ${Math.max(0,gp)*60})`);
+ const pa=t>r0-.4&&t<F[2][0]?ease((t-r0+.4)/.3):0;$("piensa").setAttribute("opacity",pa);$("piensa").setAttribute("transform",`translate(1100 380) scale(${.6+.4*pa})`);
+ // móvil del tocador: vibra con el aviso de la cita perdida
+ const vib=t>WT(0,8)&&t<F[2][0]+.4;const pul=vib&&(t*2%1)<.55;
+ $("movilT").setAttribute("transform",`translate(${900+(pul?Math.sin(t*90)*4:0)} 628)`);$("pantT").setAttribute("fill",vib||(t>F[2][0]&&t<F[8][0])?"#8fd3ff":"#2a2a40");
+ $("notiT").setAttribute("opacity",vib?ease((t-WT(0,8))/.3):0);
+ // clientas al final (bucle: el mismo salón, lleno)
+ $("clienta1").setAttribute("opacity",final?1:0);$("clienta2").setAttribute("opacity",final?1:0);
+ // sello «HUECO VACÍO» con «olvidan»
+ const sh=t>WT(1,3)&&t<F[2][0]+.2?ease((t-WT(1,3))/.22):0;$("sHueco").style.opacity=sh;$("sHueco").style.transform=`rotate(-7deg) scale(${2.2-1.2*sh})`;
+ // MÓVIL GRANDE con el panel real
+ const mv=movil(t,F[2][0]+.9,F[7][1]+.15);window.MV=mv;$("movil").style.opacity=mv;$("movil").style.transform=`translateY(${(1-mv)*300}px)`;
+ dedo(0,0,0);
+ if(t<F[3][0]){pan("pA");}
+ else if(t<F[4][0]){pan("pB");const q=ease((t-F[3][0]-.3)/(F[3][1]-F[3][0]));$("c04").style.top=`${-q*380}px`;}
+ else if(t<F[5][0]){pan("pC");const m=$("mC");m.style.left=(10*KX)+"px";m.style.top=(490*KX)+"px";m.style.width=(760*KX)+"px";m.style.height=(270*KX)+"px";
+   m.style.opacity=t>WT(4,7)?ease((t-WT(4,7))/.3):0;toque(t,F[4][1]-.1,390,565);}
+ else if(t<F[6][0]){pan("pD");toque(t,WT(5,1)+.05,390,1490);}
+ else if(t<F[7][0]){pan("pE");const a=F[6][0]+.4;$("nE").style.opacity=t>a?1:0;$("nE").style.transform=`translateY(${(1-ease((t-a)/.4))*-160}px)`;}
+ else {pan("pF");toque(t,WT(7,5),200,1600);}
+ const so=t>WT(5,2)&&t<F[6][0]+.1?ease((t-WT(5,2))/.22):0;$("sOk").style.opacity=so;$("sOk").style.transform=`rotate(-7deg) scale(${2.2-1.2*so})`;
+ cam(t);
+ $("flash").style.opacity=t>F[8][0]?ease((t-F[8][0])/.1)*(1-ease((t-F[8][0]-.12)/.3)):0;
+ const fo=t>F[9][0]-.1?ease((t-F[9][0]+.1)/.4):0;$("fin").style.opacity=fo;$("fin").querySelector(".yo").style.transform=`scale(${.6+.4*fo+.04*Math.sin(t*6)})`;
+ const c=Math.floor(Math.max(0,(t-F[9][0]-.6)/.25));$("teclea").textContent="YO".slice(0,Math.min(2,c))+(Math.floor(t*2)%2?"|":" ");
+};
+</script></body></html>
