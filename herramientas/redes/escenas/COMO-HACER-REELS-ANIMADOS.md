@@ -61,6 +61,10 @@ Hay que cumplir esta guía ANTES de enseñarle un vídeo a Jesús.
 - **Efectos sintetizados** (sin derechos): tictac, barridos, «pops», golpe, campanita, tecleo y vibración.
 
 ## 6. Portada
+- **Desde el 3-12-2026, la portada sale de la propia escena** (`herramientas/redes/portada_escena.py escena.html salida.jpg '<json>'`): un instante congelado, sin subtítulos, con el color del sector y un texto de 2-4 palabras que deja la pregunta abierta («Otra vez él…»). Nada de titulares que cuenten el reel.
+- **Que no se repitan en el perfil:** se alternan cara (primer plano con emoción), objeto (un móvil sonando, una agenda vacía) y escena. Nunca dos seguidas del mismo tipo ni del mismo color.
+- **El texto dentro del recorte 3:4 de la cuadrícula** (la franja central de 1440 px): comprobarlo con una simulación del perfil antes de enseñarla.
+- Configuración de cada portada en `configs/<slug>-portada-escena.json`.
 - **Portada gancho aparte**, con `portada_gancho.py`. Va en el campo portada (Instagram la usa como cover_url).
 - **NUNCA dentro del vídeo.** A Jesús le pareció raro.
 

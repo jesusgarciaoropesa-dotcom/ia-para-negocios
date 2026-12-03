@@ -1,0 +1,1 @@
+{"t":11.8,"foco":["meca",1150,240],"texto":"**Otra vez** él…","pos":"arriba","color":"#7a2a1f","js":"document.getElementById(\"meca\").setAttribute(\"opacity\",1);document.getElementById(\"tumbado\").setAttribute(\"opacity\",0);"}
