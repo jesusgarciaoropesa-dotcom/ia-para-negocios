@@ -15,6 +15,7 @@ from playwright.sync_api import sync_playwright
 esc, out, cfg = sys.argv[1], sys.argv[2], json.loads(sys.argv[3])
 cam = cfg.get("cam")
 txt = html.escape(cfg["texto"]); txt = re.sub(r"\*\*(.+?)\*\*", r"<em>\1</em>", txt)
+if cfg.get("sub"): txt += "<small>" + html.escape(cfg["sub"]) + "</small>"   # línea pequeña debajo (historias)
 col = cfg.get("color", "#14284a")
 arriba = cfg.get("pos", "arriba") == "arriba"
 grad = f"linear-gradient({'180deg' if arriba else '0deg'},{col}f2 0%,{col}cc 30%,{col}00 52%)"
@@ -25,6 +26,7 @@ css = f"""
  font-family:I;font-weight:800;font-size:{cfg.get('tam',138)}px;line-height:1.08;letter-spacing:-.02em;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.45)}}
 #portadaT em{{font-style:normal;background:#ffd23f;color:{col};padding:0 18px;border-radius:18px;text-shadow:none;
  box-decoration-break:clone;-webkit-box-decoration-break:clone}}
+#portadaT small{{display:block;margin-top:34px;font-size:54px;font-weight:600;letter-spacing:0}}
 #portadaG{{position:absolute;inset:0;z-index:19;background:{grad}}}
 """
 with sync_playwright() as p:
