@@ -40,8 +40,8 @@ def pagina(c):
 body{{width:1080px;height:1920px;overflow:hidden;font-family:I,sans-serif;background:radial-gradient(120% 70% at 50% 35%,#3a1f8f 0%,#1a0f45 55%,#0d0826 100%);color:#fff;position:relative}}
 .top{{position:absolute;top:270px;left:70px;right:70px;text-align:center}}
 .pill{{display:inline-block;background:#ff3b6b;color:#fff;font-weight:800;font-size:34px;letter-spacing:.06em;padding:12px 28px;border-radius:40px}}
-h1{{font-weight:800;font-size:104px;line-height:1.02;margin-top:34px;letter-spacing:-.02em}}
-h1 em{{font-style:normal;background:#ffd23f;color:#1a0f45;padding:0 14px;border-radius:14px}}
+h1{{font-weight:800;font-size:104px;line-height:1.12;margin-top:34px;letter-spacing:-.02em}}
+h1 em{{font-style:normal;background:#ffd23f;color:#1a0f45;padding:0 14px;border-radius:14px;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding-bottom:4px}}
 .phone{{position:absolute;left:190px;top:820px;width:700px;height:900px;border-radius:70px;background:#0b0b14;border:10px solid #2b2b3d;box-shadow:0 40px 120px rgba(0,0,0,.6)}}
 .hora{{position:absolute;top:70px;width:100%;text-align:center;font-size:110px;font-weight:600;color:#d9d9f0}}
 .n{{position:absolute;left:34px;right:34px;background:rgba(255,255,255,.96);color:#111;border-radius:30px;padding:20px 26px;display:flex;gap:18px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.35)}}
