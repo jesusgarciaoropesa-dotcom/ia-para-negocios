@@ -32,11 +32,11 @@ with sync_playwright() as p:
     pg.goto("file://" + esc); pg.wait_for_timeout(800)
     pg.evaluate(f"window.render({cfg['t']})")
     pg.evaluate("()=>{" + cfg.get("js", "") + "}")
-    if cfg.get("foco"):   # [id, alto en px que debe ocupar, desplazamiento vertical en px de pantalla]
-        fid, alto, dy = cfg["foco"]
+    if cfg.get("foco"):   # [id, alto en px que debe ocupar, desplazamiento vertical y (opcional) horizontal en px de pantalla]
+        fid, alto, dy, *resto = cfg["foco"]; dx = resto[0] if resto else 0
         r = pg.evaluate(f"""()=>{{const m=document.getElementById('mundo');m.style.transform='none';
           const r=document.getElementById('{fid}').getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2,r.height]}}""")
-        z = alto / r[2]; cx, cy = r[0], r[1] - dy / z
+        z = alto / r[2]; cx, cy = r[0] - dx / z, r[1] - dy / z
     else:
         cx, cy, z = cam; cy += 350
     pg.evaluate(f"""()=>{{const m=document.getElementById('mundo');
