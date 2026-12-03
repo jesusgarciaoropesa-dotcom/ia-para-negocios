@@ -390,13 +390,15 @@ function animar(e,d,lt,dur){
 
 function caption(f,t){
   const palabras=f.texto.split(" "), tot=f.texto.length; let acc=0;
-  const tiempos=palabras.map(p=>{ const ini=f.ini+f.dur*0.92*acc/tot; acc+=p.length+1; return ini; });
+  const tiempos=(f.tiempos&&f.tiempos.length===palabras.length)?f.tiempos:palabras.map(p=>{ const ini=f.ini+f.dur*0.92*acc/tot; acc+=p.length+1; return ini; });
   const trozos=[]; const TZ=window.TROZO||3; for(let i=0;i<palabras.length;i+=TZ) trozos.push([i,Math.min(palabras.length,i+TZ)]);
   if(trozos.length>1 && trozos[trozos.length-1][1]-trozos[trozos.length-1][0]===1){ const u=trozos.pop(); trozos[trozos.length-1][1]=u[1]; }
   let c=trozos[0]; for(const z of trozos) if(t>=tiempos[z[0]]) c=z;
   const limpia = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[.,;:¿?¡!«»"]/g,"").toLowerCase();
   document.getElementById("cap").innerHTML = palabras.slice(c[0],c[1]).map((p,j)=>{ const k=c[0]+j;
-    const key = f.clave && limpia(p)===limpia(f.clave); return `<span class="w${t>=tiempos[k]?" on":""}${key?" key":""}">${esc(p)}</span>`; }).join(" ");
+    const key = f.clave && limpia(p)===limpia(f.clave); const on=t>=tiempos[k];
+    // 3-12-2026 (Jesús): la palabra no se ve hasta que la voz la dice
+    return `<span class="w${on?" on":""}${key?" key":""}" style="${on?"":"visibility:hidden"}">${esc(p)}</span>`; }).join(" ");
 }
 window.render = function(t){
   let i = 0; for(let k=0;k<D.length;k++) if(t>=D[k].ini) i=k;
@@ -517,7 +519,14 @@ def main():
         else:
             sys.exit(f"Falta la voz de «{f}». Pídela con --pedido-voz (o usa --sin-voz para una vista previa).")
         pcms.append(pcm)
-        datos.append({"texto": f, "ini": round(t, 3), "dur": round(dur, 3), "clave": e.get("clave")})
+        d_ = {"texto": f, "ini": round(t, 3), "dur": round(dur, 3), "clave": e.get("clave")}
+        if pcm:   # 3-12-2026: cada palabra sale cuando la voz la dice (alineado por sílabas, tiempos_palabras.py)
+            try:
+                import tiempos_palabras
+                d_["tiempos"] = [round(t + x, 3) for x in tiempos_palabras.palabras_frase(pcm, sr, f)]
+            except Exception as ex:
+                print("AVISO: sin tiempos por palabra:", ex, file=sys.stderr)
+        datos.append(d_)
         t += dur + HUECO
     total = t - HUECO + FIN
     if total > 62:

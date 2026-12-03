@@ -141,6 +141,28 @@ def alinear(wav, frases):
     return out
 
 
+def palabras_frase(pcm, sr, texto):
+    """Inicio (s, relativo al audio de la frase) de cada palabra de una frase cuyo audio va solo (generar_historia)."""
+    x = np.frombuffer(pcm, dtype=np.int16).astype(float) / 32768
+    if not len(x):
+        return []
+    e = envolvente(x, sr); dur = len(x) / sr
+    import tempfile, os
+    return [w[0] for w in _alinear_env(e, [[0.0, dur, texto]])]
+
+
+def _alinear_env(e, frases):
+    """Igual que alinear(), pero con la envolvente ya calculada."""
+    global envolvente, leer
+    viejo_e, viejo_l = envolvente, leer
+    envolvente = lambda x, sr: e
+    leer = lambda wav: (np.zeros(1), 100)
+    try:
+        return alinear(None, frases)
+    finally:
+        envolvente, leer = viejo_e, viejo_l
+
+
 if __name__ == "__main__":
     wav, fr, salida = sys.argv[1:4]
     F = json.loads(re.search(r"window.FRASES=(\[.*\]);", open(fr, encoding="utf-8").read(), re.S).group(1))

@@ -1,27 +1,27 @@
 {
  "slug": "servicio-panel-peluqueria",
- "_nota": "Reel de servicio (1-12-2026, iando-redes, ejecución extra). Formato: el panel del negocio por dentro. Capturas reales del panel citas/ de main con datos de mentira (cap-peluqueria, hechas con montar.py --probar). Recordatorio: el correo automático de la función reservas-correos (día, hora y «¿Necesitas cambiarla o anularla? Escríbenos por WhatsApp»). 1-12-2026: primera escena con dibujo en vez de texto sobre fondo morado (petición de Jesús).",
+ "_nota": "Reel de servicio (1-12-2026, iando-redes, ejecución extra). Formato: el panel del negocio por dentro. Capturas reales del panel citas/ de main con datos de mentira (cap-peluqueria, hechas con montar.py --probar). Recordatorio: el correo automático de la función reservas-correos (día, hora y «¿Necesitas cambiarla o anularla? Escríbenos por WhatsApp»). 1-12-2026: primera escena con dibujo en vez de texto sobre fondo morado (petición de Jesús). 3-12-2026: arranque con el contraste (sillón vacío) en los primeros segundos y dibujo sin clienta (el anterior contradecía «sillón vacío»); subtítulos sincronizados palabra a palabra.",
  "palabra": "YO",
  "musica": "animada",
  "tema": "color",
  "escenas": [
   {
-   "voz": "¿Cuántas clientas se olvidan de su cita?",
-   "clave": "olvidan",
+   "voz": "Las once y diez. El tinte preparado… y el sillón, vacío.",
+   "clave": "vacío.",
    "tipo": "dibujo",
-   "dibujo": "peluqueria",
+   "dibujo": "peluqueria-vacia",
    "vibrar": true,
    "globo": {
     "titulo": "Agenda",
-    "texto": "2 citas de hoy sin confirmar",
+    "texto": "Laura · 11:00 · no ha venido",
     "color": "#e0413a"
    }
   },
   {
-   "voz": "Tú con el tinte preparado… y el sillón vacío.",
-   "clave": "vacío",
+   "voz": "¿Cuántas clientas se olvidan de su cita cada semana?",
+   "clave": "olvidan",
    "tipo": "dibujo",
-   "dibujo": "peluqueria",
+   "dibujo": "peluqueria-vacia",
    "sello": "HUECO VACÍO"
   },
   {
