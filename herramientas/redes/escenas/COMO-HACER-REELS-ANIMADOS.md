@@ -24,7 +24,8 @@ Hay que cumplir esta guía ANTES de enseñarle un vídeo a Jesús.
   - sexo del personaje;
   - no sale un botón de «Reservar» si la voz dice que no se puede reservar;
   - no sale un cartel de «Reservado» en una mesa que nadie ha reservado;
-  - no hay una clienta en el sillón si el aviso dice que no ha venido.
+  - no hay una clienta en el sillón si el aviso dice que no ha venido;
+  - las posturas se entienden a la primera: un mecánico «debajo del coche» va tumbado en su camilla con el coche levantado sobre borriquetas, no con unas piernas pintadas encima de la carrocería (parecía metido en el maletero). Lo que está detrás de algo se dibuja antes, para que quede tapado.
 
 ## 3. Imagen
 - **Pantalla completa**, sin franja aparte para los subtítulos.
