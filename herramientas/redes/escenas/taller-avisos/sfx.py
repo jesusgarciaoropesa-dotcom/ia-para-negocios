@@ -1,7 +1,8 @@
 import numpy as np, wave, json, re
 F=json.loads(re.search(r'=(\[.*\]);',open('frases.js').read(),re.S).group(1))
 PW=json.loads(re.search(r'=(\[.*\]);',open('palabras.js').read(),re.S).group(1))
-SR=44100; D=F[-1][1]+2.6; out=np.zeros(int(SR*D)); rng=np.random.default_rng(3)
+import os
+SR=44100; D=F[-1][1]+(float(open('cola.txt').read()) if os.path.exists('cola.txt') else 2.6); out=np.zeros(int(SR*D)); rng=np.random.default_rng(3)
 def W(k,i):
     w=[x for x in PW if x[2]==k]; return w[i][0]
 def add(t,x,g=1.0):
@@ -21,6 +22,8 @@ def timbre(d=.9):   # tono de llamada suave (dos notas)
 def llave():
     n=int(SR*.18); t=np.arange(n)/SR; return (np.sin(2*np.pi*2600*t)+np.sin(2*np.pi*3900*t))*np.exp(-t*30)*.12
 for k in [0.4,1.1,1.9,2.6]: add(k,llave())          # trabajando con la llave
+k=0.05
+while k<W(0,-3)-.4: add(k,timbre()); k+=1.4   # 4-12-2026: el teléfono suena desde el primer fotograma
 k=W(0,-3)-.3
 while k<F[2][0]: add(k,timbre()); k+=1.4
 for t in [W(0,-3)-.35,F[1][0]+.05,F[2][0]+.05,F[3][0]+.1,F[4][0]+.1,F[5][0]+.1]: add(t,whoosh())
@@ -29,7 +32,7 @@ add(F[3][0]+.6,whoosh(.5)); add(W(3,-2),pop(1400)); add(W(3,-1),thud()); add(W(3
 add(W(4,3),ding(1320)); add(W(5,-2),thud())
 for k in [F[5][0]+.6,F[5][0]+1.3,F[5][0]+2.0]: add(k,llave())
 add(F[6][0]+.1,whoosh(.5))
-add(F[7][0],pop(800))
+add(F[7][0],pop(800)); add(F[7][0]+.1,whoosh(.6))
 out=np.clip(out,-1,1); st=np.stack([out,out],1)
 w=wave.open('sfx.wav','wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((st*32767).astype('<i2').tobytes()); w.close()
 print(round(D,2))

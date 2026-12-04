@@ -10,7 +10,16 @@ body{width:1080px;height:1920px;overflow:hidden;font-family:I,sans-serif;color:#
 #cap{position:absolute;z-index:6;top:210px;left:60px;right:60px;text-align:center;font-weight:800;font-size:76px;line-height:1.12;text-shadow:0 4px 18px rgba(0,0,0,.5)}
 #cap span{display:inline-block;margin:0 9px}
 #cap .k{background:#ffd23f;color:#0c2a5b;padding:0 12px;border-radius:12px;text-shadow:none}
-#marca{position:absolute;z-index:6;bottom:60px;right:60px;font-weight:600;font-size:34px;opacity:.85;text-shadow:0 3px 12px rgba(0,0,0,.7)}
+#llamada{position:absolute;z-index:7;top:36px;left:50px;right:50px;height:140px;border-radius:40px;background:rgba(30,30,36,.92);display:flex;align-items:center;gap:28px;padding:0 34px;color:#fff;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+#llamada .ic{width:96px;height:96px;border-radius:50%;background:#2ecc71;display:flex;align-items:center;justify-content:center;font-size:54px}
+#llamada b{font-size:44px;display:block}#llamada span{font-size:36px;opacity:.75}
+#llamada .bt{margin-left:auto;width:80px;height:80px;border-radius:50%;background:#e0413a}
+#cta{position:absolute;z-index:8;left:30px;right:30px;bottom:95px;border-radius:40px;background:rgba(8,20,48,.92);color:#fff;text-align:center;padding:22px 30px 26px;box-shadow:0 14px 50px rgba(0,0,0,.4)}
+#cta .l1{font-size:58px;font-weight:800}#cta .l1 i{font-style:normal;background:#ffd23f;color:#0c2a5b;padding:0 18px;border-radius:16px;margin-left:10px}
+#cta .l2{font-size:34px;font-weight:600;margin-top:8px;white-space:nowrap;opacity:.9}
+#cta .caja{margin:16px auto 0;width:700px;background:#fff;border-radius:50px;padding:12px 26px;display:flex;align-items:center;gap:20px;color:#111;font-size:40px;text-align:left}
+#cta .av{width:52px;height:52px;border-radius:50%;background:#0c2a5b;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+#marca{position:absolute;z-index:9;bottom:40px;right:60px;font-weight:600;font-size:34px;opacity:.85;text-shadow:0 3px 12px rgba(0,0,0,.7)}
 #flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:9}
 .sello{position:absolute;left:0;right:0;margin:auto;width:fit-content;font-weight:800;font-size:76px;padding:12px 40px;border-radius:18px;border:12px solid;opacity:0;z-index:7;background:rgba(255,255,255,.92)}
 #sOtra{top:1500px;color:#d6283f;border-color:#d6283f}
@@ -104,8 +113,9 @@ body{width:1080px;height:1920px;overflow:hidden;font-family:I,sans-serif;color:#
  <div class="dedo" id="dedo"></div>
 </div>
 <div class="sello" id="sOk">TERMINADO</div>
-<div id="fin"><div style="font-size:70px;font-weight:600">Comenta</div><div class="yo">YO</div><div style="font-size:54px;font-weight:600;text-align:center">y te preparo una demo gratis<br>con el nombre de tu taller</div>
- <div class="caja"><div class="av">T</div><span id="teclea"></span><b style="margin-left:auto;color:#3b82f6;font-size:36px">Publicar</b></div></div>
+<div id="cta"><div class="l1">Comenta<i id="yoT">YO</i></div><div class="l2">y te preparo una demo gratis con el nombre de tu taller</div>
+ <div class="caja"><div class="av">T</div><span id="teclea"></span><b style="margin-left:auto;color:#3b82f6;font-size:34px">Publicar</b></div></div>
+<div id="llamada"><div class="ic">📞</div><div><b>Llamada entrante</b><span>Cliente · móvil</span></div><div class="bt"></div></div>
 <div id="flash"></div>
 <div id="marca">iando.xyz</div>
 <script>
@@ -137,7 +147,7 @@ function C(){medir();
  const PC=plano("coche",1.02,1150), PIER=[PC[0],PC[1]+40,PC[2]*0.97], MOVB=plano("movilB",.22,1150), CASA=plano("casa",.95,1080), CLI=plano("cliente",0,1250,700), BANCO=plano("banco",1.0,1100), TALLER=[PC[0],PC[1]+40,PC[2]*0.97];
  const PIER2=[PIER[0]-10,PIER[1]+60,PIER[2]*1.12], TALLER2=[TALLER[0]-10,TALLER[1]+60,TALLER[2]*1.12];
  return [[0,...PIER],[WT(0,-4)-.2,...PIER2],[WT(0,-3)+.1,...MOVB],[F[0][1],...MOVB],[F[1][0]+.35,...CLI],[F[1][1],...CLI],[F[2][0]+.35,...BANCO],[F[2][1],...BANCO],
-  [F[3][0]+.4,...MOVB],[F[3][1],...MOVB],[F[4][0]+.4,...CLI],[F[4][1],...CLI],[F[5][0]+.4,...TALLER],[F[6][0]+.2,...TALLER2],[F[7][1]+2,...TALLER2]];}
+  [F[3][0]+.4,...MOVB],[F[3][1],...MOVB],[F[4][0]+.4,...CLI],[F[4][1],...CLI],[F[5][0]+.4,...TALLER],[F[6][0]+.2,...TALLER2],[F[7][0]+.2,...TALLER2],[F[7][1]+.4,...PIER]];}
 function cam(t){if(!CAM)CAM=C();let i=0;while(i<CAM.length-2&&t>CAM[i+1][0])i++;const A=CAM[i],B=CAM[i+1];const f=ease((t-A[0])/Math.max(.01,B[0]-A[0]));
  const cx=A[1]+(B[1]-A[1])*f,cy=A[2]+(B[2]-A[2])*f,z=A[3]+(B[3]-A[3])*f;const vel=Math.abs(B[1]-A[1])/Math.max(.01,B[0]-A[0]);const blur=vel>900?Math.sin(f*Math.PI)*9:0;
  const mv=window.MV||0;$("mundo").style.transform=`translate(${540-cx*z}px,${960-cy*z}px) scale(${z})`;$("mundo").style.filter=`blur(${blur+mv*14}px) brightness(${1-mv*.5})`;}
@@ -181,7 +191,11 @@ window.render=function(t){
  else {pan("pB");const q=ease((t-F[6][0]-.3)/(F[6][1]-F[6][0]-.1));$("cita").style.top=`${-q*(4614*KX-1412)}px`;}
  sello("sOk",t,WT(3,-1),F[4][0]+.2);
  cam(t);
- const fo=t>F[7][0]-.1?ease((t-F[7][0]+.1)/.4):0;$("fin").style.opacity=fo;$("fin").querySelector(".yo").style.transform=`scale(${.6+.4*fo+.04*Math.sin(t*6)})`;
+ // 4-12-2026: cierre en franja (no tapa la escena) y vuelta al plano del principio para que el bucle no se note
+ const fo=t>F[7][0]-.1?ease((t-F[7][0]+.1)/.4):0;$("cta").style.opacity=fo;$("cta").style.transform=`translateY(${(1-fo)*200}px)`;$("yoT").style.display="inline-block";$("yoT").style.transform=`scale(${1+.06*Math.sin(t*6)})`;
+ if(t>F[7][0]-.1)$("cap").innerHTML="";
+ // aviso de llamada entrante desde el primer fotograma hasta que la cámara llega al móvil del banco
+ const ll=WT(0,-3)-.35, lo=t<ll?1:1-ease((t-ll)/.3);$("llamada").style.opacity=lo;$("llamada").style.transform=`translateY(${(1-lo)*-200}px) translateX(${t<ll&&(t*2.5%1)<.5?Math.sin(t*80)*4:0}px)`;
  const c=Math.floor(Math.max(0,(t-F[7][0]-.6)/.25));$("teclea").textContent="YO".slice(0,Math.min(2,c))+(Math.floor(t*2)%2?"|":" ");
 };
 </script></body></html>
