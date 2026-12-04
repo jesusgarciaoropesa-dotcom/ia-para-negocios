@@ -1,0 +1,14 @@
+{"slug": "servicio-sector-autoescuela",
+ "_nota": "Reel animado de autoescuela (4-12-2026, para el sábado 5). Lleva todo lo aprendido: primer fotograma con personaje y problema (llamada entrante desde el fotograma 0), subtítulos palabra a palabra, capturas reales de la demo autoescuela-ejemplo con datos de mentira (configs/cap-autoescuela), cierre corto con palabra del sector en franja, bucle al primer plano, sin cola quieta, sin precios, portada de escena e historia en vídeo. Historia ilustrativa: no se presenta como caso real.",
+ "palabra": "AUTOESCUELA", "musica": "animada", "tema": "color",
+ "escenas": [
+  {"voz": "Dando clase, con un alumno al volante… y suena el teléfono.", "clave": "teléfono."},
+  {"voz": "No puedes cogerlo: vas pendiente de la carretera.", "clave": "carretera."},
+  {"voz": "Y cuando por fin devuelves la llamada, ya no lo coge.", "clave": "coge."},
+  {"voz": "Te montamos una web donde tus alumnos cogen clase solos.", "clave": "solos."},
+  {"voz": "Eligen coche o moto, el día y una hora libre, sin llamarte.", "clave": "libre,"},
+  {"voz": "Tú la ves en tu panel y la confirmas con un toque.", "clave": "toque."},
+  {"voz": "Y el día antes, el recordatorio ya va escrito.", "clave": "escrito."},
+  {"voz": "Tú sigues dando clase, sin coger el teléfono.", "clave": "teléfono."},
+  {"voz": "Comenta AUTOESCUELA y te preparo la tuya.", "clave": "AUTOESCUELA"}
+ ]}

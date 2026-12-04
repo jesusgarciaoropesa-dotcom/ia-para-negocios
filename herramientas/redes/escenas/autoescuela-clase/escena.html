@@ -1,0 +1,210 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:I;src:url(file:///home/claude/ia-para-negocios/herramientas/redes/fuentes/inter-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:I;src:url(file:///home/claude/ia-para-negocios/herramientas/redes/fuentes/inter-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:I;src:url(file:///home/claude/ia-para-negocios/herramientas/redes/fuentes/inter-latin-400-normal.woff2);font-weight:400}
+/* Autoescuela (4-12-2026). Reglas de COMO-HACER-REELS-ANIMADOS.md: personaje y problema en el fotograma 0 (llamada entrante),
+   subtítulos palabra a palabra, capturas reales (configs/cap-autoescuela), cierre en franja con la palabra del sector,
+   último plano = primer plano (bucle) y sin cola quieta (cola.txt). */
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;overflow:hidden;font-family:I,sans-serif;color:#fff;position:relative;background:#bfe3f2}
+#vp{position:absolute;inset:0;overflow:hidden;z-index:0;background:linear-gradient(#bfe3f2 50%,#4a4f5a 50%)}
+#mundo{position:absolute;left:0;top:0;width:4200px;height:2100px;transform-origin:0 0}
+#sombra{position:absolute;left:0;right:0;top:0;height:640px;background:linear-gradient(rgba(6,30,18,.7),rgba(6,30,18,0));z-index:2}
+#cap{position:absolute;z-index:6;top:210px;left:60px;right:60px;text-align:center;font-weight:800;font-size:76px;line-height:1.12;text-shadow:0 4px 18px rgba(0,0,0,.5)}
+#cap span{display:inline-block;margin:0 9px}
+#cap .k{background:#ffd23f;color:#0c3a20;padding:0 12px;border-radius:12px;text-shadow:none}
+#llamada{position:absolute;z-index:7;top:36px;left:50px;right:50px;height:140px;border-radius:40px;background:rgba(30,30,36,.92);display:flex;align-items:center;gap:28px;padding:0 34px;color:#fff;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+#llamada .ic{width:96px;height:96px;border-radius:50%;background:#2ecc71;display:flex;align-items:center;justify-content:center;font-size:54px}
+#llamada b{font-size:44px;display:block}#llamada span{font-size:36px;opacity:.75}
+#llamada .bt{margin-left:auto;width:80px;height:80px;border-radius:50%;background:#e0413a}
+#cta{position:absolute;z-index:8;left:30px;right:30px;bottom:95px;border-radius:40px;background:rgba(6,40,22,.93);color:#fff;text-align:center;padding:22px 30px 26px;box-shadow:0 14px 50px rgba(0,0,0,.4);opacity:0}
+#cta .l1{font-size:54px;font-weight:800;white-space:nowrap}#cta .l1 i{font-style:normal;background:#ffd23f;color:#0c3a20;padding:0 16px;border-radius:16px;margin-left:10px;display:inline-block}
+#cta .l2{font-size:34px;font-weight:600;margin-top:8px;white-space:nowrap;opacity:.9}
+#cta .caja{margin:16px auto 0;width:760px;background:#fff;border-radius:50px;padding:12px 26px;display:flex;align-items:center;gap:20px;color:#111;font-size:38px;text-align:left}
+#cta .av{width:52px;height:52px;border-radius:50%;background:#12753a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+#marca{position:absolute;z-index:9;bottom:40px;right:60px;font-weight:600;font-size:34px;opacity:.85;text-shadow:0 3px 12px rgba(0,0,0,.7)}
+.sello{position:absolute;left:0;right:0;margin:auto;width:fit-content;font-weight:800;font-size:76px;padding:12px 40px;border-radius:18px;border:12px solid;opacity:0;z-index:7;background:rgba(255,255,255,.92);white-space:nowrap}
+#sPerd{top:1480px;color:#d6283f;border-color:#d6283f}
+#sNo{top:1480px;color:#d6283f;border-color:#d6283f}
+#sOk{top:1150px;color:#1f8a4c;border-color:#1f8a4c}
+#sSin{top:1480px;color:#1f8a4c;border-color:#1f8a4c}
+#movil{position:absolute;left:200px;top:470px;width:680px;height:1440px;border-radius:80px;background:#0b0b14;border:14px solid #2b2b3d;box-shadow:0 40px 120px rgba(0,0,0,.6);overflow:hidden;z-index:5;opacity:0}
+#movil .pan{position:absolute;inset:0;display:none;background:#fff}
+#movil .pan.on{display:block}
+.capi{position:absolute;left:0;top:0;width:100%}
+.dedo{position:absolute;width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,.55);border:6px solid rgba(255,255,255,.95);box-shadow:0 0 0 4px rgba(0,0,0,.25);opacity:0;z-index:7}
+</style></head><body>
+<script src="frases.js"></script><script src="palabras.js"></script>
+<div id="vp"><svg id="mundo" viewBox="0 0 4200 2100">
+<rect width="4200" height="2100" fill="#bfe3f2"/>
+<!-- fondo que se desplaza cuando el coche va en marcha -->
+<g id="fondo">
+ <g id="tira">
+  <rect x="0" y="760" width="420" height="560" fill="#e8c9a0"/><rect x="420" y="660" width="360" height="660" fill="#c98f6b"/><rect x="780" y="820" width="460" height="500" fill="#f1dcb8"/>
+  <rect x="1240" y="700" width="380" height="620" fill="#9fb7c9"/><rect x="1620" y="780" width="480" height="540" fill="#e2b48c"/>
+  <g fill="#fff6e0" opacity=".85"><rect x="60" y="840" width="90" height="110"/><rect x="230" y="840" width="90" height="110"/><rect x="480" y="740" width="80" height="100"/><rect x="640" y="740" width="80" height="100"/><rect x="480" y="900" width="80" height="100"/><rect x="640" y="900" width="80" height="100"/>
+   <rect x="840" y="900" width="100" height="110"/><rect x="1060" y="900" width="100" height="110"/><rect x="1300" y="780" width="90" height="110"/><rect x="1470" y="780" width="90" height="110"/><rect x="1300" y="950" width="90" height="110"/><rect x="1470" y="950" width="90" height="110"/><rect x="1690" y="860" width="100" height="110"/><rect x="1920" y="860" width="100" height="110"/></g>
+  <g><rect x="345" y="1000" width="20" height="320" fill="#5a4630"/><circle cx="355" cy="980" r="90" fill="#4f9a5a"/><rect x="1195" y="1000" width="20" height="320" fill="#5a4630"/><circle cx="1205" cy="980" r="90" fill="#5aa866"/>
+   <rect x="1890" y="980" width="14" height="340" fill="#4a5568"/><rect x="1850" y="970" width="80" height="16" rx="8" fill="#4a5568"/></g>
+ </g>
+ <use href="#tira" x="2100"/><use href="#tira" x="4200"/>
+</g>
+<!-- acera y carretera -->
+<rect x="0" y="1320" width="4200" height="80" fill="#d3d6dc"/><rect x="0" y="1400" width="4200" height="18" fill="#9aa1ad"/>
+<rect x="0" y="1418" width="4200" height="700" fill="#4a4f5a"/>
+<g id="rayas" fill="#f2f2f2"><rect x="0" y="1760" width="140" height="20" rx="6"/><rect x="300" y="1760" width="140" height="20" rx="6"/><rect x="600" y="1760" width="140" height="20" rx="6"/><rect x="900" y="1760" width="140" height="20" rx="6"/><rect x="1200" y="1760" width="140" height="20" rx="6"/><rect x="1500" y="1760" width="140" height="20" rx="6"/><rect x="1800" y="1760" width="140" height="20" rx="6"/><rect x="2100" y="1760" width="140" height="20" rx="6"/><rect x="2400" y="1760" width="140" height="20" rx="6"/><rect x="2700" y="1760" width="140" height="20" rx="6"/><rect x="3000" y="1760" width="140" height="20" rx="6"/><rect x="3300" y="1760" width="140" height="20" rx="6"/><rect x="3600" y="1760" width="140" height="20" rx="6"/><rect x="3900" y="1760" width="140" height="20" rx="6"/><rect x="4200" y="1760" width="140" height="20" rx="6"/><rect x="4500" y="1760" width="140" height="20" rx="6"/></g>
+<!-- COCHE DE AUTOESCUELA (mira a la derecha) -->
+<g id="coche" transform="translate(1500 1560)">
+ <g id="carro">
+  <!-- cartel del techo -->
+  <g transform="translate(-40 -470)"><rect x="-150" y="-70" width="300" height="80" rx="14" fill="#0c6b3a"/><text x="0" y="-16" text-anchor="middle" font-family="I" font-weight="800" font-size="40" fill="#fff">AUTOESCUELA</text><rect x="-20" y="10" width="40" height="40" fill="#0c6b3a"/></g>
+  <path d="M-560 -40 q0 -70 70 -90 l140 -30 q80 -170 280 -190 h260 q150 0 250 170 l130 30 q70 15 70 90 v70 h-1200z" fill="#f4f6f8" stroke="#c9ced6" stroke-width="6"/>
+  <!-- ventanas -->
+  <path id="vTras" d="M-300 -170 q60 -120 190 -130 h90 v130z" fill="#cfe9f7"/>
+  <path id="vDel" d="M30 -300 h140 q120 0 200 130 h-340z" fill="#cfe9f7"/>
+  <rect x="-10" y="-300" width="40" height="135" fill="#e3e7ec"/>
+  <!-- placa L -->
+  <g transform="translate(560 -60)"><rect x="-34" y="-34" width="68" height="68" rx="8" fill="#1f6fd6"/><text x="0" y="22" text-anchor="middle" font-family="I" font-weight="800" font-size="56" fill="#fff">L</text></g>
+  <rect x="-560" y="20" width="1200" height="34" rx="14" fill="#0c6b3a"/>
+  <text x="40" y="-60" text-anchor="middle" font-family="I" font-weight="800" font-size="54" fill="#0c6b3a">Tu autoescuela</text>
+ </g>
+ <!-- personas dentro (se ven por las ventanas) -->
+ <g id="interior">
+  <!-- profesor (detrás, ventana trasera) -->
+  <g id="profe" transform="translate(-120 -200)">
+   <path d="M-60 40 q60 -26 120 0 v50 h-120z" fill="#12753a"/>
+   <g id="pcab"><circle cx="0" cy="-10" r="52" fill="#d9a27a"/><path d="M-52 -24 q52 -60 104 0 q-8 -34 -52 -38 q-44 4 -52 38z" fill="#3b2a1d"/>
+    <g id="pojos"><circle cx="16" cy="-12" r="6" fill="#17162b"/><circle cx="38" cy="-12" r="6" fill="#17162b"/></g>
+    <path id="pboca" d="M18 16 q12 -8 24 0" stroke="#17162b" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path id="pgota" d="M-50 -30 q10 20 0 28 q-10 -8 0 -28z" fill="#7cc4ff" opacity="0"/></g>
+  </g>
+  <!-- alumna al volante (ventana delantera) -->
+  <g id="alumna" transform="translate(150 -200)">
+   <path d="M-56 40 q56 -24 112 0 v50 h-112z" fill="#f4a261"/>
+   <circle cx="0" cy="-10" r="48" fill="#e8b48f"/><path d="M-50 -10 q-6 -64 50 -66 q56 2 50 66 q-10 -40 -50 -42 q-40 2 -50 42z" fill="#6b3b22"/>
+   <path d="M-52 -14 q-14 50 6 90" stroke="#6b3b22" stroke-width="20" fill="none" stroke-linecap="round"/>
+   <circle cx="14" cy="-10" r="5" fill="#17162b"/><circle cx="34" cy="-10" r="5" fill="#17162b"/>
+   <path d="M16 14 q10 6 20 0" stroke="#17162b" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- volante -->
+  <g id="volante" transform="translate(250 -150)"><circle r="44" fill="none" stroke="#2b2b3d" stroke-width="12"/><line x1="-40" y1="0" x2="40" y2="0" stroke="#2b2b3d" stroke-width="8"/></g>
+  <!-- móvil en el salpicadero -->
+  <g id="movilC" transform="translate(330 -190)"><rect x="-26" y="-44" width="52" height="88" rx="10" fill="#17162b"/><rect id="pantC" x="-20" y="-36" width="40" height="72" rx="6" fill="#2a2a40"/></g>
+  <g id="ondasC" opacity="0" stroke="#e0413a" stroke-width="7" fill="none" stroke-linecap="round"><path d="M285 -215 q-16 25 0 50"/><path d="M265 -228 q-28 38 0 76"/><path d="M375 -215 q16 25 0 50"/><path d="M395 -228 q28 38 0 76"/></g>
+ </g>
+ <!-- ruedas -->
+ <g id="rueda1" transform="translate(-330 40)"><circle r="92" fill="#17162b"/><circle r="40" fill="#bfc5cf"/><rect x="-6" y="-40" width="12" height="80" fill="#8a909c"/></g>
+ <g id="rueda2" transform="translate(370 40)"><circle r="92" fill="#17162b"/><circle r="40" fill="#bfc5cf"/><rect x="-6" y="-40" width="12" height="80" fill="#8a909c"/></g>
+</g>
+<!-- aviso de llamada perdida sobre el móvil del salpicadero -->
+<g id="notiP" opacity="0" transform="translate(1700 1150)"><rect x="-210" y="-55" width="420" height="110" rx="22" fill="#fff" stroke="#e0413a" stroke-width="6"/>
+ <text x="0" y="-8" text-anchor="middle" font-family="I" font-weight="800" font-size="30" fill="#e0413a">Llamada perdida</text>
+ <text x="0" y="32" text-anchor="middle" font-family="I" font-size="28" fill="#222">Número desconocido</text></g>
+<!-- PROFESOR FUERA, con el coche aparcado: devuelve la llamada -->
+<g id="fuera" opacity="0" transform="translate(2420 1000)">
+ <g id="fcuerpo"><path d="M-70 150 q75 -22 150 0 l20 300 h-190z" fill="#12753a"/><rect x="-48" y="440" width="40" height="80" rx="10" fill="#2b2b3d"/><rect x="18" y="440" width="40" height="80" rx="10" fill="#2b2b3d"/></g>
+ <path d="M-62 190 q-40 100 -12 190" stroke="#12753a" stroke-width="34" fill="none" stroke-linecap="round"/><circle cx="-74" cy="384" r="20" fill="#d9a27a"/>
+ <g id="fcab"><circle cx="5" cy="60" r="70" fill="#d9a27a"/><path d="M-66 44 q71 -80 142 0 q-10 -46 -71 -50 q-61 4 -71 50z" fill="#3b2a1d"/>
+  <g id="fojos"><circle cx="-20" cy="62" r="8" fill="#17162b"/><circle cx="30" cy="62" r="8" fill="#17162b"/></g>
+  <path id="fboca" d="M-14 104 q19 -12 38 0" stroke="#17162b" stroke-width="6" fill="none" stroke-linecap="round"/></g>
+ <g id="fbrazo"><path d="M72 190 q40 -30 30 -110" stroke="#12753a" stroke-width="34" fill="none" stroke-linecap="round"/><circle cx="100" cy="72" r="20" fill="#d9a27a"/><rect x="82" y="20" width="40" height="72" rx="8" fill="#17162b"/></g>
+ <g id="bocaF" opacity="0" transform="translate(0 -150)"><rect x="-230" y="-60" width="460" height="120" rx="60" fill="#fff"/><path d="M40 55 l20 50 l25 -55z" fill="#fff"/>
+  <text x="0" y="16" text-anchor="middle" font-family="I" font-weight="800" font-size="40" fill="#17162b">Sin respuesta…</text></g>
+</g>
+</svg></div>
+<div id="sombra"></div>
+<div id="cap"></div>
+<div class="sello" id="sPerd">PERDIDA</div>
+<div class="sello" id="sNo">NO CONTESTA</div>
+<div class="sello" id="sSin">SIN LLAMADAS</div>
+<div id="movil">
+ <div class="pan" id="pWeb"><img class="capi" src="file:///home/claude/ia-para-negocios/configs/cap-autoescuela/web.png"></div>
+ <div class="pan" id="pHoras"><img class="capi" src="file:///home/claude/ia-para-negocios/configs/cap-autoescuela/horas.png"></div>
+ <div class="pan" id="pRes"><img class="capi" src="file:///home/claude/ia-para-negocios/configs/cap-autoescuela/reservada.png"></div>
+ <div class="pan" id="pPanel"><img class="capi" src="file:///home/claude/ia-para-negocios/configs/cap-autoescuela/panel.png"></div>
+ <div class="pan" id="pWa"><img class="capi" src="file:///home/claude/ia-para-negocios/configs/cap-autoescuela/whatsapp.png"></div>
+ <div class="dedo" id="dedo"></div>
+</div>
+<div class="sello" id="sOk">CONFIRMADA</div>
+<div id="cta"><div class="l1">Comenta<i id="yoT">AUTOESCUELA</i></div><div class="l2">y te preparo una demo gratis con su nombre</div>
+ <div class="caja"><div class="av">A</div><span id="teclea"></span><b style="margin-left:auto;color:#3b82f6;font-size:34px">Publicar</b></div></div>
+<div id="llamada"><div class="ic">📞</div><div><b>Llamada entrante</b><span>Número desconocido</span></div><div class="bt"></div></div>
+<div id="marca">iando.xyz</div>
+<script>
+const $=id=>document.getElementById(id);
+const ease=x=>{x=Math.min(1,Math.max(0,x));return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const F=window.FRASES, PW=window.PALABRAS;
+const W=k=>PW.filter(w=>w[2]===k);
+const WT=(k,i)=>{const w=W(k);return w[Math.max(0,Math.min(i<0?w.length+i:i,w.length-1))][0]};
+const TROZOS=[];{let cur=[];PW.forEach(w=>{if(cur.length&&(cur.length>=6||w[2]!==cur[cur.length-1][2])){TROZOS.push(cur);cur=[]}
+ cur.push(w);if(/[.,…?:!]$/.test(w[1])&&cur.length>=2){TROZOS.push(cur);cur=[]}});if(cur.length)TROZOS.push(cur);}
+function caption(t){let k=-1;for(let i=0;i<TROZOS.length;i++)if(t>=TROZOS[i][0][0])k=i;
+ const fin=k>=0?TROZOS[k][TROZOS[k].length-1][0]+1.4:0;if(k<0||(t>fin&&(k===TROZOS.length-1||t<TROZOS[k+1][0][0]))){$("cap").innerHTML="";return}
+ const tr=TROZOS[k];const key=F[tr[0][2]][3]||"";const norm=x=>x.replace(/[.,…?¿:¡!]/g,"").toLowerCase();
+ $("cap").innerHTML='<div style="display:inline-block;background:rgba(6,30,18,.55);border-radius:30px;padding:14px 16px">'+tr.filter(w=>t>=w[0]).map(w=>{
+  const isk=key&&norm(w[1])===norm(key);const q=Math.min(1,(t-w[0])/.12);
+  return `<span class="${isk?"k":""}" style="opacity:${q};transform:translateY(${(1-q)*10}px) scale(${isk?1+.12*Math.max(0,1-(t-w[0])*3):1})">${w[1]}</span>`}).join("")+'</div>';}
+const CAJAS={};
+function medir(){const m=$("mundo");m.style.transform="none";m.style.filter="none";$("fuera").setAttribute("opacity",1);
+ for(const id of ["coche","interior","profe","fuera","movilC"]){const r=$(id).getBoundingClientRect();CAJAS[id]={x:r.left+r.width/2,y:r.top+r.height/2,w:r.width,h:r.height}}
+ const c=CAJAS.coche,f=CAJAS.fuera;CAJAS.aparcado={x:(c.x-c.w/2+f.x+f.w/2)/2,y:c.y-60,w:(f.x+f.w/2)-(c.x-c.w/2)+80,h:c.h};
+ $("fuera").setAttribute("opacity",0);}
+function plano(id,llenar,sy,alto){const c=CAJAS[id];const z=alto?alto/c.h:1080*llenar/c.w;return [c.x,c.y-(sy-960)/z,z]}
+let CAM=null;
+function C(){medir();
+ const COCHE=plano("coche",1.25,1100), COCHE2=[COCHE[0]+60,COCHE[1]-30,COCHE[2]*1.2], DENTRO=plano("interior",.92,1150), MOV=plano("movilC",0,1300,300), APARC=plano("aparcado",1.0,1150), FUERA=plano("fuera",0,1180,860);
+ return [[0,...COCHE],[WT(0,-4)-.2,...COCHE2],[F[0][1]-.1,...DENTRO],[F[1][1],DENTRO[0]+30,DENTRO[1]-20,DENTRO[2]*1.1],[F[2][0]+.35,...FUERA],[WT(2,-5),FUERA[0],FUERA[1]-20,FUERA[2]*1.08],[F[2][1],...FUERA],
+  [F[3][0]+.4,...FUERA],[F[7][0]-.1,...DENTRO],[F[7][1]-.2,...COCHE2],[F[8][0]+.2,...COCHE2],[F[8][1]+.4,...COCHE]];}
+function cam(t){if(!CAM)CAM=C();let i=0;while(i<CAM.length-2&&t>CAM[i+1][0])i++;const A=CAM[i],B=CAM[i+1];const f=ease((t-A[0])/Math.max(.01,B[0]-A[0]));
+ const cx=A[1]+(B[1]-A[1])*f,cy=A[2]+(B[2]-A[2])*f,z=A[3]+(B[3]-A[3])*f;const vel=Math.abs(B[1]-A[1])/Math.max(.01,B[0]-A[0]);const blur=vel>900?Math.sin(f*Math.PI)*9:0;
+ const mv=window.MV||0;$("mundo").style.transform=`translate(${540-cx*z}px,${960-cy*z}px) scale(${z})`;$("mundo").style.filter=`blur(${blur+mv*14}px) brightness(${1-mv*.5})`;}
+function movil(t,a,b){return t>a&&t<b?ease((t-a)/.35)*(1-ease((t-b+.35)/.35)):0}
+function pan(id){document.querySelectorAll("#movil .pan").forEach(e=>e.classList.toggle("on",e.id===id))}
+const KX=652/780;
+function dedo(x,y,o,pres){const d=$("dedo");d.style.opacity=o;d.style.left=(x*KX-45)+"px";d.style.top=(y*KX-45)+"px";d.style.transform=pres?"scale(.8)":"scale(1)"}
+function toque(t,a,x,y){if(t<a-.4||t>a+.45)return false;const q=ease((t-a+.4)/.35);dedo(x,y+(1-q)*200,1,t>a&&t<a+.15);return true}
+function sello(id,t,a,b){const s=t>a&&t<b?ease((t-a)/.22):0;$(id).style.opacity=s;$(id).style.transform=`rotate(-7deg) scale(${2.2-1.2*s})`}
+// posición del fondo: el coche va en marcha salvo cuando está aparcado (frase 2); la distancia se integra para que no salte
+function recorrido(t){const p0=F[2][0]-.2,p1=F[3][0]+.4,v=520;const a=Math.min(t,p0),b=Math.max(0,t-p1);return (a+b)*v}
+window.render=function(t){
+ caption(t);
+ const parado=t>F[2][0]-.2&&t<F[3][0]+.4;
+ const x=recorrido(t);$("fondo").setAttribute("transform",`translate(${-(x*.6%2100)} 0)`);$("rayas").setAttribute("transform",`translate(${-(x%300)} 0)`);
+ const bote=parado?0:Math.sin(t*16)*3;$("carro").setAttribute("transform",`translate(0 ${bote})`);$("interior").setAttribute("transform",`translate(0 ${bote})`);
+ const giro=parado?0:x*.9;$("rueda1").setAttribute("transform",`translate(-330 40) rotate(${giro})`);$("rueda2").setAttribute("transform",`translate(370 40) rotate(${giro})`);
+ $("volante").setAttribute("transform",`translate(250 -150) rotate(${parado?0:Math.sin(t*1.3)*8})`);
+ // coche aparcado: el profesor ha salido (frase 2); dentro solo queda el coche vacío
+ const fuera=t>F[2][0]-.1&&t<F[3][0]+.4;$("fuera").setAttribute("opacity",fuera?1:0);$("profe").setAttribute("opacity",fuera?0:1);$("alumna").setAttribute("opacity",fuera?0:1);
+ $("bocaF").setAttribute("opacity",t>WT(2,-4)&&fuera?ease((t-WT(2,-4))/.3):0);
+ const fb=Math.sin(t*2.4)*4;$("fcab").setAttribute("transform",`translate(0 ${fb})`);
+ $("fboca").setAttribute("d",t>WT(2,-4)?"M-16 112 q21 -16 42 0":"M-14 104 q19 -12 38 0");
+ // móvil del salpicadero: suena en las frases 0-1, llamada perdida al final de la 1; en silencio al volver (frase 7)
+ const suena=t<WT(1,-3);const pul=suena&&(t*2.5%1)<.6;
+ $("movilC").setAttribute("transform",`translate(${330+(pul?Math.sin(t*90)*4:0)} -190)`);$("pantC").setAttribute("fill",suena?"#8fd3ff":t<F[2][0]?"#ffb3b3":"#2a2a40");
+ $("ondasC").setAttribute("opacity",pul?1:0);
+ const perd=t>WT(1,-3)&&t<F[2][0]+.1;$("notiP").setAttribute("opacity",perd?ease((t-WT(1,-3))/.3):0);
+ // profesor: mira el móvil de reojo y suda mientras suena; tranquilo al final
+ const agobio=t>WT(0,-4)&&t<F[2][0];$("pgota").setAttribute("opacity",agobio?.4+.6*Math.abs(Math.sin(t*3)):0);
+ $("pojos").setAttribute("transform",agobio&&(t*1.2%1)<.5?"translate(18 0)":"");
+ $("pboca").setAttribute("d",t>F[7][0]?"M14 10 q16 14 32 0":agobio?"M18 18 q12 -10 24 0":"M18 16 q12 -8 24 0");
+ const bl=[2.4,5.9,9.6,13.8,17.9,23.4,27.1,30.2].some(b=>t>b&&t<b+.14);$("pojos").style.opacity=bl?.1:1;$("fojos").style.opacity=bl?.1:1;
+ // sellos
+ sello("sPerd",t,WT(1,-2),F[2][0]); sello("sNo",t,WT(2,-1),F[3][0]+.1); sello("sSin",t,WT(7,-2),F[8][0]);
+ // móvil grande con capturas reales: web (frase 3), horas y reserva (4), panel (5), recordatorio (6)
+ const mv=movil(t,F[3][0]+.3,F[6][1]+.35);window.MV=mv;$("movil").style.opacity=mv;$("movil").style.transform=`translateY(${(1-mv)*300}px)`;
+ dedo(0,0,0);
+ if(t<F[4][0]){pan("pWeb");$("pWeb").firstElementChild.style.transform=`scale(${1+.08*Math.max(0,t-F[3][0])/4})`;$("pWeb").firstElementChild.style.transformOrigin="50% 30%";}
+ else if(t<WT(4,-3)){pan("pHoras");toque(t,WT(4,-5),610,1235);}
+ else if(t<F[5][0]){pan("pRes");}
+ else if(t<F[6][0]){pan("pPanel");toque(t,WT(5,-2),678,592);}
+ else {pan("pWa");const z=ease((t-F[6][0]-.2)/.8);$("pWa").firstElementChild.style.transformOrigin="96% 84%";$("pWa").firstElementChild.style.transform=`scale(${1+z*.2})`;}
+ sello("sOk",t,WT(5,-1)+.05,F[6][0]+.1);
+ cam(t);
+ // cierre corto en franja; la escena sigue (coche en marcha, profesor tranquilo) y vuelve al primer plano
+ const fo=t>F[8][0]-.1?ease((t-F[8][0]+.1)/.4):0;$("cta").style.opacity=fo;$("cta").style.transform=`translateY(${(1-fo)*200}px)`;$("yoT").style.transform=`scale(${1+.05*Math.sin(t*6)})`;
+ if(t>F[8][0]-.1)$("cap").innerHTML="";
+ const c=Math.floor(Math.max(0,(t-F[8][0]-.5)/.11));$("teclea").textContent="AUTOESCUELA".slice(0,Math.min(11,c))+(Math.floor(t*2)%2?"|":" ");
+ // llamada entrante desde el fotograma 0 hasta que la cámara entra en el coche
+ const ll=F[0][1]-.4, lo=t<ll?1:1-ease((t-ll)/.3);$("llamada").style.opacity=lo;$("llamada").style.transform=`translateY(${(1-lo)*-200}px) translateX(${t<ll&&(t*2.5%1)<.5?Math.sin(t*80)*4:0}px)`;
+};
+</script></body></html>
