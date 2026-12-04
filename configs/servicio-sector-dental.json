@@ -1,0 +1,14 @@
+{"slug": "servicio-sector-dental",
+ "_nota": "Reel animado de clínica dental (4-12-2026, para el domingo 6). Todo lo aprendido: personaje y problema en el fotograma 0 (llamada entrante), subtítulos palabra a palabra, capturas reales de dental-ejemplo con datos de mentira (configs/cap-dental), cierre corto con la palabra del sector en franja y bucle, sin cola quieta, sin precios, portada de tipo objeto e historia en vídeo. El recordatorio no lleva datos de salud. Historia ilustrativa, no se presenta como caso real.",
+ "palabra": "DENTISTA", "musica": "animada", "tema": "color",
+ "escenas": [
+  {"voz": "Con un paciente en el sillón, la boca abierta… y suena el teléfono.", "clave": "teléfono."},
+  {"voz": "No puedes soltarlo todo para contestar.", "clave": "contestar."},
+  {"voz": "Y cuando por fin llamas, ya ha pedido cita en otra clínica.", "clave": "otra"},
+  {"voz": "Te montamos una web donde tus pacientes piden cita solos.", "clave": "solos."},
+  {"voz": "Eligen qué necesitan, el día y una hora libre, sin llamar.", "clave": "libre,"},
+  {"voz": "Tú la ves en tu panel y la confirmas con un toque.", "clave": "toque."},
+  {"voz": "Y el recordatorio ya va escrito: solo el día y la hora.", "clave": "escrito:"},
+  {"voz": "Tú sigues con tu paciente, sin coger el teléfono.", "clave": "teléfono."},
+  {"voz": "Comenta DENTISTA y te preparo la tuya.", "clave": "DENTISTA"}
+ ]}
