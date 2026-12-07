@@ -1,0 +1,185 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:I;src:url(file:///home/claude/ia-para-negocios/herramientas/redes/fuentes/inter-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:I;src:url(file:///home/claude/ia-para-negocios/herramientas/redes/fuentes/inter-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:I;src:url(file:///home/claude/ia-para-negocios/herramientas/redes/fuentes/inter-latin-400-normal.woff2);font-weight:400}
+/* Estudio de uñas (7-12-2026), hecho a partir de dental-sillon. Reglas de COMO-HACER-REELS-ANIMADOS.md: personaje y problema en el fotograma 0 (llamada entrante),
+   subtítulos palabra a palabra, capturas reales (configs/cap-unas), cierre en franja con la palabra del sector,
+   último plano = primer plano (bucle) y sin cola quieta (cola.txt). */
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;overflow:hidden;font-family:I,sans-serif;color:#fff;position:relative;background:#f8ecef}
+#vp{position:absolute;inset:0;overflow:hidden;z-index:0;background:linear-gradient(#f8ecef 50%,#e6cfd5 50%)}
+#mundo{position:absolute;left:0;top:0;width:4200px;height:2100px;transform-origin:0 0}
+#sombra{position:absolute;left:0;right:0;top:0;height:640px;background:linear-gradient(rgba(60,10,30,.7),rgba(60,10,30,0));z-index:2}
+#cap{position:absolute;z-index:6;top:210px;left:60px;right:60px;text-align:center;font-weight:800;font-size:76px;line-height:1.12;text-shadow:0 4px 18px rgba(0,0,0,.5)}
+#cap span{display:inline-block;margin:0 9px}
+#cap .k{background:#ffd23f;color:#5a0f2e;padding:0 12px;border-radius:12px;text-shadow:none}
+#llamada{position:absolute;z-index:7;top:36px;left:50px;right:50px;height:140px;border-radius:40px;background:rgba(30,30,36,.92);display:flex;align-items:center;gap:28px;padding:0 34px;color:#fff;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+#llamada .ic{width:96px;height:96px;border-radius:50%;background:#2ecc71;display:flex;align-items:center;justify-content:center;font-size:54px}
+#llamada b{font-size:44px;display:block}#llamada span{font-size:36px;opacity:.75}
+#llamada .bt{margin-left:auto;width:80px;height:80px;border-radius:50%;background:#e0413a}
+#cta{position:absolute;z-index:8;left:30px;right:30px;bottom:95px;border-radius:40px;background:rgba(70,12,36,.93);color:#fff;text-align:center;padding:22px 30px 26px;box-shadow:0 14px 50px rgba(0,0,0,.4);opacity:0}
+#cta .l1{font-size:54px;font-weight:800;white-space:nowrap}#cta .l1 i{font-style:normal;background:#ffd23f;color:#5a0f2e;padding:0 16px;border-radius:16px;margin-left:10px;display:inline-block}
+#cta .l2{font-size:34px;font-weight:600;margin-top:8px;white-space:nowrap;opacity:.9}
+#cta .caja{margin:16px auto 0;width:760px;background:#fff;border-radius:50px;padding:12px 26px;display:flex;align-items:center;gap:20px;color:#111;font-size:38px;text-align:left}
+#cta .av{width:52px;height:52px;border-radius:50%;background:#b22a5b;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+#marca{position:absolute;z-index:9;bottom:40px;right:60px;font-weight:600;font-size:34px;opacity:.85;text-shadow:0 3px 12px rgba(0,0,0,.7)}
+.sello{position:absolute;left:0;right:0;margin:auto;width:fit-content;font-weight:800;font-size:76px;padding:12px 40px;border-radius:18px;border:12px solid;opacity:0;z-index:7;background:rgba(255,255,255,.92);white-space:nowrap}
+#sPerd{top:1480px;color:#d6283f;border-color:#d6283f}
+#sNo{top:1480px;color:#d6283f;border-color:#d6283f}
+#sOk{top:1150px;color:#1f8a4c;border-color:#1f8a4c}
+#sSin{top:1480px;color:#1f8a4c;border-color:#1f8a4c}
+#movil{position:absolute;left:200px;top:470px;width:680px;height:1440px;border-radius:80px;background:#0b0b14;border:14px solid #2b2b3d;box-shadow:0 40px 120px rgba(0,0,0,.6);overflow:hidden;z-index:5;opacity:0}
+#movil .pan{position:absolute;inset:0;display:none;background:#fbeef2}
+#movil .pan.on{display:block}
+.capi{position:absolute;left:0;top:0;width:100%}
+.dedo{position:absolute;width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,.55);border:6px solid rgba(255,255,255,.95);box-shadow:0 0 0 4px rgba(0,0,0,.25);opacity:0;z-index:7}
+</style></head><body>
+<script src="frases.js"></script><script src="palabras.js"></script>
+<div id="vp"><svg id="mundo" viewBox="0 0 4200 2100">
+<rect width="4200" height="2100" fill="#f8ecef"/>
+<rect x="0" y="1300" width="4200" height="800" fill="#e6cfd5"/><rect x="0" y="1290" width="4200" height="14" fill="#d2b0ba"/>
+<!-- estantería de esmaltes -->
+<g transform="translate(700 520)"><rect x="0" y="0" width="560" height="22" fill="#c98a9c"/><rect x="0" y="160" width="560" height="22" fill="#c98a9c"/>
+ <g><rect x="30" y="-70" width="40" height="70" rx="8" fill="#e63e6d"/><rect x="100" y="-70" width="40" height="70" rx="8" fill="#9b5de5"/><rect x="170" y="-70" width="40" height="70" rx="8" fill="#f15bb5"/><rect x="240" y="-70" width="40" height="70" rx="8" fill="#00bbf9"/><rect x="310" y="-70" width="40" height="70" rx="8" fill="#fee440"/><rect x="380" y="-70" width="40" height="70" rx="8" fill="#ff7b54"/><rect x="450" y="-70" width="40" height="70" rx="8" fill="#b22a5b"/>
+  <rect x="30" y="90" width="40" height="70" rx="8" fill="#ff99c8"/><rect x="100" y="90" width="40" height="70" rx="8" fill="#a0c4ff"/><rect x="170" y="90" width="40" height="70" rx="8" fill="#c1121f"/><rect x="240" y="90" width="40" height="70" rx="8" fill="#ffd6a5"/><rect x="310" y="90" width="40" height="70" rx="8" fill="#7209b7"/><rect x="380" y="90" width="40" height="70" rx="8" fill="#06d6a0"/></g></g>
+<!-- mesa de manicura con la lámpara -->
+<g id="sillon">
+ <rect x="980" y="1000" width="760" height="40" rx="14" fill="#f3d5de" stroke="#c98a9c" stroke-width="6"/><rect x="1020" y="1040" width="40" height="250" fill="#c98a9c"/><rect x="1660" y="1040" width="40" height="250" fill="#c98a9c"/>
+ <g id="lampara"><path d="M1440 1000 v-90 q0 -40 40 -40 h120 q40 0 40 40 v90z" fill="#fff" stroke="#c98a9c" stroke-width="6"/><path id="luz" d="M1450 990 h180 v-60 h-180z" fill="#b388ff" opacity=".45"/></g>
+ <!-- clienta sentada a la derecha, con la mano en la mesa -->
+ <g id="paciente">
+  <path d="M1760 1110 q90 -30 180 0 l20 180 h-220z" fill="#5aa9e6"/><rect x="1770" y="1270" width="60" height="30" rx="10" fill="#17162b"/><rect x="1880" y="1270" width="60" height="30" rx="10" fill="#17162b"/>
+  <path d="M1770 1130 q-120 -20 -200 -150" stroke="#5aa9e6" stroke-width="40" fill="none" stroke-linecap="round"/><circle cx="1566" cy="984" r="22" fill="#e8b48f"/>
+  <g id="pcab"><circle cx="1850" cy="1010" r="66" fill="#e8b48f"/><path d="M1790 1010 q-10 -90 60 -96 q70 6 60 96 q-14 -50 -60 -52 q-46 2 -60 52z" fill="#2b1a12"/>
+   <g id="paojos"><circle cx="1828" cy="1004" r="7" fill="#17162b"/><circle cx="1800" cy="1008" r="7" fill="#17162b"/></g>
+   <ellipse id="pboca" cx="1812" cy="1040" rx="16" ry="6" fill="#7a2230"/></g>
+ </g>
+</g>
+<!-- MANICURISTA sentada a la izquierda -->
+<g id="dentista" transform="translate(1180 690)">
+ <g id="dcuerpo"><path d="M-80 260 q80 -24 160 0 l20 340 h-200z" fill="#b22a5b"/><path d="M-60 250 h120 l10 170 h-140z" fill="#ffe0ea"/></g>
+ <g id="dcab"><circle cx="0" cy="170" r="70" fill="#d9a27a"/><path d="M-72 160 q0 -90 72 -92 q72 2 72 92 q-20 -54 -72 -56 q-52 2 -72 56z" fill="#5a2a14"/><circle cx="0" cy="84" r="34" fill="#5a2a14"/>
+  <g id="dojos"><circle cx="22" cy="166" r="8" fill="#17162b"/><circle cx="50" cy="170" r="8" fill="#17162b"/></g>
+  <path id="dceja" d="M12 144 l22 4 M42 150 l22 -2" stroke="#3b2a1d" stroke-width="6" stroke-linecap="round" opacity="0"/>
+  <path d="M26 206 q14 8 28 0" stroke="#7a2230" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path id="dgota" d="M-70 130 q12 22 0 32 q-12 -10 0 -32z" fill="#7cc4ff" opacity="0"/></g>
+ <!-- brazo con el pincel hacia la mano de la clienta -->
+ <g id="dbrazo" style="transform-origin:60px 300px"><path d="M60 300 q120 30 290 10" stroke="#b22a5b" stroke-width="38" fill="none" stroke-linecap="round"/>
+  <circle cx="356" cy="306" r="20" fill="#d9a27a"/><path d="M366 300 l30 -26" stroke="#2b1a12" stroke-width="10" stroke-linecap="round"/><circle cx="398" cy="272" r="7" fill="#e63e6d"/></g>
+</g>
+<!-- el móvil sobre la mesa, al lado de la manicurista -->
+<g id="bandeja">
+ <g id="movilD" transform="translate(1120 988)"><rect x="-44" y="-16" width="88" height="30" rx="8" fill="#17162b"/><rect id="pantD" x="-38" y="-12" width="76" height="22" rx="5" fill="#2a2a40"/></g>
+ <g id="ondasD" opacity="0" stroke="#25d366" stroke-width="8" fill="none" stroke-linecap="round"><path d="M1055 955 q-22 25 0 50"/><path d="M1030 940 q-36 40 0 80"/><path d="M1185 955 q22 25 0 50"/><path d="M1210 940 q36 40 0 80"/></g>
+</g>
+<g id="notiP" opacity="0" transform="translate(1340 690)"><rect x="-230" y="-55" width="460" height="110" rx="22" fill="#fff" stroke="#25d366" stroke-width="6"/>
+ <text x="0" y="-8" text-anchor="middle" font-family="I" font-weight="800" font-size="30" fill="#1f8a4c">WhatsApp</text>
+ <text x="0" y="32" text-anchor="middle" font-family="I" font-size="28" fill="#222">7 mensajes sin leer</text></g>
+<!-- RECEPCIÓN: contesta por fin -->
+<rect x="2850" y="1000" width="900" height="290" rx="20" fill="#b22a5b"/><rect x="2830" y="980" width="940" height="40" rx="14" fill="#8e1f47"/>
+<g id="fuera" opacity="0" transform="translate(3200 560)">
+ <g><path d="M-80 150 q80 -24 160 0 l20 280 h-200z" fill="#b22a5b"/><path d="M-60 140 h120 l10 170 h-140z" fill="#ffe0ea"/></g>
+ <path d="M-70 190 q-40 100 -12 190" stroke="#b22a5b" stroke-width="36" fill="none" stroke-linecap="round"/><circle cx="-82" cy="384" r="20" fill="#d9a27a"/>
+ <g id="fcab"><circle cx="0" cy="60" r="70" fill="#d9a27a"/><path d="M-72 50 q0 -90 72 -92 q72 2 72 92 q-20 -54 -72 -56 q-52 2 -72 56z" fill="#5a2a14"/><circle cx="0" cy="-26" r="34" fill="#5a2a14"/>
+  <g id="fojos"><circle cx="-24" cy="56" r="8" fill="#17162b"/><circle cx="26" cy="56" r="8" fill="#17162b"/></g>
+  <path id="fboca" d="M-14 100 q19 -12 38 0" stroke="#17162b" stroke-width="6" fill="none" stroke-linecap="round"/></g>
+ <g><path d="M70 190 q40 -30 30 -110" stroke="#b22a5b" stroke-width="36" fill="none" stroke-linecap="round"/><circle cx="98" cy="72" r="20" fill="#d9a27a"/><rect x="80" y="20" width="40" height="72" rx="8" fill="#17162b"/></g>
+ <g id="bocaF" opacity="0" transform="translate(0 -170)"><rect x="-310" y="-70" width="620" height="140" rx="70" fill="#fff"/><path d="M60 65 l20 50 l25 -55z" fill="#fff"/>
+  <text x="0" y="-6" text-anchor="middle" font-family="I" font-weight="800" font-size="36" fill="#17162b">Ya he reservado</text>
+  <text x="0" y="38" text-anchor="middle" font-family="I" font-weight="800" font-size="36" fill="#17162b">en otro sitio, ¡gracias!</text></g>
+</g>
+</svg></div>
+<div id="sombra"></div>
+<div id="cap"></div>
+<div class="sello" id="sPerd">SIN CONTESTAR</div>
+<div class="sello" id="sNo">OTRO SITIO</div>
+<div class="sello" id="sSin">SIN MENSAJES</div>
+<div id="movil">
+ <div class="pan" id="pWeb"><img class="capi" src="file:///home/claude/ia-para-negocios/configs/cap-unas/1.png"></div>
+ <div class="pan" id="pHoras"><img class="capi" src="file:///home/claude/ia-para-negocios/configs/cap-unas/3.png"></div>
+ <div class="pan" id="pRes"><img class="capi" src="file:///home/claude/ia-para-negocios/configs/cap-unas/5.png">
+  <div id="correo" style="position:absolute;left:24px;right:24px;top:-200px;background:rgba(255,255,255,.98);border-radius:28px;padding:20px 24px;box-shadow:0 12px 30px rgba(0,0,0,.3);color:#111;font-size:28px;line-height:1.25"><b style="color:#b22a5b">✉ Correo · Tu estudio</b><br>Recordatorio: tu cita es el jueves a las 17:00</div></div>
+ <div class="dedo" id="dedo"></div>
+</div>
+<div class="sello" id="sOk">RESERVADA</div>
+<div id="cta"><div class="l1">Comenta<i id="yoT">UÑAS</i></div><div class="l2">y te preparo una demo gratis con su nombre</div>
+ <div class="caja"><div class="av">U</div><span id="teclea"></span><b style="margin-left:auto;color:#3b82f6;font-size:34px">Publicar</b></div></div>
+<div id="llamada"><div class="ic">💬</div><div><b>WhatsApp · Clienta</b><span>¿Tienes hueco el jueves?</span></div></div>
+<div id="marca">iando.xyz</div>
+<script>
+const $=id=>document.getElementById(id);
+const ease=x=>{x=Math.min(1,Math.max(0,x));return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const F=window.FRASES, PW=window.PALABRAS;
+const W=k=>PW.filter(w=>w[2]===k);
+const WT=(k,i)=>{const w=W(k);return w[Math.max(0,Math.min(i<0?w.length+i:i,w.length-1))][0]};
+const TROZOS=[];{let cur=[];PW.forEach(w=>{if(cur.length&&(cur.length>=6||w[2]!==cur[cur.length-1][2])){TROZOS.push(cur);cur=[]}
+ cur.push(w);if(/[.,…?:!]$/.test(w[1])&&cur.length>=2){TROZOS.push(cur);cur=[]}});if(cur.length)TROZOS.push(cur);}
+function caption(t){let k=-1;for(let i=0;i<TROZOS.length;i++)if(t>=TROZOS[i][0][0])k=i;
+ const fin=k>=0?TROZOS[k][TROZOS[k].length-1][0]+1.4:0;if(k<0||(t>fin&&(k===TROZOS.length-1||t<TROZOS[k+1][0][0]))){$("cap").innerHTML="";return}
+ const tr=TROZOS[k];const key=F[tr[0][2]][3]||"";const norm=x=>x.replace(/[.,…?¿:¡!]/g,"").toLowerCase();
+ $("cap").innerHTML='<div style="display:inline-block;background:rgba(60,10,30,.55);border-radius:30px;padding:14px 16px">'+tr.filter(w=>t>=w[0]).map(w=>{
+  const isk=key&&norm(w[1])===norm(key);const q=Math.min(1,(t-w[0])/.12);
+  return `<span class="${isk?"k":""}" style="opacity:${q};transform:translateY(${(1-q)*10}px) scale(${isk?1+.12*Math.max(0,1-(t-w[0])*3):1})">${w[1]}</span>`}).join("")+'</div>';}
+const CAJAS={};
+function medir(){const m=$("mundo");m.style.transform="none";m.style.filter="none";$("fuera").setAttribute("opacity",1);
+ for(const id of ["sillon","dentista","bandeja","fuera","pcab","dcab"]){const r=$(id).getBoundingClientRect();CAJAS[id]={x:r.left+r.width/2,y:r.top+r.height/2,w:r.width,h:r.height}}
+ const d=CAJAS.dentista,a=CAJAS.sillon;CAJAS.sala={x:1500,y:(d.y-d.h/2+a.y+a.h/2)/2,w:1040,h:a.y+a.h/2-(d.y-d.h/2)};
+ const p=CAJAS.pcab,q=CAJAS.dcab,b=CAJAS.bandeja;CAJAS.cerca={x:1480,y:930,w:960,h:500};
+ $("fuera").setAttribute("opacity",0);}
+function plano(id,llenar,sy,alto){const c=CAJAS[id];const z=alto?alto/c.h:1080*llenar/c.w;return [c.x,c.y-(sy-960)/z,z]}
+let CAM=null;
+function C(){medir();
+ const SALA=plano("sala",1.0,1080), SALA2=[SALA[0]+20,SALA[1]-20,SALA[2]*1.15], CERCA=plano("cerca",.98,1150), FUERA=plano("fuera",0,1180,900);
+ return [[0,...SALA],[WT(0,-4)-.2,...SALA2],[F[0][1]-.1,...CERCA],[F[1][1],CERCA[0]+20,CERCA[1]-20,CERCA[2]*1.1],[F[2][0]+.35,...FUERA],[WT(2,-5),FUERA[0],FUERA[1]-20,FUERA[2]*1.08],[F[2][1],...FUERA],
+  [F[3][0]+.4,...FUERA],[F[6][0]-.1,...CERCA],[F[6][1]-.2,...SALA2],[F[7][0]+.2,...SALA2],[F[7][1]+.4,...SALA]];}
+function cam(t){if(!CAM)CAM=C();let i=0;while(i<CAM.length-2&&t>CAM[i+1][0])i++;const A=CAM[i],B=CAM[i+1];const f=ease((t-A[0])/Math.max(.01,B[0]-A[0]));
+ const cx=A[1]+(B[1]-A[1])*f,cy=A[2]+(B[2]-A[2])*f,z=A[3]+(B[3]-A[3])*f;const vel=Math.abs(B[1]-A[1])/Math.max(.01,B[0]-A[0]);const blur=vel>900?Math.sin(f*Math.PI)*9:0;
+ const mv=window.MV||0;$("mundo").style.transform=`translate(${540-cx*z}px,${960-cy*z}px) scale(${z})`;$("mundo").style.filter=`blur(${blur+mv*14}px) brightness(${1-mv*.5})`;}
+function movil(t,a,b){return t>a&&t<b?ease((t-a)/.35)*(1-ease((t-b+.35)/.35)):0}
+function pan(id){document.querySelectorAll("#movil .pan").forEach(e=>e.classList.toggle("on",e.id===id))}
+const KX=652/756;
+function dedo(x,y,o,pres){const d=$("dedo");d.style.opacity=o;d.style.left=(x*KX-45)+"px";d.style.top=(y*KX-45)+"px";d.style.transform=pres?"scale(.8)":"scale(1)"}
+function toque(t,a,x,y){if(t<a-.4||t>a+.45)return false;const q=ease((t-a+.4)/.35);dedo(x,y+(1-q)*200,1,t>a&&t<a+.15);return true}
+function sello(id,t,a,b){const s=t>a&&t<b?ease((t-a)/.22):0;$(id).style.opacity=s;$(id).style.transform=`rotate(-7deg) scale(${2.2-1.2*s})`}
+window.render=function(t){
+ caption(t);
+ const fuera=t>F[2][0]-.1&&t<F[3][0]+.4;$("fuera").setAttribute("opacity",fuera?1:0);$("dentista").setAttribute("opacity",fuera?0:1);
+ $("bocaF").setAttribute("opacity",t>WT(2,-6)&&fuera?ease((t-WT(2,-6))/.3):0);
+ const fb=Math.sin(t*2.4)*4;$("fcab").setAttribute("transform",`translate(0 ${fb})`);
+ $("fboca").setAttribute("d",t>WT(2,-6)?"M-16 108 q21 -16 42 0":"M-14 100 q19 -12 38 0");
+ // dentista trabajando: el brazo con el espejo se mueve; respira
+ $("dbrazo").style.transform=`rotate(${Math.sin(t*5)*5}deg)`;$("dcuerpo").setAttribute("transform",`translate(0 ${Math.sin(t*2.2)*2})`);$("dcab").setAttribute("transform",`translate(0 ${Math.sin(t*2.2)*3})`);
+ $("pcab").setAttribute("transform",`translate(0 ${Math.sin(t*1.7)*2})`);$("pboca").setAttribute("ry",5+2*Math.abs(Math.sin(t*1.3)));
+ $("luz").setAttribute("opacity",.35+.1*Math.sin(t*4));
+ // móvil de la bandeja: suena hasta que se pierde la llamada; en silencio al volver
+ const suena=t<WT(1,-2);const pul=suena&&(t*2.5%1)<.6;
+ $("movilD").setAttribute("transform",`translate(${2160+(pul?Math.sin(t*90)*5:0)} 878)`);$("pantD").setAttribute("fill",suena?"#8fd3ff":t<F[2][0]?"#ffb3b3":"#2a2a40");
+ $("ondasD").setAttribute("opacity",pul?1:0);
+ const perd=t>WT(1,-2)&&t<F[2][0]+.1;$("notiP").setAttribute("opacity",perd?ease((t-WT(1,-2))/.3):0);
+ // la dentista mira el móvil de reojo y suda mientras suena; contenta al final
+ const agobio=t>WT(0,-4)&&t<F[2][0];$("dgota").setAttribute("opacity",agobio?.4+.6*Math.abs(Math.sin(t*3)):0);
+ $("dojos").setAttribute("transform",t>F[6][0]?"translate(0 25) scale(1 .5)":agobio&&(t*1.2%1)<.5?"translate(14 4)":"");$("dceja").setAttribute("opacity",agobio?1:0);
+ const bl=[2.4,5.9,9.6,13.8,17.9,23.4,27.1,30.2].some(b=>t>b&&t<b+.14);$("paojos").style.opacity=bl?.1:1;$("fojos").style.opacity=bl?.1:1;
+ // sellos
+ sello("sPerd",t,WT(1,-1),F[2][0]); sello("sNo",t,WT(2,-1),F[3][0]+.1); sello("sSin",t,WT(6,-2),F[7][0]);
+ // móvil grande con capturas reales: web (frase 3), horas y reserva (4), panel (5), recordatorio (6)
+ const mv=movil(t,F[3][0]+.2,F[5][1]+.35);window.MV=mv;$("movil").style.opacity=mv;$("movil").style.transform=`translateY(${(1-mv)*300}px)`;
+ dedo(0,0,0);
+ // 7-12-2026: nada de captura quieta. Al salir la web el dedo toca «Continuar» y pasa a las horas
+ const tTap=F[3][0]+.8, s0=tTap+.25, s1=s0+.5; const web=$("pWeb"), hor=$("pHoras");hor.style.transform="";web.style.transform="";
+ if(t<s0){pan("pWeb");toque(t,tTap,376,826);}
+ else if(t<s1){const k=ease((t-s0)/(s1-s0));web.classList.add("on");hor.classList.add("on");$("pRes").classList.remove("on");
+   web.style.transform=`translateX(${-k*100}%)`;hor.style.transform=`translateX(${(1-k)*100}%)`;}
+ else if(t<WT(4,-1)+.1){pan("pHoras");toque(t,WT(4,-3),376,539);}
+ else pan("pRes");
+ const co=t>F[5][0]+.3?ease((t-F[5][0]-.3)/.4):0;$("correo").style.transform=`translateY(${co*260}px)`;
+ sello("sOk",t,WT(4,-1)+.2,F[5][0]+.1);
+ cam(t);
+ // cierre corto en franja; la escena sigue (dentista trabajando tranquila) y vuelve al primer plano
+ const fo=t>F[7][0]-.1?ease((t-F[7][0]+.1)/.4):0;$("cta").style.opacity=fo;$("cta").style.transform=`translateY(${(1-fo)*200}px)`;$("yoT").style.transform=`scale(${1+.05*Math.sin(t*6)})`;
+ if(t>F[7][0]-.1)$("cap").innerHTML="";
+ const c=Math.floor(Math.max(0,(t-F[7][0]-.5)/.11));$("teclea").textContent="UÑAS".slice(0,Math.min(4,c))+(Math.floor(t*2)%2?"|":" ");
+ // llamada entrante desde el fotograma 0 hasta que la cámara se acerca
+ const ll=F[0][1]-.4, lo=t<ll?1:1-ease((t-ll)/.3);$("llamada").style.opacity=lo;$("llamada").style.transform=`translateY(${(1-lo)*-200}px) translateX(${t<ll&&(t*2.5%1)<.5?Math.sin(t*80)*4:0}px)`;
+};
+</script></body></html>

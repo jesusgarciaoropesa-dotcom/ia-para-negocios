@@ -1,0 +1,13 @@
+{"slug": "servicio-sector-unas",
+ "_nota": "Reel animado de estudio de uñas (7-12-2026). Todo lo aprendido: primer plano cerrado con personaje y problema en el fotograma 0, la solución empieza con un toque (nada de captura quieta), subtítulos palabra a palabra, capturas reales (configs/cap-unas), cierre corto con la palabra del sector en franja y bucle, sin cola quieta, sin precios, portada de escena e historia en vídeo. Confirmación y recordatorio por correo (lo que hace el servicio). Historia ilustrativa.",
+ "palabra": "UÑAS", "musica": "animada", "tema": "color",
+ "escenas": [
+  {"voz": "Con el esmalte en la mano… y no paran de llegar mensajes.", "clave": "mensajes."},
+  {"voz": "No puedes contestar con las uñas a medio pintar.", "clave": "pintar."},
+  {"voz": "Y cuando por fin contestas, ya ha reservado en otro sitio.", "clave": "sitio."},
+  {"voz": "Con tu web, reservan solas.", "clave": "solas."},
+  {"voz": "Eligen qué se hacen, el día y una hora libre.", "clave": "libre."},
+  {"voz": "Y les llega la confirmación y el recordatorio por correo.", "clave": "correo."},
+  {"voz": "Tú sigues con tu clienta, sin soltar el pincel.", "clave": "pincel."},
+  {"voz": "Comenta UÑAS y te preparo la tuya.", "clave": "UÑAS"}
+ ]}
