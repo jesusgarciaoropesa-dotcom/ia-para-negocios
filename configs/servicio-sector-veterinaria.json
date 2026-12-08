@@ -1,0 +1,13 @@
+{"slug": "servicio-sector-veterinaria",
+ "_nota": "Reel animado de clínica veterinaria (8-12-2026), con lo aprendido de uñas/dental/autoescuela/taller: personaje y problema en el fotograma 0, gancho en pregunta (el del taller es el que más alcance tuvo), reel más corto (la media de visionado ronda 9-14 s), la solución empieza con un toque, capturas reales (configs/cap-veterinaria), cierre en franja con bucle y sin cola quieta, sin precios. Prueba de CTA: vuelve «Comenta YO» porque la palabra del sector no trajo comentarios en 3 reels. Historia ilustrativa.",
+ "palabra": "YO", "musica": "animada", "tema": "color",
+ "escenas": [
+  {"voz": "¿Vacunando a un perro… y el móvil no para?", "clave": "para?"},
+  {"voz": "No puedes soltarlo para contestar.", "clave": "contestar."},
+  {"voz": "Y cuando contestas, ya ha pedido cita en otra clínica.", "clave": "clínica."},
+  {"voz": "Con tu web, piden cita solos.", "clave": "solos."},
+  {"voz": "Eligen la consulta, el día y una hora libre.", "clave": "libre."},
+  {"voz": "Y les llega la confirmación y el recordatorio por correo.", "clave": "correo."},
+  {"voz": "Tú sigues con tu paciente, sin soltarlo.", "clave": "soltarlo."},
+  {"voz": "Comenta YO y te preparo la de tu clínica.", "clave": "YO"}
+ ]}
