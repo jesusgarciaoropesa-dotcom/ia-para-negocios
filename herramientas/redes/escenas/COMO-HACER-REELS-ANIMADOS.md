@@ -93,3 +93,19 @@ Hay que cumplir esta guía ANTES de enseñarle un vídeo a Jesús.
 - Los sellos (RESERVADA…) van fuera de los datos de la captura (debajo del móvil), no encima de la cita.
 - Revisa los ojos de los personajes en TODAS las expresiones (cerrar los ojos con `scale(1 .5)` mueve el centro: compénsalo con el translate).
 - El móvil del negocio en la escena va apoyado donde se vea, nunca debajo de un brazo.
+
+## 7. Formas de contar la historia (8-12-2026, Jesús: «que no sean todas iguales; elige tú para el máximo de retención y alcance»)
+Datos a 8-12: el que menos se salta empieza con personaje y problema en el fotograma 0 (uñas, 32 %); el de más alcance abre con una pregunta directa al dueño (taller, 1.439 vistas); la media de visionado es de 7-14 s; 0 comentarios con la palabra del sector (se prueba YO).
+Para todas: fotograma 0 = personaje + problema; pregunta o frase que choca en los 2 primeros segundos; la web aparece antes del segundo 10-12; 20-25 s; subtítulos palabra a palabra; final en franja que vuelve al primer plano; «Comenta YO»; sin precios; sin decir «inventado» pero nunca como caso real.
+
+Rotación (nunca la misma forma dos días seguidos; anota la forma en `comentario` de la publicación: «Reel animado · <sector> · <forma>», para poder comparar):
+1. **Rebobinar** (bucle abierto): se abre con el final malo (mesa vacía, sillón libre) + «¿Qué ha pasado aquí?»; efecto rebobinar y se ve qué pasó; la web lo arregla. Es la que más debería retener.
+2. **Dos negocios en la misma calle**: pantalla partida desde el fotograma 0; el de la izquierda sin web (teléfono sonando), el de la derecha con web (avisos de reserva). Se entiende sin sonido.
+3. **Desde el cliente**: la historia la vive quien quiere reservar a las 23:00 (todo el mundo es cliente: más alcance y más compartidos). El dueño casi no sale; al final reserva en dos toques.
+4. **Tres errores**: «3 cosas que te quitan clientes sin que lo sepas»: tres escenas de 3-4 s con contador 1/3, 2/3, 3/3 (la gente se queda a ver la tercera); solución al final.
+5. **El viaje de un mensaje**: la cámara sigue a un WhatsApp que llega, espera, se enfría… y acaba en otro negocio.
+Comodín (como mucho 1 de cada 7): **El día del dueño con reloj** (de 9 a 21 h).
+Además alternar día/noche, dentro/fuera del local y edades de los personajes.
+Revisar cada semana con los datos (tasa de salto, visionado medio, compartidos, comentarios) y quitar la forma que peor funcione tras 2 rondas.
+
+Plan inicial: mié 9 bar (Toni) · rebobinar; jue 10 gimnasio · dos negocios; vie 11 fisioterapia · desde el cliente; sáb 12 barbería · tres errores; dom 13 academia · viaje del mensaje.
