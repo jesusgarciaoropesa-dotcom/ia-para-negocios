@@ -106,8 +106,8 @@ window.render=function(t){
  const nt=t>F[6][0]-.3&&t<F[7][0]+.2?ease((t-F[6][0]+.3)/.3):0;$("noti").style.opacity=nt;$("noti").style.transform=`translateY(${(1-nt)*-120}px)`;
  cam(t);
  // cierre en franja, la escena sigue y vuelve al primer plano (bucle)
- const fo=t>F[7][0]-.1?ease((t-F[7][0]+.1)/.4):0;$("cta").style.opacity=fo;$("cta").style.transform=`translateY(${(1-fo)*200}px)`;
- $("yoT").style.transform=`scale(${1+.05*Math.sin(t*6)})`;if(t>F[7][0]-.1){$("cap").innerHTML="";$("quien").style.opacity=0}
- const c=Math.floor(Math.max(0,(t-F[7][0]-.5)/.15));$("teclea").textContent="YO".slice(0,Math.min(2,c))+(Math.floor(t*2)%2?"|":" ");
+ const tC=WT(7,5)-.1;const fo=t>tC?ease((t-tC)/.4):0;$("cta").style.opacity=fo;$("cta").style.transform=`translateY(${(1-fo)*200}px)`;
+ $("yoT").style.transform=`scale(${1+.05*Math.sin(t*6)})`;if(t>tC){$("cap").innerHTML="";$("quien").style.opacity=0}
+ const c=Math.floor(Math.max(0,(t-tC-.5)/.13));$("teclea").textContent="MESA".slice(0,Math.min(4,c))+(Math.floor(t*2)%2?"|":" ");
  $("flash").style.opacity=t>R1?ease((t-R1)/.12)*(1-ease((t-R1-.15)/.35)):0;
 };

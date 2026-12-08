@@ -121,3 +121,10 @@ Plan inicial: mié 9 bar (Toni) · rebobinar; jue 10 gimnasio · dos negocios; v
 - El pelo no puede ser una línea fina ni «antenas»: casco con flequillo, melena por detrás de la cara o pelo corto con patillas.
 - Las cejas cambian con el gesto (preocupado, contento, triste) y no pueden quedar tapadas por el pelo: revisa cada expresión en un fotograma.
 - Antes de renderizar, saca un fotograma de cerca de cada personaje y míralo.
+
+## 10. El cierre (8-12-2026, Jesús: palabra del sector, y mejorar la llamada)
+- Palabra del sector, corta y en mayúsculas (bar → MESA). Nunca «YO».
+- Fórmula: pregunta fácil sobre el problema + palabra + algo que reciben AL MOMENTO y sin compromiso: «¿Cuántas mesas pierdes un sábado? Comenta MESA y te mando la demo para probarla en tu móvil.»
+- La franja con la palabra aparece cuando la voz dice «Comenta»; antes, la pregunta va en subtítulos.
+- En la publicación: `palabra` = la del sector, `guia` = la demo del sector en iando.xyz/demos/<sector>-ejemplo/ (con utm), y `respuesta` = mensaje privado con el enlace a la demo y, al final, la oferta de prepararle una igual con su nombre (la función `comentarios` lo manda sola y da de alta al contacto).
+- Al publicar: comentario fijado con la palabra y contestar en la primera hora.

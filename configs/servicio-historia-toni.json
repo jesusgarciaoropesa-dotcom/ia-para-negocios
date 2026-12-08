@@ -1,7 +1,7 @@
 {
  "slug": "servicio-historia-toni",
  "_nota": "Reel animado del bar de Toni (8-12-2026). Forma: REBOBINAR. Primer reel con voz propia para cada personaje (narrador Achird, Toni Algenib, clienta Leda). Sin precios, sin decir que es inventado ni presentarlo como caso real.",
- "palabra": "YO",
+ "palabra": "MESA",
  "musica": "animada",
  "reparto": {
   "narrador": {
@@ -65,9 +65,9 @@
   },
   {
    "quien": "narrador",
-   "voz": "Comenta YO y te preparo la de tu bar.",
-   "clave": "YO",
-   "ruta": "reels/8c4c17fc15a3ed1c.wav"
+   "voz": "¿Cuántas mesas pierdes un sábado? Comenta MESA y te mando la demo para probarla en tu móvil.",
+   "clave": "MESA",
+   "ruta": "reels/5e1fbe3c0c3b8d96.wav"
   }
  ]
 }
