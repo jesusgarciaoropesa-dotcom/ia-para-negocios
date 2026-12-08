@@ -1,0 +1,67 @@
+{
+ "slug": "servicio-gimnasio-calle",
+ "_nota": "Reel animado del gimnasio (8-12-2026). Forma: DOS NEGOCIOS EN LA MISMA CALLE (pantalla partida desde el fotograma 0). Voz propia por personaje (narrador Achird, Raúl Puck, clienta Aoede). Web corta y dentro de la escena. Cierre con palabra del sector (CLASE) y demo al momento. Sin precios.",
+ "palabra": "CLASE",
+ "musica": "animada",
+ "reparto": {
+  "narrador": {
+   "voz": "Achird",
+   "estilo": "Lee este texto en español de España (acento castellano peninsular), como un narrador de un cuento corto en un reel: cercano, con intriga, ritmo ágil, sin sonar a anuncio."
+  },
+  "raul": {
+   "voz": "Puck",
+   "estilo": "Eres Raúl, entrenador de un gimnasio de barrio en España, de unos treinta y cinco años, enérgico. Habla en español de España (acento castellano), con naturalidad, como en una escena:"
+  },
+  "clienta": {
+   "voz": "Aoede",
+   "estilo": "Eres una mujer española de unos cuarenta años que quiere apuntarse a una clase, práctica y algo impaciente. Habla en español de España (acento castellano), como en una escena:"
+  }
+ },
+ "escenas": [
+  {
+   "quien": "narrador",
+   "voz": "Dos gimnasios en la misma calle. ¿Por qué uno llena sus clases y el otro no?",
+   "clave": "clases",
+   "ruta": "reels/cb95e08d692e9810.wav"
+  },
+  {
+   "quien": "raul",
+   "voz": "¡Ahora no puedo, que estoy dando clase!",
+   "clave": "clase!",
+   "tono": "jadeando, con la música del gimnasio de fondo, agobiado",
+   "ruta": "reels/c75f010d74906dbd.wav"
+  },
+  {
+   "quien": "clienta",
+   "voz": "Nada, no lo coge… Pues me apunto en el de enfrente.",
+   "clave": "enfrente.",
+   "tono": "con el móvil en la oreja, resignada",
+   "ruta": "reels/098f14e6bda80506.wav"
+  },
+  {
+   "quien": "narrador",
+   "voz": "En el de enfrente, reservan la clase desde el móvil, en dos toques.",
+   "clave": "móvil,",
+   "ruta": "reels/b12e0b1b6106c0cb.wav"
+  },
+  {
+   "quien": "narrador",
+   "voz": "Y al entrenador solo le llega el aviso.",
+   "clave": "aviso.",
+   "ruta": "reels/bc1114b49fcb1885.wav"
+  },
+  {
+   "quien": "raul",
+   "voz": "Oye… ¿y yo por qué no tengo eso?",
+   "clave": "eso?",
+   "tono": "mirando al gimnasio de enfrente, medio en broma, con envidia",
+   "ruta": "reels/57332cee35f581a3.wav"
+  },
+  {
+   "quien": "narrador",
+   "voz": "¿Cuántas plazas se te quedan vacías? Comenta CLASE y te mando la demo para probarla en tu móvil.",
+   "clave": "CLASE",
+   "ruta": "reels/02776b6693012063.wav"
+  }
+ ]
+}
