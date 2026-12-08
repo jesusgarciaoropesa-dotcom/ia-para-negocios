@@ -1,0 +1,132 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:I;src:url(file:///home/claude/ia-para-negocios/herramientas/redes/fuentes/inter-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:I;src:url(file:///home/claude/ia-para-negocios/herramientas/redes/fuentes/inter-latin-600-normal.woff2);font-weight:600}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;overflow:hidden;font-family:I,sans-serif;color:#fff;position:relative;
+ background:radial-gradient(120% 70% at 50% 30%,#e0703a 0%,#b0402a 45%,#5a1a12 100%)}
+#cap{position:absolute;z-index:3;text-shadow:0 4px 18px rgba(0,0,0,.55);top:190px;left:60px;right:60px;text-align:center;font-weight:800;font-size:76px;line-height:1.12;letter-spacing:-.01em;min-height:200px}
+#cap span{display:inline-block;margin:0 9px;transition:none}
+#cap .k{background:#ffd23f;color:#3a1408;padding:0 12px;border-radius:12px}
+#hud{position:absolute;left:60px;top:1660px;display:flex;align-items:center;gap:16px;background:rgba(20,8,4,.55);border:3px solid rgba(255,255,255,.25);
+ padding:10px 26px 10px 12px;border-radius:50px;font-weight:800;font-size:40px;transform-origin:0 50%;z-index:5}
+#hud svg{width:64px;height:64px}
+#vp{position:absolute;inset:0;overflow:hidden;background:#141733;z-index:0}#sombra{position:absolute;left:0;right:0;top:0;height:640px;background:linear-gradient(rgba(10,6,20,.78),rgba(10,6,20,0));z-index:2;pointer-events:none}
+#mundo{position:absolute;left:0;top:0;width:3000px;height:2100px;transform-origin:0 0}
+#vhs{position:absolute;inset:0;pointer-events:none;opacity:0;z-index:4;
+ background:repeating-linear-gradient(0deg,rgba(255,255,255,.08) 0 3px,transparent 3px 7px)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:9}
+#marca{position:absolute;z-index:3;text-shadow:0 3px 12px rgba(0,0,0,.7);bottom:60px;text-align:right!important;right:60px;width:auto!important;width:100%;text-align:center;font-weight:600;font-size:34px;opacity:.75}
+#rew{position:absolute;left:0;right:0;top:1180px;text-align:center;font-weight:800;font-size:120px;letter-spacing:.1em;opacity:0;z-index:6;color:#fff;text-shadow:0 0 30px rgba(0,0,0,.6)}
+#quien{position:absolute;z-index:6;top:120px;left:0;right:0;text-align:center;opacity:0}
+#quien span{display:inline-block;font-weight:800;font-size:40px;padding:6px 22px;border-radius:30px;color:#fff}
+.sello{position:absolute;left:0;right:0;margin:auto;width:fit-content;font-weight:800;font-size:76px;padding:12px 40px;border-radius:18px;border:12px solid;opacity:0;z-index:7;background:rgba(255,255,255,.92);white-space:nowrap}
+#sPerd{top:1480px;color:#d6283f;border-color:#d6283f}#sOk{top:1600px;color:#1f8a4c;border-color:#1f8a4c}
+#movil{position:absolute;left:200px;top:470px;width:680px;height:1440px;border-radius:80px;background:#0b0b14;border:14px solid #2b2b3d;box-shadow:0 40px 120px rgba(0,0,0,.6);overflow:hidden;z-index:5;opacity:0}
+#movil .pan{position:absolute;inset:0;display:none;background:#fff}#movil .pan.on{display:block}
+.capi{position:absolute;left:0;top:0;width:100%}
+.dedo{position:absolute;width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,.55);border:6px solid rgba(255,255,255,.95);box-shadow:0 0 0 4px rgba(0,0,0,.25);opacity:0;z-index:7}
+#noti{position:absolute;z-index:7;left:90px;right:90px;top:560px;background:rgba(255,255,255,.97);color:#17162b;border-radius:34px;padding:26px 34px;box-shadow:0 16px 50px rgba(0,0,0,.45);font-size:40px;opacity:0}
+#noti b{display:block;font-size:34px;color:#a8402a;margin-bottom:6px}
+#cta{position:absolute;z-index:8;left:30px;right:30px;bottom:95px;border-radius:40px;background:rgba(58,20,8,.93);color:#fff;text-align:center;padding:22px 30px 26px;box-shadow:0 14px 50px rgba(0,0,0,.4);opacity:0}
+#cta .l1{font-size:54px;font-weight:800;white-space:nowrap}#cta .l1 i{font-style:normal;background:#ffd23f;color:#3a1408;padding:0 16px;border-radius:16px;margin-left:10px;display:inline-block}
+#cta .l2{font-size:34px;font-weight:600;margin-top:8px;white-space:nowrap;opacity:.9}
+#cta .caja{margin:16px auto 0;width:760px;background:#fff;border-radius:50px;padding:12px 26px;display:flex;align-items:center;gap:20px;color:#111;font-size:38px;text-align:left}
+#cta .av{width:52px;height:52px;border-radius:50%;background:#a8402a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+#hud{z-index:6!important}
+</style></head><body>
+<div id="cap"></div><div id="quien"></div>
+<div id="hud"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#fff" stroke="#3a1408" stroke-width="5"/>
+<line id="hh" x1="32" y1="32" x2="32" y2="18" stroke="#3a1408" stroke-width="5" stroke-linecap="round"/>
+<line id="mh" x1="32" y1="32" x2="32" y2="10" stroke="#e0413a" stroke-width="4" stroke-linecap="round"/></svg><span id="hudt">SÁB · 21:40</span></div>
+<div id="vp"><svg id="mundo" viewBox="0 0 3000 2100">
+<defs><linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141733"/><stop offset="1" stop-color="#34306a"/></linearGradient>
+<radialGradient id="luz" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#ffe6a8"/><stop offset="1" stop-color="#ffb35c"/></radialGradient>
+<filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="3000" height="2100" fill="url(#cielo)"/><rect y="1700" width="3000" height="400" fill="#3b3e50"/><g transform="translate(0 350)">
+<g id="estrellas"></g>
+<circle cx="1500" cy="150" r="60" fill="#f4efd6"/><circle cx="1525" cy="135" r="55" fill="#141733" opacity=".0"/>
+<!-- calle -->
+<rect x="0" y="1010" width="3000" height="210" fill="#4b4f63"/>
+<rect x="1250" y="1010" width="500" height="210" fill="#33364a"/>
+<g id="rayas"><rect x="1290" y="1100" width="80" height="14" rx="6" fill="#e9e3c9"/><rect x="1460" y="1100" width="80" height="14" rx="6" fill="#e9e3c9"/><rect x="1630" y="1100" width="80" height="14" rx="6" fill="#e9e3c9"/></g>
+<!-- BAR DE TONI (apagado) -->
+<rect x="40" y="170" width="1210" height="840" fill="#a8714a"/>
+<rect x="40" y="170" width="1210" height="40" fill="#8a5a38"/>
+<rect id="letrero1" x="330" y="230" width="640" height="120" rx="20" fill="#5b3622"/>
+<text x="650" y="315" text-anchor="middle" font-family="I" font-weight="800" font-size="78" fill="#e8c9a0" opacity=".55">BAR DE TONI</text>
+<rect x="110" y="390" width="1070" height="600" rx="16" fill="#f1dcbc"/>
+<rect x="110" y="390" width="1070" height="600" rx="16" fill="#3a2a40" opacity=".28"/>
+<g id="lampara"><line x1="645" y1="390" x2="645" y2="470" stroke="#3a2a2a" stroke-width="6"/><path d="M600 470 h90 l-20 40 h-50z" fill="#3a2a2a"/><circle cx="645" cy="515" r="12" fill="#fff2c4" opacity=".6"/></g>
+<g id="mesas">
+ <g transform="translate(250 760)"><rect x="-90" y="0" width="180" height="22" rx="8" fill="#8a5a34"/><rect x="-10" y="22" width="20" height="190" fill="#6d4426"/>
+  <path d="M-150 -90 v300 M-150 40 h70 v170" stroke="#a66f43" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M150 -90 v300 M150 40 h-70 v170" stroke="#a66f43" stroke-width="16" fill="none" stroke-linecap="round"/></g>
+ <g transform="translate(600 760)"><rect x="-90" y="0" width="180" height="22" rx="8" fill="#8a5a34"/><rect x="-10" y="22" width="20" height="190" fill="#6d4426"/>
+  <path d="M-150 -90 v300 M-150 40 h70 v170" stroke="#a66f43" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M150 -90 v300 M150 40 h-70 v170" stroke="#a66f43" stroke-width="16" fill="none" stroke-linecap="round"/></g>
+</g>
+
+<rect id="luzToni" x="110" y="390" width="1070" height="600" rx="16" fill="url(#luz)" opacity="0"/>
+<g id="genteT" opacity="0"></g>
+<g id="barril"><rect x="1095" y="792" width="130" height="190" rx="26" fill="#8a5a34"/><rect x="1095" y="830" width="130" height="14" fill="#5b3622"/><rect x="1095" y="930" width="130" height="14" fill="#5b3622"/><ellipse cx="1160" cy="792" rx="65" ry="14" fill="#a66f43"/></g>
+<g id="telT" transform="translate(1160 740)"><rect x="-30" y="-52" width="60" height="104" rx="12" fill="#17162b"/><rect id="pantT" x="-24" y="-44" width="48" height="84" rx="6" fill="#2a2a40"/>
+ <g id="ondasT" opacity="0" stroke="#25d366" stroke-width="7" fill="none" stroke-linecap="round"><path d="M-48 -20 q-16 20 0 40"/><path d="M-68 -34 q-28 34 0 68"/><path d="M48 -20 q16 20 0 40"/><path d="M68 -34 q28 34 0 68"/></g></g>
+<g id="amigos" transform="translate(1500 0)">
+ <g transform="translate(-130 830)"><rect x="-40" y="40" width="80" height="200" rx="30" fill="#3d5a80"/><circle cx="0" cy="0" r="44" fill="#c68b59"/><path d="M-44 -6 q44 -60 88 0 q-20 -26 -44 -26 q-24 0 -44 26z" fill="#2b1d14"/></g>
+ <g transform="translate(130 840)"><rect x="-40" y="40" width="80" height="190" rx="30" fill="#2a9d8f"/><circle cx="0" cy="0" r="42" fill="#f1c27d"/><path d="M-42 -8 q42 -54 84 0z" fill="#7a4b2a"/></g>
+ <g id="clienta" transform="translate(0 800)"><rect x="-44" y="44" width="88" height="220" rx="32" fill="#e76f51"/>
+  <g id="ccab"><circle cx="0" cy="0" r="48" fill="#e0a77a"/><path d="M-50 0 q0 -66 50 -66 q50 0 50 66 q-10 -36 -50 -38 q-40 2 -50 38z M-50 0 q-14 60 -4 110 q12 -40 8 -100z M50 0 q14 60 4 110 q-12 -40 -8 -100z" fill="#5a2a14"/>
+   <g id="cojos"><circle cx="-16" cy="2" r="6" fill="#17162b"/><circle cx="16" cy="2" r="6" fill="#17162b"/></g>
+   <ellipse id="cboca" cx="0" cy="26" rx="10" ry="3" fill="#7a2230"/></g>
+  <path d="M40 100 q40 -10 46 -60" stroke="#e76f51" stroke-width="28" fill="none" stroke-linecap="round"/><rect x="66" y="-6" width="40" height="70" rx="8" fill="#17162b"/><rect id="cpant" x="71" y="0" width="30" height="56" rx="5" fill="#8fd3ff"/></g>
+ <g id="busca" opacity="0" transform="translate(0 610)"><rect x="-330" y="-80" width="660" height="150" rx="30" fill="#fff"/><path d="M40 70 l25 45 l25 -45z" fill="#fff"/>
+  <text x="0" y="-16" text-anchor="middle" font-family="I" font-weight="800" font-size="40" fill="#17162b">Bar de Toni</text>
+  <text x="0" y="36" text-anchor="middle" font-family="I" font-weight="600" font-size="34" fill="#d6283f">Sin web · Sin reservas</text></g>
+</g>
+<!-- Toni -->
+<g id="toni" transform="translate(960 560)">
+ <g id="cuerpo"><rect x="-55" y="120" width="120" height="300" rx="40" fill="#17162b"/><rect x="-44" y="134" width="98" height="150" rx="26" fill="#fff"/>
+  <path d="M-10 140 l15 30 l15 -30" fill="#c0392b"/></g>
+ <g id="brazoI" style="transform-origin:-50px 170px"><path d="M-50 170 q-40 90 -10 170" stroke="#17162b" stroke-width="34" fill="none" stroke-linecap="round"/></g>
+ <g id="cabeza"><circle cx="5" cy="50" r="64" fill="#e0a77a"/><path d="M-60 40 q65 -95 130 0 q-12 -40 -65 -40 q-52 0 -65 40z" fill="#2b1d14"/>
+  <g id="ojos"><circle cx="-18" cy="52" r="7" fill="#17162b"/><circle cx="28" cy="52" r="7" fill="#17162b"/></g>
+  <path id="cejas" d="M-32 30 l22 6 M14 36 l22 -6" stroke="#2b1d14" stroke-width="6" stroke-linecap="round"/>
+  <path id="boca" d="M-12 88 q17 -10 34 0" stroke="#17162b" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path id="gota" d="M62 20 q12 22 0 32 q-12 -10 0 -32z" fill="#7cc4ff" opacity="0"/></g>
+ <g id="brazoD" style="transform-origin:60px 170px"><path d="M60 170 q45 80 15 165" stroke="#17162b" stroke-width="34" fill="none" stroke-linecap="round"/><circle cx="75" cy="338" r="20" fill="#e0a77a"/></g>
+</g>
+<!-- pensamiento -->
+<g id="piensa" opacity="0" transform="translate(1140 300)">
+ <circle cx="-185" cy="250" r="14" fill="#fff"/><circle cx="-145" cy="205" r="22" fill="#fff"/>
+ <rect x="-200" y="-70" width="400" height="230" rx="110" fill="#fff"/>
+ <text id="interroga" x="0" y="80" text-anchor="middle" font-family="I" font-weight="800" font-size="150" fill="#b0402a">?</text>
+ <g id="olla" opacity="0"><rect x="-150" y="20" width="120" height="80" rx="18" fill="#6b7280"/><rect x="-165" y="10" width="150" height="20" rx="8" fill="#4b5563"/>
+  <path d="M-120 0 q10 -30 0 -50 M-90 0 q10 -30 0 -50" stroke="#9ca3af" stroke-width="8" fill="none" stroke-linecap="round"/></g>
+ <g id="precio" opacity="0"><path d="M30 10 h110 l40 45 l-40 45 h-110z" fill="#ffd23f" stroke="#3a1408" stroke-width="6"/><text x="85" y="78" text-anchor="middle" font-family="I" font-weight="800" font-size="56" fill="#3a1408">€</text></g>
+</g>
+<!-- BAR DE ENFRENTE (lleno) -->
+<rect x="1760" y="170" width="1200" height="840" fill="#2f5d82"/>
+<rect x="1760" y="170" width="1200" height="40" fill="#24496a"/>
+<g id="letrero2" filter="url(#glow)"><rect x="2050" y="230" width="620" height="120" rx="20" fill="#14324a" stroke="#ffd23f" stroke-width="6"/>
+<text x="2360" y="315" text-anchor="middle" font-family="I" font-weight="800" font-size="76" fill="#ffd23f">LA ESQUINA</text></g>
+<g id="bombillas"></g>
+<rect x="1830" y="390" width="1060" height="600" rx="16" fill="url(#luz)"/>
+<g id="gente"></g>
+<rect x="0" y="1220" width="3000" height="140" fill="#4b4f63"/></g>
+</svg>
+<div id="vhs"></div></div><div id="sombra"></div>
+<div id="rew">◀◀ JUEVES</div>
+<div class="sello" id="sPerd">MESA PERDIDA</div>
+<div id="movil">
+ <div class="pan" id="p0"><img class="capi" src="file:///home/claude/ia-para-negocios/configs/cap-bar3/portada.png"></div>
+ <div class="pan" id="p1"><img class="capi" src="file:///home/claude/ia-para-negocios/configs/cap-bar3/form.png"></div>
+ <div class="pan" id="p2"><img class="capi" src="file:///home/claude/ia-para-negocios/configs/cap-bar3/horas-libres.png"><img class="capi" id="hsel" style="opacity:0" src="file:///home/claude/ia-para-negocios/configs/cap-bar3/horas.png"></div>
+ <div class="pan" id="p3"><img class="capi" src="file:///home/claude/ia-para-negocios/configs/cap-bar3/reservada.png"></div>
+ <div class="dedo" id="dedo"></div>
+</div>
+<div class="sello" id="sOk">RESERVADA</div>
+<div id="noti"><b>🍽️ Tu bar · Nueva reserva</b><span>Cena · 6 personas · sábado 21:30</span></div>
+<div id="cta"><div class="l1">Comenta<i id="yoT">YO</i></div><div class="l2">y te preparo la de tu bar, gratis</div>
+ <div class="caja"><div class="av">L</div><span id="teclea"></span><b style="margin-left:auto;color:#3b82f6;font-size:34px">Publicar</b></div></div>
+<div id="flash"></div>
+<div id="marca">iando.xyz</div>
+<script src="frases.js"></script><script src="palabras.js"></script>
+<script src="logica.js"></script></body></html>

@@ -1,0 +1,73 @@
+{
+ "slug": "servicio-historia-toni",
+ "_nota": "Reel animado del bar de Toni (8-12-2026). Forma: REBOBINAR. Primer reel con voz propia para cada personaje (narrador Achird, Toni Algenib, clienta Leda). Sin precios, sin decir que es inventado ni presentarlo como caso real.",
+ "palabra": "YO",
+ "musica": "animada",
+ "reparto": {
+  "narrador": {
+   "voz": "Achird",
+   "estilo": "Lee este texto en español de España (acento castellano peninsular), como un narrador de un cuento corto en un reel: cercano, con intriga, ritmo ágil, sin sonar a anuncio."
+  },
+  "toni": {
+   "voz": "Algenib",
+   "estilo": "Eres Toni, dueño de un bar de pueblo en España, de unos cincuenta años, voz algo ronca. Habla en español de España (acento castellano), con naturalidad, como en una escena:"
+  },
+  "clienta": {
+   "voz": "Leda",
+   "estilo": "Eres una chica española de unos treinta años que habla con sus amigos, natural y resolutiva. Habla en español de España (acento castellano), como en una escena:"
+  }
+ },
+ "escenas": [
+  {
+   "quien": "narrador",
+   "voz": "¿Por qué el bar de Toni está vacío… y el de enfrente, lleno?",
+   "clave": "lleno?",
+   "ruta": "reels/27b239be12ee941b.wav"
+  },
+  {
+   "quien": "narrador",
+   "voz": "Rebobinemos al jueves.",
+   "clave": "jueves.",
+   "ruta": "reels/861ebe7b70c84646.wav"
+  },
+  {
+   "quien": "toni",
+   "voz": "¡Ahora no puedo, que tengo la barra llena!",
+   "clave": "llena!",
+   "tono": "agobiado, gritando un poco por encima del ruido del bar",
+   "ruta": "reels/15588d4347d4cc35.wav"
+  },
+  {
+   "quien": "narrador",
+   "voz": "Mientras, un grupo busca dónde cenar el sábado.",
+   "clave": "sábado.",
+   "ruta": "reels/de6e709a8f9181d1.wav"
+  },
+  {
+   "quien": "clienta",
+   "voz": "Este no tiene web… Reservamos en La Esquina, que es un momento.",
+   "clave": "Esquina,",
+   "tono": "mirando el móvil, decidida",
+   "ruta": "reels/7bc89bd486080d54.wav"
+  },
+  {
+   "quien": "narrador",
+   "voz": "Con una web con reservas, te reservan solos mientras atiendes.",
+   "clave": "solos",
+   "ruta": "reels/c4c8367c5ea9e4f2.wav"
+  },
+  {
+   "quien": "toni",
+   "voz": "¡Mesa para seis el sábado!",
+   "clave": "seis",
+   "tono": "sorprendido y contento, mirando el móvil",
+   "ruta": "reels/5c06745d4166bcb4.wav"
+  },
+  {
+   "quien": "narrador",
+   "voz": "Comenta YO y te preparo la de tu bar.",
+   "clave": "YO",
+   "ruta": "reels/8c4c17fc15a3ed1c.wav"
+  }
+ ]
+}

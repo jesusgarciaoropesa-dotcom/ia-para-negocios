@@ -109,3 +109,9 @@ Además alternar día/noche, dentro/fuera del local y edades de los personajes.
 Revisar cada semana con los datos (tasa de salto, visionado medio, compartidos, comentarios) y quitar la forma que peor funcione tras 2 rondas.
 
 Plan inicial: mié 9 bar (Toni) · rebobinar; jue 10 gimnasio · dos negocios; vie 11 fisioterapia · desde el cliente; sáb 12 barbería · tres errores; dom 13 academia · viaje del mensaje.
+
+## 8. Voz propia para cada personaje (8-12-2026, idea de Jesús; estreno: Toni)
+- La config lleva `reparto` {personaje: {voz, estilo}} y cada escena `quien` (+ `tono` opcional). El narrador (Achird) cuenta y explica; cada personaje dice como mucho 1-2 frases cortas en los momentos clave.
+- `python3 herramientas/redes/preparar_escena_voces.py configs/<reel>.json --pedido` imprime el SQL (una pieza por frase, cada una con su voz; la función `voz` ya acepta `voz` y `estilo` por pieza). Cuando estén, `preparar_escena_voces.py configs/<reel>.json escenas/<carpeta>` escribe voz.wav, frases.js (con quién habla) y palabras.js.
+- En la escena: la boca del personaje se mueve solo mientras habla (`habla(q,t)`), y su subtítulo va con su color y una etiqueta con su nombre.
+- Reparto fijo (siempre la misma voz para el mismo personaje): narrador = Achird · Toni = Algenib · clienta joven = Leda. Añade aquí cada personaje nuevo.
