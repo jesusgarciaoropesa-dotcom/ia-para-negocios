@@ -115,3 +115,9 @@ Plan inicial: mié 9 bar (Toni) · rebobinar; jue 10 gimnasio · dos negocios; v
 - `python3 herramientas/redes/preparar_escena_voces.py configs/<reel>.json --pedido` imprime el SQL (una pieza por frase, cada una con su voz; la función `voz` ya acepta `voz` y `estilo` por pieza). Cuando estén, `preparar_escena_voces.py configs/<reel>.json escenas/<carpeta>` escribe voz.wav, frases.js (con quién habla) y palabras.js.
 - En la escena: la boca del personaje se mueve solo mientras habla (`habla(q,t)`), y su subtítulo va con su color y una etiqueta con su nombre.
 - Reparto fijo (siempre la misma voz para el mismo personaje): narrador = Achird · Toni = Algenib · clienta joven = Leda. Añade aquí cada personaje nuevo.
+
+## 9. Las personas (8-12-2026, Jesús: «a Toni le falta una mano, el pelo no está bien, solo la chica tiene ojos y boca»)
+- TODA persona que salga, aunque sea de fondo, lleva ojos, boca y pelo con forma (flequillo o melena), y manos al final de cada brazo.
+- El pelo no puede ser una línea fina ni «antenas»: casco con flequillo, melena por detrás de la cara o pelo corto con patillas.
+- Las cejas cambian con el gesto (preocupado, contento, triste) y no pueden quedar tapadas por el pelo: revisa cada expresión en un fotograma.
+- Antes de renderizar, saca un fotograma de cerca de cada personaje y míralo.

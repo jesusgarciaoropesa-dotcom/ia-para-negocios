@@ -10,7 +10,10 @@ const COLQ={narrador:"",toni:"#c0392b",clienta:"#e76f51"}, NOMQ={toni:"Toni",cli
 let s="";for(let i=0;i<60;i++){const x=(i*397)%3000,y=(i*131)%160+10;s+=`<circle class="st" cx="${x}" cy="${y}" r="${2+(i%3)}" fill="#fff"/>`}$("estrellas").innerHTML=s;
 let b="";for(let i=0;i<14;i++){b+=`<circle class="bo" cx="${1800+i*84}" cy="${370+Math.sin(i)*8}" r="11" fill="#ffd23f"/>`}$("bombillas").innerHTML=b;
 const COL=["#e76f51","#2a9d8f","#8e44ad","#f4a261","#3d5a80","#c0392b","#16a085","#d35400"],PIEL=["#e0a77a","#c68b59","#f1c27d","#8d5524"];
-const persona=(x,y,i,cls)=>`<g class="${cls}" data-x="${x}" data-y="${y}" data-i="${i}" transform="translate(${x} ${y})"><rect x="-40" y="40" width="80" height="190" rx="30" fill="${COL[i%8]}"/><circle cx="0" cy="0" r="44" fill="${PIEL[i%4]}"/></g>`;
+const PELO=["#2b1d14","#5a2a14","#7a4b2a","#17162b","#b0703a"];
+const pelo=(i)=>i%3===0?`<path d="M-48 10 q-4 -64 48 -64 q52 0 48 64 l2 60 q-12 10 -22 0 l-2 -52 h-52 l-2 52 q-10 10 -22 0z" fill="${PELO[i%5]}"/>`:"";
+const flequillo=(i)=>i%3===0?`<path d="M-46 -6 q4 -50 46 -52 q42 2 46 52 q-20 -26 -46 -28 q-26 2 -46 28z" fill="${PELO[i%5]}"/>`:i%3===1?`<path d="M-46 4 q-4 -58 46 -58 q50 0 46 58 q-10 -26 -30 -30 q-30 8 -62 30z" fill="${PELO[i%5]}"/>`:`<path d="M-44 -6 q2 -48 44 -50 q42 2 44 50 q-22 -20 -44 -20 q-22 0 -44 20z" fill="${PELO[i%5]}"/>`;
+const persona=(x,y,i,cls)=>`<g class="${cls}" data-x="${x}" data-y="${y}" data-i="${i}" transform="translate(${x} ${y})">${pelo(i)}<rect x="-40" y="40" width="80" height="190" rx="30" fill="${COL[i%8]}"/><circle cx="0" cy="0" r="44" fill="${PIEL[i%4]}"/>${flequillo(i)}<circle cx="${i%2?-12:-16}" cy="4" r="5" fill="#17162b"/><circle cx="${i%2?16:12}" cy="4" r="5" fill="#17162b"/><path d="M-10 22 q10 8 20 0" stroke="#5a2a14" stroke-width="4" fill="none" stroke-linecap="round"/></g>`;
 let g="";for(let i=0;i<8;i++)g+=persona(1900+i*125+(i%2)*20,760+(i%3)*25,i,"per");
 g+=`<g transform="translate(2150 860)"><rect x="-100" y="0" width="200" height="20" rx="8" fill="#7a4b2a"/></g><g transform="translate(2600 860)"><rect x="-100" y="0" width="200" height="20" rx="8" fill="#7a4b2a"/></g>`;
 $("gente").innerHTML=g;
@@ -64,7 +67,7 @@ window.render=function(t){
  const bl=[2.2,8.1,12.3,16.2,20.6,25.1].some(x=>t>x&&t<x+.14);
  const mira=(t>WT(0,-3)&&t<F[1][0])?6:(feliz?8:0);
  $("ojos").setAttribute("transform",(bl?"translate(0 52) scale(1 .15) translate(0 -52) ":"")+`translate(${mira} ${feliz?4:0})`);
- $("cejas").setAttribute("transform",agobio||feliz?"translate(0 -9)":triste?"translate(0 4)":"");
+ $("cejas").setAttribute("transform",triste?"translate(0 6)":"translate(0 4)");$("cejas").setAttribute("d",feliz?"M-32 30 q11 -10 22 -2 M14 28 q11 -8 22 2":agobio?"M-32 34 l22 -6 M14 28 l22 6":"M-32 30 l22 6 M14 36 l22 -6");
  const hT=habla("toni",t);
  $("boca").setAttribute("d",hT?"M-12 84 q17 18 34 0 q-17 6 -34 0":feliz?"M-12 84 q17 16 34 0":triste?"M-12 92 q17 -12 34 0":"M-12 88 q17 -10 34 0");
  const gp=agobio?((t-F[2][0])%1.2)/1.2:0;$("gota").setAttribute("opacity",agobio?1-gp:0);$("gota").setAttribute("transform",`translate(0 ${gp*60})`);
