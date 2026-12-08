@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Que tus clientes reserven solos · iando</title>
+<meta name="description" content="Webs con citas y reservas online para negocios de barrio. Prueba la demo de tu sector como lo haría un cliente y te preparo una con el nombre de tu negocio, gratis.">
+<link rel="canonical" href="https://iando.xyz/negocios/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Que tus clientes reserven solos">
+<meta property="og:description" content="Prueba la demo de tu negocio como lo haría un cliente.">
+<meta property="og:image" content="https://iando.xyz/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--tinta:#141733;--noche:#1e2150;--crema:#fbf6ec;--papel:#fffdf8;--amarillo:#ffd23f;--coral:#e76f51;--verde:#1f8a4c;--gris:#5c5f7a;--borde:#e8dfcc}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{font-family:Inter,system-ui,sans-serif;background:var(--crema);color:var(--tinta);line-height:1.55;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:6px}
+.envoltura{max-width:560px;margin:0 auto;padding:0 22px}
+/* cabecera */
+.cab{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.marca{font-weight:900;font-size:22px;letter-spacing:-.02em;text-decoration:none}
+.marca span{font-weight:600;font-size:13px;color:var(--gris);letter-spacing:0;margin-left:6px}
+.ig{font-size:14px;font-weight:600;text-decoration:none;color:var(--gris)}
+/* inicio: noche, como en los reels */
+.inicio{background:var(--tinta);color:#fff;border-radius:0 0 34px 34px;padding:8px 0 40px;position:relative;overflow:hidden}
+.inicio .cab .marca,.inicio .cab .ig{color:#fff}.inicio .cab .marca span{color:#b9bbd8}
+.estrellas{position:absolute;inset:0;background-image:radial-gradient(2px 2px at 12% 18%,#fff8 50%,transparent),radial-gradient(1.5px 1.5px at 78% 10%,#fff9 50%,transparent),radial-gradient(2px 2px at 55% 26%,#fff6 50%,transparent),radial-gradient(1.5px 1.5px at 30% 6%,#fff7 50%,transparent),radial-gradient(2px 2px at 90% 30%,#fff5 50%,transparent);pointer-events:none}
+h1{font-weight:900;font-size:clamp(36px,10vw,50px);line-height:1.05;letter-spacing:-.03em;margin:18px 0 16px;position:relative}
+h1 mark{background:var(--amarillo);color:var(--tinta);padding:0 .14em;border-radius:.16em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.inicio p.sub{color:#d6d8f0;font-size:18px;max-width:30em;position:relative}
+.boton{display:block;text-align:center;font-weight:800;font-size:18px;padding:17px 22px;border-radius:16px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;width:100%}
+.boton.amarillo{background:var(--amarillo);color:var(--tinta);box-shadow:0 6px 0 #c99a12}
+.boton.amarillo:active{transform:translateY(3px);box-shadow:0 3px 0 #c99a12}
+.inicio .boton{margin-top:26px;position:relative}
+/* el móvil con la reserva: lo único llamativo de la página */
+.escena{position:relative;margin:30px auto 0;width:250px;height:250px}
+.movil{position:absolute;left:50%;top:0;transform:translateX(-50%) rotate(-4deg);width:168px;height:250px;background:#0b0b14;border-radius:30px;border:7px solid #2b2b3d;padding:14px 12px;box-shadow:0 20px 50px #0008}
+.movil .pant{background:#fff;border-radius:16px;height:100%;padding:12px 10px;color:var(--tinta);font-size:11px}
+.movil .fila{display:flex;gap:5px;margin-top:8px}
+.movil .hora{flex:1;border:1.5px solid var(--borde);border-radius:7px;text-align:center;padding:5px 0;font-weight:700}
+.movil .hora.on{background:var(--coral);border-color:var(--coral);color:#fff}
+.movil .tit{font-weight:800;font-size:13px}.movil .gris{color:var(--gris);font-size:10px}
+.movil .ok{margin-top:10px;background:#e9f6ee;border-radius:9px;padding:8px;font-weight:700;color:var(--verde)}
+.sello{position:absolute;right:-6px;bottom:28px;transform:rotate(-9deg);border:6px solid var(--verde);color:var(--verde);background:#ffffffee;font-weight:900;font-size:24px;letter-spacing:.02em;padding:3px 14px;border-radius:10px;animation:sello .5s .6s both cubic-bezier(.3,1.6,.6,1)}
+@keyframes sello{from{opacity:0;transform:rotate(-9deg) scale(2.2)}to{opacity:1;transform:rotate(-9deg) scale(1)}}
+.aviso{position:absolute;left:-14px;top:118px;background:#fff;color:var(--tinta);border-radius:14px;padding:8px 12px;font-size:12px;box-shadow:0 10px 24px #0006;max-width:170px;transform:rotate(3deg)}
+.aviso b{display:block;color:var(--coral);font-size:11px}
+/* secciones */
+section{padding:44px 0 0}
+h2{font-weight:900;font-size:28px;line-height:1.12;letter-spacing:-.02em;margin-bottom:8px}
+.intro{color:var(--gris);margin-bottom:20px}
+.sectores{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sector{display:flex;align-items:center;gap:12px;background:var(--papel);border:2px solid var(--borde);border-radius:16px;padding:14px;text-decoration:none;font-weight:800;font-size:16px;line-height:1.2;transition:border-color .15s,transform .15s}
+.sector:hover{border-color:var(--tinta);transform:translateY(-2px)}
+.sector svg{width:34px;height:34px;flex:none}
+.sector small{display:block;font-weight:600;font-size:12.5px;color:var(--gris);margin-top:2px}
+.nota{font-size:14px;color:var(--gris);margin-top:12px}
+.pasos{list-style:none;padding:0;display:grid;gap:14px;counter-reset:p}
+.pasos li{counter-increment:p;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.pasos li::before{content:counter(p);width:44px;height:44px;border-radius:50%;background:var(--tinta);color:var(--amarillo);font-weight:900;font-size:20px;display:grid;place-items:center}
+.pasos b{display:block;font-size:18px}.pasos span{color:var(--gris)}
+.lista{list-style:none;padding:0;display:grid;gap:10px}
+.lista li{background:var(--papel);border-left:5px solid var(--amarillo);border-radius:10px;padding:12px 16px}
+.lista b{display:block}
+.real{margin-top:16px;background:var(--tinta);color:#fff;border-radius:18px;padding:18px 20px}
+.real b{color:var(--amarillo)}
+/* demo con su nombre */
+.oferta{background:var(--papel);border:2px solid var(--tinta);border-radius:24px;padding:24px 20px;margin-top:10px}
+.oferta h2 mark{background:var(--amarillo);padding:0 .12em;border-radius:.14em}
+form{display:grid;gap:12px;margin-top:16px}
+label{display:grid;gap:5px;font-weight:700;font-size:15px}
+input{font:inherit;font-weight:400;padding:13px 14px;border:2px solid var(--borde);border-radius:12px;background:#fff;color:var(--tinta);width:100%}
+input:focus{border-color:var(--tinta);outline:none}
+.check{grid-template-columns:auto 1fr;align-items:start;font-weight:400;font-size:14px;color:var(--gris)}
+.check input{width:20px;height:20px;margin-top:2px}
+.trampa{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.estado{font-weight:700;min-height:1.2em}.estado.ok{color:var(--verde)}.estado.mal{color:#b91c1c}
+.o{display:flex;align-items:center;gap:12px;color:var(--gris);font-size:14px;margin:18px 0 12px}.o::before,.o::after{content:"";flex:1;height:1px;background:var(--borde)}
+.boton.wa{background:#25d366;color:#0b2e17;box-shadow:0 6px 0 #179a48;display:flex;align-items:center;justify-content:center;gap:10px}
+.boton.wa svg{width:24px;height:24px}
+details{background:var(--papel);border-radius:14px;padding:14px 18px;margin-top:10px;border:2px solid var(--borde)}
+summary{font-weight:800;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;font-weight:900}details[open] summary::after{content:"–"}
+details p{margin-top:8px;color:var(--gris)}
+footer{padding:44px 0 50px;font-size:13px;color:var(--gris);text-align:center}
+footer a{margin:0 6px}
+</style>
+</head>
+<body>
+<header class="inicio">
+ <div class="estrellas" aria-hidden="true"></div>
+ <div class="envoltura">
+  <div class="cab"><a class="marca" href="../">iando<span>webs con reservas</span></a><a class="ig" href="https://www.instagram.com/iando.xyz/" target="_blank" rel="noopener">@iando.xyz</a></div>
+  <h1>Que tus clientes <mark>reserven solos</mark>, aunque estés atendiendo.</h1>
+  <p class="sub">Una web con citas y reservas online para tu negocio. Eligen día y hora desde el móvil, a ti te llega el aviso y a ellos el recordatorio. Sin llamadas.</p>
+  <div class="escena" aria-hidden="true">
+   <div class="movil"><div class="pant"><div class="tit">Reserva tu cita</div><div class="gris">Jueves, 10 de diciembre</div>
+    <div class="fila"><div class="hora">10:00</div><div class="hora">11:00</div></div><div class="fila"><div class="hora">16:00</div><div class="hora on">17:00</div></div>
+    <div class="ok">✓ ¡Cita reservada!</div></div></div>
+   <div class="aviso"><b>Nueva reserva</b>Jueves a las 17:00</div>
+   <div class="sello">RESERVADA</div>
+  </div>
+  <a class="boton amarillo" href="#demos">Prueba la demo de tu negocio</a>
+ </div>
+</header>
+
+<main class="envoltura">
+ <section id="demos">
+  <h2>Elige tu negocio y pruébala</h2>
+  <p class="intro">Son webs de ejemplo que funcionan de verdad. Reserva como lo haría un cliente y mira lo que verían los tuyos.</p>
+  <div class="sectores">
+   <a class="sector" href="../demos/bar-ejemplo/?utm_source=bio#reservar"><svg viewBox="0 0 40 40" fill="none" stroke="#141733" stroke-width="2.6" stroke-linejoin="round"><path d="M10 6h20l-2 26H12z" fill="#ffd23f"/><path d="M11 14h18"/></svg><span>Bar o restaurante<small>Reserva de mesa</small></span></a>
+   <a class="sector" href="../demos/peluqueria-ejemplo/?utm_source=bio"><svg viewBox="0 0 40 40" fill="none" stroke="#141733" stroke-width="2.6"><circle cx="11" cy="29" r="5" fill="#e76f51"/><circle cx="29" cy="29" r="5" fill="#e76f51"/><path d="M14 25 30 6M26 25 10 6"/></svg><span>Peluquería o barbería<small>Cita con tu peluquero</small></span></a>
+   <a class="sector" href="../demos/unas-estetica-ejemplo/?utm_source=bio"><svg viewBox="0 0 40 40" fill="none" stroke="#141733" stroke-width="2.6" stroke-linejoin="round"><rect x="13" y="16" width="14" height="18" rx="3" fill="#e76f51"/><path d="M16 16v-6h8v6"/><path d="M18 10V5h4v5"/></svg><span>Uñas y estética<small>Servicio y hora</small></span></a>
+   <a class="sector" href="../demos/fisio-ejemplo/?utm_source=bio"><svg viewBox="0 0 40 40" fill="none" stroke="#141733" stroke-width="2.6" stroke-linecap="round"><circle cx="20" cy="8" r="4" fill="#ffd23f"/><path d="M20 12v12M12 18h16M20 24l-6 10M20 24l6 10"/></svg><span>Fisioterapia<small>Primera visita y sesiones</small></span></a>
+   <a class="sector" href="../demos/dental-ejemplo/?utm_source=bio"><svg viewBox="0 0 40 40" fill="#fff" stroke="#141733" stroke-width="2.6" stroke-linejoin="round"><path d="M12 6c-5 0-7 5-5 11 2 5 2 17 6 17 3 0 3-9 7-9s4 9 7 9c4 0 4-12 6-17 2-6 0-11-5-11-3 0-5 2-8 2s-5-2-8-2z"/></svg><span>Clínica dental<small>Revisión y urgencias</small></span></a>
+   <a class="sector" href="../demos/veterinaria-ejemplo/?utm_source=bio"><svg viewBox="0 0 40 40" fill="#1f8a4c"><ellipse cx="20" cy="26" rx="8" ry="7"/><circle cx="10" cy="17" r="4"/><circle cx="16" cy="10" r="4"/><circle cx="24" cy="10" r="4"/><circle cx="30" cy="17" r="4"/></svg><span>Veterinaria<small>Vacunas y consultas</small></span></a>
+   <a class="sector" href="../demos/taller-ejemplo/?utm_source=bio"><svg viewBox="0 0 40 40" fill="none" stroke="#141733" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M26 6a8 8 0 0 0-8 11L6 29l5 5 12-12a8 8 0 0 0 11-8l-5 5-5-1-1-5z" fill="#ffd23f"/></svg><span>Taller<small>Cita para revisión</small></span></a>
+   <a class="sector" href="../demos/autoescuela-ejemplo/?utm_source=bio"><svg viewBox="0 0 40 40" fill="none" stroke="#141733" stroke-width="2.6" stroke-linejoin="round"><path d="M6 26v-6l4-8h20l4 8v6z" fill="#e76f51"/><circle cx="12" cy="28" r="3.5" fill="#fff"/><circle cx="28" cy="28" r="3.5" fill="#fff"/></svg><span>Autoescuela<small>Clases prácticas</small></span></a>
+   <a class="sector" href="../demos/gimnasio-ejemplo/?utm_source=bio"><svg viewBox="0 0 40 40" fill="none" stroke="#141733" stroke-width="2.6" stroke-linecap="round"><path d="M12 20h16"/><rect x="5" y="12" width="5" height="16" rx="1.5" fill="#ffd23f"/><rect x="30" y="12" width="5" height="16" rx="1.5" fill="#ffd23f"/></svg><span>Gimnasio<small>Clases y entrenos</small></span></a>
+  </div>
+  <p class="nota">¿Tu negocio no está? Funciona igual para academias, centros de masajes, nutricionistas y cualquier negocio que trabaje con citas.</p>
+ </section>
+
+ <section>
+  <h2>Así de fácil</h2>
+  <ol class="pasos">
+   <li><div><b>Pruebas la demo</b><span>Reservas como un cliente y ves cómo quedaría.</span></div></li>
+   <li><div><b>Te preparamos la tuya, gratis</b><span>Con el nombre de tu negocio, tus servicios y tu horario. Sin compromiso.</span></div></li>
+   <li><div><b>La usas desde el móvil</b><span>Ves las reservas en tu panel. Los avisos y los recordatorios salen solos.</span></div></li>
+  </ol>
+ </section>
+
+ <section>
+  <h2>Lo que cambia en tu día</h2>
+  <ul class="lista">
+   <li><b>Reservan a cualquier hora</b>También a las once de la noche, cuando tú ya has cerrado.</li>
+   <li><b>No tienes que soltar lo que estás haciendo</b>Ni el pincel, ni la barra, ni al paciente. El teléfono deja de interrumpirte.</li>
+   <li><b>Menos citas olvidadas</b>A cada cliente le llega la confirmación y un recordatorio por correo antes de su cita.</li>
+   <li><b>Todo en tu móvil</b>Un panel sencillo con las citas del día, para confirmar o cambiar con un toque.</li>
+  </ul>
+  <div class="real">Ya funciona en negocios de verdad: <b>una barbería, un centro de estética, un espacio de eventos y un hostal.</b></div>
+ </section>
+
+ <section id="demo">
+  <div class="oferta">
+   <h2>Te preparamos una demo con <mark>el nombre de tu negocio</mark></h2>
+   <p class="intro" style="margin:0">Gratis y sin compromiso. Dinos cómo se llama y dónde está, y te la mandamos para que la veas en tu móvil.</p>
+   <form id="f" novalidate>
+    <label>Nombre de tu negocio<input name="negocio" maxlength="160" required placeholder="Ej.: Peluquería Marta"></label>
+    <label>Pueblo o ciudad<input name="pueblo" maxlength="120" required placeholder="Ej.: Talavera"></label>
+    <label>WhatsApp o email<input name="contacto" maxlength="160" required autocomplete="tel" placeholder="Para mandarte la demo"></label>
+    <label class="trampa" aria-hidden="true">Web<input name="web" tabindex="-1" autocomplete="off"></label>
+    <label class="check"><input type="checkbox" name="ok" required><span>He leído la <a href="../politica-privacidad.html">política de privacidad</a> y acepto que uséis mis datos solo para prepararme la demo y responderme.</span></label>
+    <button class="boton amarillo" type="submit">Quiero mi demo gratis</button>
+    <p class="estado" role="status" aria-live="polite"></p>
+   </form>
+   <div class="o">o si lo prefieres</div>
+   <a class="boton wa" href="https://wa.me/34637847114?text=Hola%2C%20vengo%20de%20vuestro%20Instagram%20y%20quiero%20una%20demo%20de%20reservas%20para%20mi%20negocio" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.2.5.2.5.4.1.1.1.7-.1 1.3z"/></svg>Escríbenos por WhatsApp</a>
+  </div>
+ </section>
+
+ <section>
+  <h2>Dudas</h2>
+  <details><summary>¿Tengo que saber de tecnología?</summary><p>No. Te la dejamos funcionando y te explicamos lo justo para usarla desde el móvil. Si quieres cambiar algo, nos lo dices.</p></details>
+  <details><summary>¿Y si mis clientes prefieren llamar?</summary><p>Pueden seguir haciéndolo. La web es un camino más: quien quiera reservar a cualquier hora, o mientras tú estás ocupado, lo hace solo.</p></details>
+  <details><summary>¿La web es mía?</summary><p>Sí. La web y los datos de tus clientes son tuyos. Si un día lo dejas, te lo entregamos todo.</p></details>
+  <details><summary>¿Trabajáis en toda España?</summary><p>Sí. En la provincia de Toledo podemos ir a verte; en el resto, por WhatsApp, correo o videollamada.</p></details>
+ </section>
+</main>
+
+<footer class="envoltura">
+ <p>iando · webs con reservas para negocios</p>
+ <p style="margin-top:8px"><a href="../aviso-legal.html">Aviso legal</a><a href="../politica-privacidad.html">Privacidad</a><a href="../cookies.html">Cookies</a></p>
+</footer>
+
+<script>
+(function(){
+ var f=document.getElementById("f"),est=f.querySelector(".estado");
+ var KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdpbW9xcHVzcmRsdGxrcndzeWtyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI0MDA0NDIsImV4cCI6MjA5Nzk3NjQ0Mn0.xmxP3TGAkXNPsrIKSYj1A-NXrIN1JIyzl9Fv6_FP8Dw";
+ function msg(t,c){est.textContent=t;est.className="estado "+(c||"")}
+ f.addEventListener("submit",function(e){
+  e.preventDefault();var d=new FormData(f);
+  var neg=String(d.get("negocio")||"").trim(),pue=String(d.get("pueblo")||"").trim(),con=String(d.get("contacto")||"").trim();
+  if(!neg)return msg("Escribe el nombre de tu negocio.","mal");
+  if(!pue)return msg("Dinos el pueblo o la ciudad.","mal");
+  if(!con)return msg("Pon un WhatsApp o un email para mandarte la demo.","mal");
+  if(!d.get("ok"))return msg("Marca la casilla de privacidad.","mal");
+  var b=f.querySelector("button");b.disabled=true;msg("Enviando…");
+  var origen=new URLSearchParams(location.search).get("utm_source")||"bio";
+  fetch("https://gimoqpusrdltlkrwsykr.supabase.co/rest/v1/rpc/contacto_iando",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"},
+   body:JSON.stringify({p_nombre:neg,p_contacto:con,p_negocio:neg+" ("+pue+")",p_servicio:"reservas",p_mensaje:"Pide su demo gratis desde la página /negocios (origen: "+origen+").",p_web:d.get("web")})})
+  .then(function(r){return r.json()}).then(function(r){
+   if(r&&r.ok){f.reset();msg("¡Recibido! Te mandamos tu demo en cuanto esté lista.","ok")}
+   else msg((r&&r.error)||"No se ha podido enviar. Escríbenos por WhatsApp.","mal")})
+  .catch(function(){msg("No se ha podido enviar. Escríbenos por WhatsApp.","mal")})
+  .finally(function(){b.disabled=false});
+ });
+})();
+</script>
+</body>
+</html>
