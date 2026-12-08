@@ -26,9 +26,9 @@ body{width:1080px;height:1920px;overflow:hidden;font-family:I,sans-serif;color:#
 .sello{position:absolute;left:0;right:0;margin:auto;width:fit-content;font-weight:800;font-size:76px;padding:12px 40px;border-radius:18px;border:12px solid;opacity:0;z-index:7;background:rgba(255,255,255,.92);white-space:nowrap}
 #sPerd{top:1480px;color:#d6283f;border-color:#d6283f}
 #sNo{top:1480px;color:#d6283f;border-color:#d6283f}
-#sOk{top:1570px;color:#1f8a4c;border-color:#1f8a4c}
+#sOk{top:1600px;color:#1f8a4c;border-color:#1f8a4c}
 #sSin{top:1480px;color:#1f8a4c;border-color:#1f8a4c}
-#movil{position:absolute;left:200px;top:500px;width:680px;height:1026px;border-radius:80px;background:#0b0b14;border:14px solid #2b2b3d;box-shadow:0 40px 120px rgba(0,0,0,.6);overflow:hidden;z-index:5;opacity:0}
+#movil{position:absolute;left:200px;top:470px;width:680px;height:1440px;border-radius:80px;background:#0b0b14;border:14px solid #2b2b3d;box-shadow:0 40px 120px rgba(0,0,0,.6);overflow:hidden;z-index:5;opacity:0}
 #movil .pan{position:absolute;inset:0;display:none;background:#f3faf7}
 #movil .pan.on{display:block}
 .capi{position:absolute;left:0;top:0;width:100%}
@@ -103,10 +103,10 @@ body{width:1080px;height:1920px;overflow:hidden;font-family:I,sans-serif;color:#
 <div class="sello" id="sNo">OTRO SITIO</div>
 <div class="sello" id="sSin">SIN MENSAJES</div>
 <div id="movil">
- <div class="pan" id="pWeb"><img class="capi" src="file:///home/claude/ia-para-negocios/configs/cap-veterinaria/1.png"></div>
- <div class="pan" id="pHoras"><img class="capi" src="file:///home/claude/ia-para-negocios/configs/cap-veterinaria/3.png"></div>
- <div class="pan" id="pRes"><img class="capi" src="file:///home/claude/ia-para-negocios/configs/cap-veterinaria/5.png">
-  <div id="correo" style="position:absolute;left:24px;right:24px;top:-200px;background:rgba(255,255,255,.98);border-radius:28px;padding:20px 24px;box-shadow:0 12px 30px rgba(0,0,0,.3);color:#111;font-size:28px;line-height:1.25"><b style="color:#1f6f5c">✉ Correo · Tu clínica</b><br>Recordatorio: la cita de Toby es el jueves a las 17:00</div></div>
+ <div class="pan" id="pWeb"><img class="capi" src="file:///home/claude/ia-para-negocios/configs/cap-veterinaria/web.png"></div>
+ <div class="pan" id="pHoras"><img class="capi" src="file:///home/claude/ia-para-negocios/configs/cap-veterinaria/horas-libres.png"><img class="capi" id="horasSel" style="opacity:0" src="file:///home/claude/ia-para-negocios/configs/cap-veterinaria/horas.png"></div>
+ <div class="pan" id="pRes"><img class="capi" src="file:///home/claude/ia-para-negocios/configs/cap-veterinaria/reservada.png">
+  <div id="correo" style="position:absolute;left:24px;right:24px;top:-200px;background:rgba(255,255,255,.98);border-radius:28px;padding:20px 24px;box-shadow:0 12px 30px rgba(0,0,0,.3);color:#111;font-size:28px;line-height:1.25"><b style="color:#1f6f5c">✉ Correo · Tu clínica</b><br>Recordatorio: la cita de Rosa es el jueves 10 a las 17:00</div></div>
  <div class="dedo" id="dedo"></div>
 </div>
 <div class="sello" id="sOk">RESERVADA</div>
@@ -145,7 +145,7 @@ function cam(t){if(!CAM)CAM=C();let i=0;while(i<CAM.length-2&&t>CAM[i+1][0])i++;
  const mv=window.MV||0;$("mundo").style.transform=`translate(${540-cx*z}px,${960-cy*z}px) scale(${z})`;$("mundo").style.filter=`blur(${blur+mv*14}px) brightness(${1-mv*.5})`;}
 function movil(t,a,b){return t>a&&t<b?ease((t-a)/.35)*(1-ease((t-b+.35)/.35)):0}
 function pan(id){document.querySelectorAll("#movil .pan").forEach(e=>e.classList.toggle("on",e.id===id))}
-const KX=652/756;
+const KX=652/780;
 function dedo(x,y,o,pres){const d=$("dedo");d.style.opacity=o;d.style.left=(x*KX-45)+"px";d.style.top=(y*KX-45)+"px";d.style.transform=pres?"scale(.8)":"scale(1)"}
 function toque(t,a,x,y){if(t<a-.4||t>a+.45)return false;const q=ease((t-a+.4)/.35);dedo(x,y+(1-q)*200,1,t>a&&t<a+.15);return true}
 function sello(id,t,a,b){const s=t>a&&t<b?ease((t-a)/.22):0;$(id).style.opacity=s;$(id).style.transform=`rotate(-7deg) scale(${2.2-1.2*s})`}
@@ -175,11 +175,12 @@ window.render=function(t){
  dedo(0,0,0);
  // 7-12-2026: nada de captura quieta. Al salir la web el dedo toca «Continuar» y pasa a las horas
  const tTap=F[3][0]+.8, s0=tTap+.25, s1=s0+.5; const web=$("pWeb"), hor=$("pHoras");hor.style.transform="";web.style.transform="";
- if(t<s0){pan("pWeb");toque(t,tTap,376,826);}
+ if(t<s0){pan("pWeb");toque(t,tTap,388,1632);}
  else if(t<s1){const k=ease((t-s0)/(s1-s0));web.classList.add("on");hor.classList.add("on");$("pRes").classList.remove("on");
    web.style.transform=`translateX(${-k*100}%)`;hor.style.transform=`translateX(${(1-k)*100}%)`;}
- else if(t<WT(4,-1)+.1){pan("pHoras");toque(t,WT(4,-3),376,539);}
+ else if(t<WT(4,-1)+.1){pan("pHoras");toque(t,WT(4,-3),388,1344);}
  else pan("pRes");
+ $("horasSel").style.opacity=t>WT(4,-3)+.05?1:0;
  const co=t>F[5][0]+.3?ease((t-F[5][0]-.3)/.4):0;$("correo").style.transform=`translateY(${co*260}px)`;
  sello("sOk",t,WT(4,-1)+.2,F[5][0]+.1);
  cam(t);
