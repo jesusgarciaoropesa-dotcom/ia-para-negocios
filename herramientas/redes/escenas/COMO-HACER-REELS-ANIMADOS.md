@@ -87,3 +87,9 @@ Hay que cumplir esta guía ANTES de enseñarle un vídeo a Jesús.
    - imagen que no cuadra con la voz;
    - franjas de color.
 4. **Arreglar y volver a revisar.** No se envía nada a Jesús con un fallo conocido sin decírselo.
+
+## Móvil grande con capturas (8-12-2026, Jesús: «el móvil no se ve completo, este problema ya lo hemos tenido»)
+- El alto de `#movil` se ajusta a la proporción de la captura: alto = 652 × alto_captura / ancho_captura + 28 de marco (capturas de 756×1156 → `height:1026px`). Nunca un móvil más alto que la captura: queda una franja vacía y parece cortado.
+- Los sellos (RESERVADA…) van fuera de los datos de la captura (debajo del móvil), no encima de la cita.
+- Revisa los ojos de los personajes en TODAS las expresiones (cerrar los ojos con `scale(1 .5)` mueve el centro: compénsalo con el translate).
+- El móvil del negocio en la escena va apoyado donde se vea, nunca debajo de un brazo.
