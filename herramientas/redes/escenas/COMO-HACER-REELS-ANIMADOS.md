@@ -128,3 +128,8 @@ Plan inicial: mié 9 bar (Toni) · rebobinar; jue 10 gimnasio · dos negocios; v
 - La franja con la palabra aparece cuando la voz dice «Comenta»; antes, la pregunta va en subtítulos.
 - En la publicación: `palabra` = la del sector, `guia` = la demo del sector en iando.xyz/demos/<sector>-ejemplo/ (con utm), y `respuesta` = mensaje privado con el enlace a la demo y, al final, la oferta de prepararle una igual con su nombre (la función `comentarios` lo manda sola y da de alta al contacto).
 - Al publicar: comentario fijado con la palabra y contestar en la primera hora.
+
+## 11. La web, corta y dentro de la escena (8-12-2026, datos de la veterinaria)
+Curva de retención de la veterinaria: la historia aguanta (a los 10 s sigue la mitad) y la gran caída (del 50 % a menos del 20 %) llega del segundo 11 al 15, justo cuando la escena desaparece y sale el móvil grande con los pasos del formulario: la gente se va cuando pasa de historia a demostración.
+- La web sale como un móvil PEQUEÑO dentro de la escena (al lado del personaje, sin desenfocar el fondo), 2-3 s como mucho y solo el momento clave: la hora que se marca y «¡Reservada!». Nada de recorrer los pasos del formulario.
+- La historia sigue mientras tanto: el personaje reacciona (sonríe, atiende tranquilo) y la reserva le llega a él.

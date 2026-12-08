@@ -37,7 +37,7 @@ const TONI=[700,880,.95], ESQ=[2360,880,.95], TCERCA=[980,860,1.55], AMI=[1500,1
 let CAM=null;
 function C(){return [[0,...TONI],[WT(0,-3)-.3,TONI[0]+40,880,.98],[WT(0,-1)-.1,...ESQ],[F[0][1]+.05,ESQ[0]+30,880,1.0],
  [F[1][0]+.3,...TONI],[F[1][1],...TONI],[F[2][0]+.2,...TCERCA],[F[2][1],TCERCA[0]+20,850,1.65],[F[3][0]+.3,...AMI],[WT(3,-2),AMI[0],AMI[1],1.35],
- [F[4][0]+.2,...AMI2],[WT(4,-6),...AMI2],[F[4][1]-.2,2100,1000,1.1],[F[5][0]+.2,2100,1000,1.1],[F[6][0]-.1,...TCERCA],[F[6][1],TCERCA[0],840,1.7],[F[7][0]+.3,...TONI],[F[7][1]+.6,...TONI]]}
+ [F[4][0]+.2,...AMI2],[WT(4,-6),...AMI2],[F[4][1]-.2,2100,1000,1.1],[F[5][0]+.35,1000,860,1.4],[F[5][1],990,860,1.45],[F[6][0]-.1,...TCERCA],[F[6][1],TCERCA[0],840,1.7],[F[7][0]+.3,...TONI],[F[7][1]+.6,...TONI]]}
 function cam(t){if(!CAM)CAM=C();let i=0;while(i<CAM.length-2&&t>CAM[i+1][0])i++;const A=CAM[i],B=CAM[i+1];const f=ease((t-A[0])/Math.max(.01,B[0]-A[0]));
  const cx=A[1]+(B[1]-A[1])*f,cy=A[2]+(B[2]-A[2])*f,z=A[3]+(B[3]-A[3])*f;const vel=Math.abs(B[1]-A[1])/Math.max(.01,B[0]-A[0]);const rap=vel>1500?Math.sin(f*Math.PI):0;
  const sh=window.SHAKE||0,mv=window.MV||0;
@@ -62,16 +62,16 @@ window.render=function(t){
  $("genteT").setAttribute("opacity",lleno?1:0);$("luzToni").setAttribute("opacity",lleno?.9:0);
  // Toni
  const resp=Math.sin(t*2.4)*4;$("cuerpo").setAttribute("transform",`translate(0 ${resp*.5})`);
- const triste=t<R0, agobio=t>F[2][0]-.3&&t<F[3][0]+.3, feliz=t>F[6][0]-.2;
+ const triste=t<R0, agobio=t>F[2][0]-.3&&t<F[3][0]+.3, feliz=t>F[6][0]-.2; const tranq=t>F[5][0]&&t<F[6][0]-.2;
  $("cabeza").setAttribute("transform",`translate(0 ${resp+(triste?10:0)}) rotate(${triste?-6:0} 5 50)`);
  const bl=[2.2,8.1,12.3,16.2,20.6,25.1].some(x=>t>x&&t<x+.14);
  const mira=(t>WT(0,-3)&&t<F[1][0])?6:(feliz?8:0);
  $("ojos").setAttribute("transform",(bl?"translate(0 52) scale(1 .15) translate(0 -52) ":"")+`translate(${mira} ${feliz?4:0})`);
- $("cejas").setAttribute("transform",triste?"translate(0 6)":"translate(0 4)");$("cejas").setAttribute("d",feliz?"M-32 30 q11 -10 22 -2 M14 28 q11 -8 22 2":agobio?"M-32 34 l22 -6 M14 28 l22 6":"M-32 30 l22 6 M14 36 l22 -6");
+ $("cejas").setAttribute("transform",triste?"translate(0 6)":"translate(0 4)");$("cejas").setAttribute("d",feliz||tranq?"M-32 30 q11 -10 22 -2 M14 28 q11 -8 22 2":agobio?"M-32 34 l22 -6 M14 28 l22 6":"M-32 30 l22 6 M14 36 l22 -6");
  const hT=habla("toni",t);
- $("boca").setAttribute("d",hT?"M-12 84 q17 18 34 0 q-17 6 -34 0":feliz?"M-12 84 q17 16 34 0":triste?"M-12 92 q17 -12 34 0":"M-12 88 q17 -10 34 0");
+ $("boca").setAttribute("d",hT?"M-12 84 q17 18 34 0 q-17 6 -34 0":feliz||tranq?"M-12 84 q17 16 34 0":triste?"M-12 92 q17 -12 34 0":"M-12 88 q17 -10 34 0");
  const gp=agobio?((t-F[2][0])%1.2)/1.2:0;$("gota").setAttribute("opacity",agobio?1-gp:0);$("gota").setAttribute("transform",`translate(0 ${gp*60})`);
- let ang=0;if(agobio)ang=-40+Math.sin(t*9)*25; if(feliz)ang=-150+Math.sin(t*6)*8;
+ let ang=0;if(agobio)ang=-40+Math.sin(t*9)*25; if(tranq)ang=-25+Math.sin(t*3)*6; if(feliz)ang=-150+Math.sin(t*6)*8;
  $("brazoD").style.transform=`rotate(${ang}deg)`;$("brazoI").style.transform=`rotate(${triste?20:0}deg)`;
  // teléfono de Toni: suena el jueves; el sábado le entra la reserva
  const suena=t>R1&&t<F[3][0];const pul=suena&&(t*2.5%1)<.6;
@@ -95,13 +95,12 @@ window.render=function(t){
  $("hudt").textContent=`${dia} · ${hh}:${String(Math.min(59,mm)).padStart(2,"0")}`;
  const big=vh?ease((t-R0)/.35):0;$("hud").style.opacity=1-(window.MV||0);$("hud").style.transform=`translate(${big*20}px,${-big*800}px) scale(${1+big*1.25})`;
  // la web en el móvil (capturas reales de la demo del bar)
- const a=F[5][0]-.1,z=F[5][1]+.3;const mv=t>a&&t<z?ease((t-a)/.35)*(1-ease((t-z+.35)/.35)):0;window.MV=mv;
- $("movil").style.opacity=mv;$("movil").style.transform=`translateY(${(1-mv)*300}px)`;dedo(0,0,0);
- const d=(F[5][1]-F[5][0]), t1=a+.55, t2=t1+d*.22, t3=t2+d*.3;
- if(t<t1+.2){pan("p0");toque(t,t1,390,1503)}else if(t<t2+.2){pan("p1");toque(t,t2,390,1572)}
- else if(t<t3+.35){pan("p2");toque(t,t3,609,933)}else pan("p3");
+ const a=F[5][0]+.45,z=F[5][1]+.1;const mv=t>a&&t<z?ease((t-a)/.3)*(1-ease((t-z+.3)/.3)):0;window.MV=0;
+ $("movil").style.opacity=mv;$("movil").style.transform=`translate(330px,${110+(1-mv)*260}px) scale(.42) rotate(3deg)`;dedo(0,0,0);
+ const t3=a+.75;
+ if(t<t3+.4){pan("p2");toque(t,t3,609,933)}else pan("p3");
  $("hsel").style.opacity=t>t3+.05?1:0;
- sello("sOk",t,t3+.45,F[5][1]+.25);
+ sello("sOk",t,t3+.55,z);
  // aviso de la reserva en el móvil de Toni
  const nt=t>F[6][0]-.3&&t<F[7][0]+.2?ease((t-F[6][0]+.3)/.3):0;$("noti").style.opacity=nt;$("noti").style.transform=`translateY(${(1-nt)*-120}px)`;
  cam(t);
