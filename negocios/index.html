@@ -179,6 +179,20 @@ footer a{margin:0 6px}
 </footer>
 
 <script>
+/* Contador de visitas para nosotros: sin cookies ni datos personales (solo página, de dónde viene y qué demo abre). */
+(function(){
+ var KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdpbW9xcHVzcmRsdGxrcndzeWtyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI0MDA0NDIsImV4cCI6MjA5Nzk3NjQ0Mn0.xmxP3TGAkXNPsrIKSYj1A-NXrIN1JIyzl9Fv6_FP8Dw";
+ var q=new URLSearchParams(location.search),r=document.referrer||"";
+ var origen=q.get("utm_source")||(/instagram/i.test(r)?"instagram":/facebook|fb\./i.test(r)?"facebook":/google/i.test(r)?"google":r?"otra-web":"directo");
+ function apunta(destino){try{fetch("https://gimoqpusrdltlkrwsykr.supabase.co/rest/v1/rpc/visita_iando",{method:"POST",keepalive:true,
+  headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"},
+  body:JSON.stringify({p_pagina:"negocios",p_origen:origen,p_destino:destino||null})})}catch(e){}}
+ apunta();
+ document.querySelectorAll("a.sector").forEach(function(a){a.addEventListener("click",function(){var m=a.getAttribute("href").match(/demos\/([a-z-]+)/);apunta(m?m[1]:"demo")})});
+ document.querySelectorAll("a.boton.wa").forEach(function(a){a.addEventListener("click",function(){apunta("whatsapp")})});
+})();
+</script>
+<script>
 (function(){
  var f=document.getElementById("f"),est=f.querySelector(".estado");
  var KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdpbW9xcHVzcmRsdGxrcndzeWtyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI0MDA0NDIsImV4cCI6MjA5Nzk3NjQ0Mn0.xmxP3TGAkXNPsrIKSYj1A-NXrIN1JIyzl9Fv6_FP8Dw";
