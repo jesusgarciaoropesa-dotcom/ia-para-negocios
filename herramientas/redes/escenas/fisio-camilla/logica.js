@@ -55,7 +55,7 @@ window.render=function(t){
  $("luz").setAttribute("opacity",.35+.1*Math.sin(t*4));
  // móvil sobre la camilla: suena hasta que se pierde la llamada
  const suena=t<F[1][1];const pul=suena&&(t*2.5%1)<.6;
- $("movilD").setAttribute("transform",`translate(${1790+(pul?Math.sin(t*90)*5:0)} 988)`);
+ $("movilD").setAttribute("transform",`translate(${1880+(pul?Math.sin(t*90)*5:0)} 1088)`);
  const aviso=t>F[4][0]-.1&&t<F[6][0]+.2;
  $("pantD").setAttribute("fill",suena?"#8fd3ff":aviso?"#8ff0b0":t<F[2][0]?"#ffb3b3":"#2a2a40");
  $("ondasD").setAttribute("opacity",pul?1:0);
