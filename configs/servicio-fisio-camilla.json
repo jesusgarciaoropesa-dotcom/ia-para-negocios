@@ -1,0 +1,67 @@
+{
+ "slug": "servicio-fisio-camilla",
+ "_nota": "Reel animado de fisioterapia (11-12-2026). Forma: DESDE EL DUEÑO con arranque que filtra («¿Tienes una clínica de fisio?»). Prueba A/B de arranque (este: filtra). Palabra FISIO anunciada a mitad (al salir la web) y repetida al final. Web pequeña dentro de la escena. Sin precios.",
+ "palabra": "FISIO",
+ "musica": "suave",
+ "reparto": {
+  "narrador": {
+   "voz": "Achird",
+   "estilo": "Lee este texto en español de España (acento castellano peninsular), como un narrador de un cuento corto en un reel: cercano, con intriga, ritmo ágil, sin sonar a anuncio."
+  },
+  "laura": {
+   "voz": "Leda",
+   "estilo": "Eres Laura, fisioterapeuta española de unos treinta y cinco años, con su propia clínica, tratando a un paciente en la camilla. Habla en español de España (acento castellano), con naturalidad, como en una escena:"
+  },
+  "clienta": {
+   "voz": "Aoede",
+   "estilo": "Eres una mujer española de unos cuarenta y cinco años con dolor de espalda que quiere cita en una clínica de fisioterapia, práctica y algo impaciente. Habla en español de España (acento castellano), como en una escena:"
+  }
+ },
+ "escenas": [
+  {
+   "quien": "narrador",
+   "voz": "¿Tienes una clínica de fisio?",
+   "clave": "fisio?",
+   "ruta": "reels/507af042a8550f50.wav"
+  },
+  {
+   "quien": "laura",
+   "voz": "¡Ahora no puedo, que tengo a un paciente en la camilla!",
+   "clave": "camilla!",
+   "tono": "con las manos ocupadas haciendo un masaje, un poco agobiada",
+   "ruta": "reels/f517b62bbc544160.wav"
+  },
+  {
+   "quien": "clienta",
+   "voz": "No lo coge… Pues pido cita en otra clínica.",
+   "clave": "clínica.",
+   "tono": "con la mano en la espalda, dolorida y resignada, con el móvil en la oreja",
+   "ruta": "reels/371aa126fa7a1d38.wav"
+  },
+  {
+   "quien": "narrador",
+   "voz": "Con una web de citas, tus pacientes eligen día y hora desde el móvil. Comenta FISIO y te mando la demo.",
+   "clave": "FISIO",
+   "ruta": "reels/6753f1c1e105f5af.wav"
+  },
+  {
+   "quien": "narrador",
+   "voz": "Y a ti solo te llega el aviso.",
+   "clave": "aviso.",
+   "ruta": "reels/fad287d95ba93275.wav"
+  },
+  {
+   "quien": "laura",
+   "voz": "¡Y yo sin soltar al paciente!",
+   "clave": "paciente!",
+   "tono": "contenta, sonriendo, aliviada",
+   "ruta": "reels/efd21150ed56644f.wav"
+  },
+  {
+   "quien": "narrador",
+   "voz": "Comenta FISIO y te la mando para probarla en tu móvil.",
+   "clave": "FISIO",
+   "ruta": "reels/dd5d2d7139019fe6.wav"
+  }
+ ]
+}

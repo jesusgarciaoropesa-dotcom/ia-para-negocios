@@ -101,10 +101,12 @@ Para todas: fotograma 0 = personaje + problema; pregunta o frase que choca en lo
 Rotación (nunca la misma forma dos días seguidos; anota la forma en `comentario` de la publicación: «Reel animado · <sector> · <forma>», para poder comparar):
 1. **Rebobinar** (bucle abierto): se abre con el final malo (mesa vacía, sillón libre) + «¿Qué ha pasado aquí?»; efecto rebobinar y se ve qué pasó; la web lo arregla. Es la que más debería retener.
 2. **Dos negocios en la misma calle**: pantalla partida desde el fotograma 0; el de la izquierda sin web (teléfono sonando), el de la derecha con web (avisos de reserva). Se entiende sin sonido.
-3. **Desde el cliente**: la historia la vive quien quiere reservar a las 23:00 (todo el mundo es cliente: más alcance y más compartidos). El dueño casi no sale; al final reserva en dos toques.
+3. **Desde el cliente** (rebajada el 11-12: el del gimnasio atrajo a clientes, no a dueños; solo como comodín): la historia la vive quien quiere reservar a las 23:00 (todo el mundo es cliente: más alcance y más compartidos). El dueño casi no sale; al final reserva en dos toques.
 4. **Tres errores**: «3 cosas que te quitan clientes sin que lo sepas»: tres escenas de 3-4 s con contador 1/3, 2/3, 3/3 (la gente se queda a ver la tercera); solución al final.
 5. **El viaje de un mensaje**: la cámara sigue a un WhatsApp que llega, espera, se enfría… y acaba en otro negocio.
+6. **Desde el dueño** (11-12, fisio): el dueño está ocupado con un cliente cuando suena el teléfono; el cliente que llama se va a otro negocio; la web lo arregla y el aviso le llega al dueño sin soltar lo que hace. Arranque que filtra: «¿Tienes un/una <negocio>?».
 Comodín (como mucho 1 de cada 7): **El día del dueño con reloj** (de 9 a 21 h).
+Reglas de los datos (Toni y gimnasio, 10-12): el arranque que nombra al dueño trae más gente de 35-54; la palabra del sector se dice A MITAD del vídeo (cuando sale la web, con píldora «Comenta X 👇» hasta el cierre) y otra vez al final; métrica principal: contactos por cada 1.000 vistas.
 Además alternar día/noche, dentro/fuera del local y edades de los personajes.
 Revisar cada semana con los datos (tasa de salto, visionado medio, compartidos, comentarios) y quitar la forma que peor funcione tras 2 rondas.
 
@@ -134,3 +136,9 @@ Plan inicial: mié 9 bar (Toni) · rebobinar; jue 10 gimnasio · dos negocios; v
 Curva de retención de la veterinaria: la historia aguanta (a los 10 s sigue la mitad) y la gran caída (del 50 % a menos del 20 %) llega del segundo 11 al 15, justo cuando la escena desaparece y sale el móvil grande con los pasos del formulario: la gente se va cuando pasa de historia a demostración.
 - La web sale como un móvil PEQUEÑO dentro de la escena (al lado del personaje, sin desenfocar el fondo), 2-3 s como mucho y solo el momento clave: la hora que se marca y «¡Reservada!». Nada de recorrer los pasos del formulario.
 - La historia sigue mientras tanto: el personaje reacciona (sonríe, atiende tranquilo) y la reserva le llega a él.
+
+## 12. Cuerpos enteros y caja del comentario (11-12-2026, Jesús: «¿por qué en todos los reels los personajes aparecen sin piernas?» y «¿por qué aparece una M donde pone el comentario?»)
+- TODA persona de pie se dibuja ENTERA hasta el suelo: piernas (pantalón o medias), pies y calzado. Bata o vestido como mucho hasta las rodillas, y debajo se ven las piernas. Nada de cuerpos que acaban en una falda que toca el suelo.
+- Un mueble (mostrador, mesa) no puede tapar a un personaje de cintura para abajo: pon a la persona delante del mueble o muévela. Proporciones: cabeza ≈ 1/5 del alto total; si se añaden piernas, baja el grupo para que los pies pisen el suelo en vez de estirar el cuerpo.
+- La caja de comentario del cierre imita la de Instagram: a la izquierda la **silueta gris de perfil** (círculo gris claro con la cabeza y los hombros en blanco), nunca una letra ni una inicial.
+- Comprueba las dos cosas en un fotograma de cerca antes de renderizar (sección 9).

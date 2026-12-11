@@ -1,0 +1,1 @@
+{"t":3.0,"foco":["dentista",680,200,-130],"texto":"Suena… **y no puede**","pos":"arriba","color":"#0d3b2e","js":"window.render(3.0);document.getElementById(\"quien\").style.display=\"none\";document.getElementById(\"llamada\").style.display=\"none\""}

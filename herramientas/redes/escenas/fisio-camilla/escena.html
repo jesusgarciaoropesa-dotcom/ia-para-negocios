@@ -1,0 +1,123 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:I;src:url(file:///home/claude/ia-para-negocios/herramientas/redes/fuentes/inter-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:I;src:url(file:///home/claude/ia-para-negocios/herramientas/redes/fuentes/inter-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:I;src:url(file:///home/claude/ia-para-negocios/herramientas/redes/fuentes/inter-latin-400-normal.woff2);font-weight:400}
+/* Fisioterapia (11-12-2026), hecha a partir de veterinaria-consulta. Desde el dueño, arranque que filtra, palabra a mitad y al final, web pequeña en la escena. Reglas de COMO-HACER-REELS-ANIMADOS.md: personaje y problema en el fotograma 0 (llamada entrante),
+   subtítulos palabra a palabra, capturas reales (configs/cap-veterinaria), cierre en franja con la palabra del sector,
+   último plano = primer plano (bucle) y sin cola quieta (cola.txt). */
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;overflow:hidden;font-family:I,sans-serif;color:#fff;position:relative;background:#eef5f1}
+#vp{position:absolute;inset:0;overflow:hidden;z-index:0;background:linear-gradient(#eef5f1 50%,#cfe3da 50%)}
+#mundo{position:absolute;left:0;top:0;width:4200px;height:2100px;transform-origin:0 0}
+#sombra{position:absolute;left:0;right:0;top:0;height:640px;background:linear-gradient(rgba(10,45,36,.7),rgba(10,45,36,0));z-index:2}
+#cap{position:absolute;z-index:6;top:256px;left:60px;right:60px;text-align:center;font-weight:800;font-size:76px;line-height:1.12;text-shadow:0 4px 18px rgba(0,0,0,.5)}
+#cap span{display:inline-block;margin:0 9px}
+#cap .k{background:#ffd23f;color:#0d3b2e;padding:0 12px;border-radius:12px;text-shadow:none}
+#llamada{position:absolute;z-index:7;top:36px;left:50px;right:50px;height:140px;border-radius:40px;background:rgba(30,30,36,.92);display:flex;align-items:center;gap:28px;padding:0 34px;color:#fff;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+#llamada .ic{width:96px;height:96px;border-radius:50%;background:#2ecc71;display:flex;align-items:center;justify-content:center;font-size:54px}
+#llamada b{font-size:44px;display:block}#llamada span{font-size:36px;opacity:.75}
+#llamada .bt{margin-left:auto;width:80px;height:80px;border-radius:50%;background:#e0413a}
+#cta{position:absolute;z-index:8;left:30px;right:30px;bottom:95px;border-radius:40px;background:rgba(14,66,52,.93);color:#fff;text-align:center;padding:22px 30px 26px;box-shadow:0 14px 50px rgba(0,0,0,.4);opacity:0}
+#cta .l1{font-size:76px;font-weight:800;white-space:nowrap}#cta .l1 i{font-style:normal;background:#ffd23f;color:#0d3b2e;padding:0 20px;border-radius:18px;margin-left:14px;display:inline-block;box-shadow:0 0 0 6px rgba(255,210,63,.35)}
+#cta .l2{font-size:36px;font-weight:600;margin-top:8px;white-space:nowrap;opacity:.9}
+#cta .caja{margin:16px auto 0;width:760px;background:#fff;border-radius:50px;padding:12px 26px;display:flex;align-items:center;gap:20px;color:#111;font-size:38px;text-align:left}
+#cta .av{width:52px;height:52px;border-radius:50%;overflow:hidden;flex:none;line-height:0}
+#marca{position:absolute;z-index:9;bottom:40px;right:60px;font-weight:600;font-size:34px;opacity:.85;text-shadow:0 3px 12px rgba(0,0,0,.7)}
+.sello{position:absolute;left:0;right:0;margin:auto;width:fit-content;font-weight:800;font-size:76px;padding:12px 40px;border-radius:18px;border:12px solid;opacity:0;z-index:7;background:rgba(255,255,255,.92);white-space:nowrap}
+#sPerd{top:1480px;color:#d6283f;border-color:#d6283f}
+#sNo{top:1480px;color:#d6283f;border-color:#d6283f}
+#sOk{top:1600px;color:#1f8a4c;border-color:#1f8a4c}
+#sSin{top:1480px;color:#1f8a4c;border-color:#1f8a4c}
+#movil{position:absolute;left:200px;top:470px;width:680px;height:1440px;border-radius:80px;background:#0b0b14;border:14px solid #2b2b3d;box-shadow:0 40px 120px rgba(0,0,0,.6);overflow:hidden;z-index:5;opacity:0}
+#movil .pan{position:absolute;inset:0;display:none;background:#f3faf7}
+#movil .pan.on{display:block}
+.capi{position:absolute;left:0;top:0;width:100%}
+.dedo{position:absolute;width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,.55);border:6px solid rgba(255,255,255,.95);box-shadow:0 0 0 4px rgba(0,0,0,.25);opacity:0;z-index:7}
+#pild{position:absolute;z-index:8;top:520px;left:0;right:0;margin:auto;width:fit-content;background:rgba(14,66,52,.94);color:#fff;font-weight:800;font-size:52px;padding:14px 34px;border-radius:40px;box-shadow:0 12px 40px rgba(0,0,0,.35);opacity:0;white-space:nowrap}
+#pild i{font-style:normal;background:#ffd23f;color:#0d3b2e;padding:0 14px;border-radius:14px;margin-left:10px}
+#quien{position:absolute;z-index:6;top:196px;left:0;right:0;text-align:center;opacity:0}
+#quien span{display:inline-block;font-weight:800;font-size:40px;padding:6px 22px;border-radius:30px;color:#fff}
+#sOk{top:auto;bottom:520px}
+</style></head><body>
+<script src="frases.js"></script><script src="palabras.js"></script>
+<div id="vp"><svg id="mundo" viewBox="0 0 4200 2100">
+<rect width="4200" height="2100" fill="#eef5f1"/>
+<rect x="0" y="1300" width="4200" height="800" fill="#cfe3da"/><rect x="0" y="1290" width="4200" height="14" fill="#a9c9bb"/>
+<!-- estantería con pienso y medicinas -->
+<g transform="translate(560 500)"><rect x="0" y="0" width="600" height="22" fill="#7fae9b"/><rect x="0" y="170" width="600" height="22" fill="#7fae9b"/>
+ <rect x="30" y="-110" width="90" height="110" rx="10" fill="#e9a23b"/><rect x="40" y="-80" width="70" height="30" rx="6" fill="#fff"/><rect x="140" y="-110" width="90" height="110" rx="10" fill="#d9534f"/><rect x="150" y="-80" width="70" height="30" rx="6" fill="#fff"/>
+ <rect x="260" y="-70" width="34" height="70" rx="8" fill="#fff" stroke="#1f6f5c" stroke-width="5"/><rect x="310" y="-70" width="34" height="70" rx="8" fill="#fff" stroke="#1f6f5c" stroke-width="5"/><rect x="360" y="-70" width="34" height="70" rx="8" fill="#fff" stroke="#1f6f5c" stroke-width="5"/>
+ <rect x="430" y="-110" width="90" height="110" rx="10" fill="#4a90d9"/><rect x="440" y="-80" width="70" height="30" rx="6" fill="#fff"/>
+ <rect x="40" y="90" width="120" height="80" rx="12" fill="#f3c96b"/><rect x="190" y="100" width="34" height="70" rx="8" fill="#fff" stroke="#d9534f" stroke-width="5"/><rect x="240" y="100" width="34" height="70" rx="8" fill="#fff" stroke="#d9534f" stroke-width="5"/><rect x="310" y="90" width="120" height="80" rx="12" fill="#9bd1b8"/></g>
+<!-- cartel: columna -->
+<g transform="translate(2250 560)"><rect x="-120" y="-120" width="240" height="240" rx="30" fill="#fff" stroke="#7fae9b" stroke-width="8"/>
+ <circle cx="0" cy="-70" r="24" fill="#1f6f5c"/><g fill="#1f6f5c"><rect x="-22" y="-36" width="44" height="18" rx="7"/><rect x="-24" y="-12" width="48" height="18" rx="7"/><rect x="-26" y="12" width="52" height="18" rx="7"/><rect x="-28" y="36" width="56" height="18" rx="7"/><rect x="-30" y="60" width="60" height="18" rx="7"/></g></g>
+<!-- camilla con el paciente -->
+<g id="sillon">
+ <rect x="980" y="1000" width="860" height="40" rx="14" fill="#d8e6e0" stroke="#7fae9b" stroke-width="6"/><rect x="1060" y="1040" width="40" height="250" fill="#9fb8ad"/><rect x="1720" y="1040" width="40" height="250" fill="#9fb8ad"/>
+ <g id="lampara"><rect x="1880" y="760" width="150" height="110" rx="14" fill="#2b3d36"/><rect id="luz" x="1892" y="772" width="126" height="86" rx="8" fill="#5fd3a6" opacity=".45"/><path d="M1900 820 h20 l12 -24 l14 44 l12 -20 h50" stroke="#fff" stroke-width="5" fill="none"/></g>
+ <g id="paciente">
+  <!-- paciente boca abajo: piernas a la izquierda, cabeza a la derecha -->
+  <rect x="1180" y="950" width="300" height="52" rx="24" fill="#3d5a80"/>
+  <ellipse cx="1170" cy="976" rx="34" ry="26" fill="#e0a77a"/>
+  <rect x="1460" y="925" width="300" height="80" rx="38" fill="#e76f51"/>
+  <path d="M1700 990 q20 60 0 130" stroke="#e0a77a" stroke-width="26" fill="none" stroke-linecap="round"/>
+  <g id="pcab"><ellipse cx="1800" cy="958" rx="58" ry="50" fill="#e0a77a"/><path d="M1748 950 q4 -54 56 -56 q50 2 54 44 q-30 -24 -60 -20 q-30 6 -50 32z" fill="#5a2a14"/>
+   <g id="paojos"><path d="M1806 956 q10 6 20 0" stroke="#17162b" stroke-width="6" fill="none" stroke-linecap="round"/></g>
+   <ellipse id="pboca" cx="1830" cy="984" rx="9" ry="4" fill="#9b3b3b"/></g>
+ </g>
+</g>
+<!-- LAURA, la fisio, de pie a la izquierda, con las manos en la espalda del paciente -->
+<g id="dentista" transform="translate(1180 690)">
+ <g id="dcuerpo"><rect x="-52" y="440" width="44" height="140" rx="12" fill="#1f8f74"/><rect x="10" y="440" width="44" height="140" rx="12" fill="#1f8f74"/><path d="M-64 574 h58 q8 0 8 10 v10 h-74 q-4 -20 8 -20z" fill="#ffffff" stroke="#9fb8ad" stroke-width="4"/><path d="M4 574 h58 q12 0 12 20 h-74 v-10 q0 -10 4 -10z" fill="#ffffff" stroke="#9fb8ad" stroke-width="4"/><path d="M-80 260 q80 -24 160 0 l16 220 h-192z" fill="#ffffff" stroke="#cfe3da" stroke-width="4"/><path d="M-50 250 h100 l10 170 h-120z" fill="#1f8f74"/><path d="M0 300 v176" stroke="#cfe3da" stroke-width="4"/></g>
+ <g id="dcab"><circle cx="0" cy="170" r="70" fill="#e8b48f"/><path d="M-72 160 q0 -90 72 -92 q72 2 72 92 q-20 -54 -72 -56 q-52 2 -72 56z" fill="#2b1a12"/><path d="M-72 150 q-30 80 -8 130 q14 -40 12 -100z" fill="#2b1a12"/>
+  <g id="dojos"><circle cx="22" cy="166" r="8" fill="#17162b"/><circle cx="50" cy="170" r="8" fill="#17162b"/></g>
+  <path id="dceja" d="M12 144 l22 4 M42 150 l22 -2" stroke="#3b2a1d" stroke-width="6" stroke-linecap="round" opacity="0"/>
+  <path d="M26 206 q14 8 28 0" stroke="#7a2230" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path id="dgota" d="M-70 130 q12 22 0 32 q-12 -10 0 -32z" fill="#7cc4ff" opacity="0"/></g>
+ <!-- brazos: las dos manos sobre la espalda del paciente -->
+ <g id="dbrazo" style="transform-origin:60px 300px"><path d="M60 300 q140 -10 320 -10" stroke="#ffffff" stroke-width="38" fill="none" stroke-linecap="round"/><path d="M60 300 q140 -10 320 -10" stroke="#cfe3da" stroke-width="4" fill="none"/>
+  <circle cx="384" cy="290" r="22" fill="#e8b48f"/><circle cx="430" cy="292" r="22" fill="#e8b48f"/></g>
+</g>
+<!-- el móvil sobre la camilla -->
+<g id="bandeja">
+ <g id="movilD" transform="translate(1120 988)"><rect x="-44" y="-16" width="88" height="30" rx="8" fill="#17162b"/><rect id="pantD" x="-38" y="-12" width="76" height="22" rx="5" fill="#2a2a40"/></g>
+ <g id="ondasD" opacity="0" transform="translate(670 0)" stroke="#25d366" stroke-width="8" fill="none" stroke-linecap="round"><path d="M1055 955 q-22 25 0 50"/><path d="M1030 940 q-36 40 0 80"/><path d="M1185 955 q22 25 0 50"/><path d="M1210 940 q36 40 0 80"/></g>
+</g>
+<g id="notiP" opacity="0" transform="translate(1340 690)"><rect x="-230" y="-55" width="460" height="110" rx="22" fill="#fff" stroke="#d6283f" stroke-width="6"/>
+ <text x="0" y="-8" text-anchor="middle" font-family="I" font-weight="800" font-size="30" fill="#d6283f">Llamada perdida</text>
+ <text x="0" y="32" text-anchor="middle" font-family="I" font-size="28" fill="#222">Marisa · 3 llamadas</text></g>
+<g id="notiOk" opacity="0" transform="translate(1600 760)"><rect x="-250" y="-60" width="500" height="120" rx="24" fill="#fff" stroke="#1f8a4c" stroke-width="6"/>
+ <text x="0" y="-10" text-anchor="middle" font-family="I" font-weight="800" font-size="30" fill="#1f8a4c">✓ Nueva cita</text>
+ <text x="0" y="32" text-anchor="middle" font-family="I" font-size="28" fill="#222">Marisa · jueves, 17:00</text></g>
+<!-- FUERA: Marisa, con dolor de espalda, llama y se va a otra clínica -->
+<rect x="2850" y="1000" width="900" height="290" rx="20" fill="#1f6f5c"/><rect x="2830" y="980" width="940" height="40" rx="14" fill="#174f42"/>
+<g id="fuera" opacity="0" transform="translate(3200 770)">
+ <g><rect x="-60" y="360" width="50" height="140" rx="14" fill="#34405e"/><rect x="10" y="360" width="50" height="140" rx="14" fill="#34405e"/><path d="M-74 494 h62 q4 0 4 8 v18 h-80 q-2 -26 14 -26z" fill="#3a2418"/><path d="M12 494 h62 q16 0 14 26 h-80 v-18 q0 -8 4 -8z" fill="#3a2418"/><path d="M-72 150 q72 -22 144 0 l4 222 h-152z" fill="#e07a3f"/></g>
+ <path d="M-70 190 q-50 60 -10 150" stroke="#e07a3f" stroke-width="36" fill="none" stroke-linecap="round"/><circle cx="-70" cy="345" r="20" fill="#d9a27a"/><g id="dolor" stroke="#d6283f" stroke-width="7" stroke-linecap="round"><path d="M-130 330 l-30 -14"/><path d="M-130 350 l-36 0"/><path d="M-130 370 l-30 14"/></g>
+   <g id="fcab"><circle cx="0" cy="60" r="70" fill="#d9a27a"/><path d="M-72 50 q0 -90 72 -92 q72 2 72 92 q-20 -54 -72 -56 q-52 2 -72 56z" fill="#8a4b1f"/><path d="M-72 40 q-24 90 -4 140 q12 -50 10 -110z M72 40 q24 90 4 140 q-12 -50 -10 -110z" fill="#8a4b1f"/>
+  <g id="fojos"><circle cx="-24" cy="56" r="8" fill="#17162b"/><circle cx="26" cy="56" r="8" fill="#17162b"/></g>
+  <path id="fboca" d="M-14 100 q19 -12 38 0" stroke="#17162b" stroke-width="6" fill="none" stroke-linecap="round"/></g>
+ <g><path d="M70 190 q40 -30 30 -110" stroke="#e07a3f" stroke-width="36" fill="none" stroke-linecap="round"/><circle cx="98" cy="72" r="20" fill="#d9a27a"/><rect x="80" y="20" width="40" height="72" rx="8" fill="#17162b"/></g>
+ <g id="bocaF" opacity="0" transform="translate(0 -170)"><rect x="-330" y="-70" width="660" height="140" rx="70" fill="#fff"/><path d="M60 65 l20 50 l25 -55z" fill="#fff"/>
+  <text x="0" y="-6" text-anchor="middle" font-family="I" font-weight="800" font-size="36" fill="#17162b">No lo coge…</text>
+  <text x="0" y="38" text-anchor="middle" font-family="I" font-weight="800" font-size="36" fill="#17162b">Pido cita en otra clínica</text></g>
+</g>
+</svg></div>
+<div id="sombra"></div>
+<div id="quien"></div>
+<div id="cap"></div>
+<div class="sello" id="sPerd">SIN CONTESTAR</div>
+<div class="sello" id="sNo">OTRA CLÍNICA</div>
+<div id="movil">
+ <div class="pan" id="pHoras"><img class="capi" src="file:///home/claude/ia-para-negocios/configs/cap-fisio2/2.png"><img class="capi" id="horasSel" style="opacity:0" src="file:///home/claude/ia-para-negocios/configs/cap-fisio2/3.png"></div>
+ <div class="pan" id="pRes"><img class="capi" src="file:///home/claude/ia-para-negocios/configs/cap-fisio2/5.png"></div>
+ <div class="dedo" id="dedo"></div>
+</div>
+<div class="sello" id="sOk">¡CITA PEDIDA!</div>
+<div id="pild">Comenta<i>FISIO</i> 👇</div>
+<div id="cta"><div class="l1">Comenta<i id="yoT">FISIO</i></div><div class="l2">y te mando la demo para probarla en tu móvil</div>
+ <div class="caja"><div class="av"><svg viewBox="0 0 52 52" width="52" height="52"><circle cx="26" cy="26" r="26" fill="#dbdbdb"/><circle cx="26" cy="20" r="9" fill="#fff"/><path d="M9 44 q3 -14 17 -14 q14 0 17 14 a26 26 0 0 1 -34 0z" fill="#fff"/></svg></div><span id="teclea"></span><b style="margin-left:auto;color:#3b82f6;font-size:34px">Publicar</b></div></div>
+<div id="llamada"><div class="ic">📞</div><div><b>Llamada · Marisa</b><span>Quiere cita para esta tarde</span></div></div>
+<div id="marca">iando.xyz</div>
+<script src="logica.js"></script></body></html>
