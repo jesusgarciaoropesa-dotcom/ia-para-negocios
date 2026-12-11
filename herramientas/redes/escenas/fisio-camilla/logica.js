@@ -46,7 +46,7 @@ window.render=function(t){
  const fuera=t>F[2][0]-.1&&t<F[3][0]+.4;$("fuera").setAttribute("opacity",fuera?1:0);
  $("bocaF").setAttribute("opacity",t>WT(2,-5)&&fuera?ease((t-WT(2,-5))/.3):0);
  $("fcab").setAttribute("transform",`translate(0 ${Math.sin(t*2.4)*4})`);
- $("fboca").setAttribute("d",habla("clienta",t)?"M-16 100 q21 14 42 0 q-21 6 -42 0":"M-14 104 q19 -12 38 0");
+ $("fboca").setAttribute("d",habla("clienta",t)?"M-14 104 q19 -14 38 0 q-19 10 -38 0":"M-14 104 q19 -12 38 0");
  $("dolor").setAttribute("opacity",(t*2%1)<.6?1:.3);
  // Laura masajea: brazos arriba y abajo; agobiada mientras suena, contenta al final
  const mas=Math.sin(t*5);$("dbrazo").style.transform=`rotate(${mas*2.5}deg) translateX(${mas*6}px)`;
