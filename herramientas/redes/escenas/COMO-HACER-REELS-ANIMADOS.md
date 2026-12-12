@@ -106,7 +106,7 @@ Rotación (nunca la misma forma dos días seguidos; anota la forma en `comentari
 5. **El viaje de un mensaje**: la cámara sigue a un WhatsApp que llega, espera, se enfría… y acaba en otro negocio.
 6. **Desde el dueño** (11-12, fisio): el dueño está ocupado con un cliente cuando suena el teléfono; el cliente que llama se va a otro negocio; la web lo arregla y el aviso le llega al dueño sin soltar lo que hace. Arranque que filtra: «¿Tienes un/una <negocio>?».
 Comodín (como mucho 1 de cada 7): **El día del dueño con reloj** (de 9 a 21 h).
-Reglas de los datos (Toni y gimnasio, 10-12): el arranque que nombra al dueño trae más gente de 35-54; la palabra del sector se dice A MITAD del vídeo (cuando sale la web, con píldora «Comenta X 👇» hasta el cierre) y otra vez al final; métrica principal: contactos por cada 1.000 vistas.
+Reglas de los datos (Toni y gimnasio, 10-12): el arranque que nombra al dueño trae más gente de 35-54; la palabra del sector se dice SOLO AL FINAL (12-12, fisio: decirla a mitad hizo que mucha gente se fuera en ese momento: lo toman como el final o como un anuncio; nada de «Comenta X» ni píldora a mitad de vídeo); métrica principal: contactos por cada 1.000 vistas.
 Además alternar día/noche, dentro/fuera del local y edades de los personajes.
 Revisar cada semana con los datos (tasa de salto, visionado medio, compartidos, comentarios) y quitar la forma que peor funcione tras 2 rondas.
 
@@ -143,3 +143,10 @@ Curva de retención de la veterinaria: la historia aguanta (a los 10 s sigue la 
 - La caja de comentario del cierre imita la de Instagram: a la izquierda la **silueta gris de perfil** (círculo gris claro con la cabeza y los hombros en blanco), nunca una letra ni una inicial.
 - Comprueba las dos cosas en un fotograma de cerca antes de renderizar (sección 9).
 - (11-12, Jesús: «el móvil sonando está en la cara del cliente», «unas líneas rojas que salen del bolsillo») Cada objeto en un sitio lógico y sin tapar caras (el móvil del negocio, en un taburete o mostrador junto al dueño). Nada de marcas sueltas (líneas de dolor, ondas) que puedan leerse como otra cosa: si no se entienden en un fotograma parado, fuera.
+
+## 13. Fisio (11-12-2026): lo que dijeron los datos
+- 157 reproducciones, omisión 45 %, 8 s de media sobre 24 s, 35-54 años solo 7,9 % (13-34: 90 %). Cero comentarios con FISIO.
+- El arranque «¿Tienes una clínica de…?» filtra (se va casi la mitad al principio), pero Instagram sigue enseñando los dibujos a gente joven.
+- Guardados, compartidos y me gusta salieron «superior»: gusta, pero no al público que buscamos.
+- Caída marcada justo cuando se dice «Comenta FISIO» a mitad → la palabra va solo al final (regla de arriba).
+- El único reel con 35-54 alto (14 %) y con contacto fue el de Toni («rebobinar»: empieza por el problema del dueño). Próximos: arranque con el problema del dueño y reel más corto (~15 s).
