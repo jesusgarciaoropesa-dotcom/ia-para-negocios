@@ -56,7 +56,7 @@ window.render=function(t){
  $("dcuerpo").setAttribute("transform",`translate(0 ${Math.sin(t*2.2)*2})`);$("dcab").setAttribute("transform",`translate(0 ${Math.sin(t*2.2)*3})`);
  $("ccab").setAttribute("transform",`translate(0 ${Math.sin(t*1.7)*2})`);
  $("pelos").setAttribute("transform",`translate(0 ${(t*60)%60})`);$("pelos").setAttribute("opacity",jueves?.9:0);
- $("dboca").setAttribute("d",habla("dani",t)?"M24 182 q14 14 28 0 q-14 5 -28 0":t<F[1][0]?"M24 190 q14 -8 28 0":"M24 186 q14 6 28 0");
+ $("dboca").setAttribute("d",habla("dani",t)?"M24 190 q14 14 28 0 q-14 5 -28 0":t<F[1][0]?"M24 198 q14 -8 28 0":"M24 194 q14 6 28 0");
  // fuera: Álex llama y se va a otra barbería
  const fuera=t>F[3][0]-.1&&t<F[4][0]+.4;$("fuera").setAttribute("opacity",fuera?1:0);
  $("bocaF").setAttribute("opacity",t>WT(3,-4)&&fuera?ease((t-WT(3,-4))/.3):0);
