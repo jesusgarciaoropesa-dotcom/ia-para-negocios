@@ -1,0 +1,60 @@
+{
+ "slug": "servicio-barberia-rebobinar",
+ "_nota": "Reel animado de barbería (12-12-2026). Forma: REBOBINAR (como Toni): empieza por el problema del dueño (barbería vacía el sábado) y vuelve al jueves. ~16 s. Palabra CORTE SOLO al final (regla del 12-12). Web pequeña dentro de la escena. Sin precios.",
+ "palabra": "CORTE",
+ "musica": "suave",
+ "reparto": {
+  "narrador": {
+   "voz": "Achird",
+   "estilo": "Lee este texto en español de España (acento castellano peninsular), como un narrador de un cuento corto en un reel: cercano, con intriga, ritmo ágil, sin sonar a anuncio."
+  },
+  "dani": {
+   "voz": "Puck",
+   "estilo": "Eres Dani, barbero español de unos treinta y cinco años, dueño de su barbería, cortando el pelo a un cliente con la máquina. Habla en español de España (acento castellano), con naturalidad, como en una escena:"
+  },
+  "cliente": {
+   "voz": "Orus",
+   "estilo": "Eres Álex, un chico español de unos veintiocho años que quiere cortarse el pelo el sábado, práctico y algo impaciente. Habla en español de España (acento castellano), como en una escena:"
+  }
+ },
+ "escenas": [
+  {
+   "quien": "narrador",
+   "voz": "Sábado por la mañana… y la barbería de Dani, vacía.",
+   "clave": "vacía.",
+   "ruta": "reels/534dce96105a1550.wav"
+  },
+  {
+   "quien": "narrador",
+   "voz": "Rebobinemos al jueves.",
+   "clave": "jueves.",
+   "ruta": "reels/861ebe7b70c84646.wav"
+  },
+  {
+   "quien": "dani",
+   "voz": "¡Ahora no puedo, que estoy con un degradado!",
+   "clave": "degradado!",
+   "tono": "con la máquina en la mano, concentrado y un poco agobiado",
+   "ruta": "reels/928b0c30855679fb.wav"
+  },
+  {
+   "quien": "cliente",
+   "voz": "No lo coge… Pues me corto en otra.",
+   "clave": "otra.",
+   "tono": "con el móvil en la oreja, resignado",
+   "ruta": "reels/2466f58baf877164.wav"
+  },
+  {
+   "quien": "narrador",
+   "voz": "Con una web de citas, tus clientes reservan solos. Y a ti solo te llega el aviso.",
+   "clave": "aviso.",
+   "ruta": "reels/d214f01537595e63.wav"
+  },
+  {
+   "quien": "narrador",
+   "voz": "Comenta CORTE y te mando la demo para probarla en tu móvil.",
+   "clave": "CORTE",
+   "ruta": "reels/eff74b9acbc9a910.wav"
+  }
+ ]
+}
