@@ -56,7 +56,7 @@ window.render=function(t){
  $("dcuerpo").setAttribute("transform",`translate(0 ${Math.sin(t*2.2)*2})`);$("dcab").setAttribute("transform",`translate(0 ${Math.sin(t*2.2)*3})`);
  $("ccab").setAttribute("transform",`translate(0 ${Math.sin(t*1.7)*2})`);
  $("pelos").setAttribute("transform",`translate(0 ${(t*60)%60})`);$("pelos").setAttribute("opacity",jueves?.9:0);
- $("dboca").setAttribute("d",habla("dani",t)?"M26 200 q14 16 28 0 q-14 6 -28 0":t<F[1][0]?"M26 210 q14 -8 28 0":"M26 206 q14 6 28 0");
+ $("dboca").setAttribute("d",habla("dani",t)?"M24 182 q14 14 28 0 q-14 5 -28 0":t<F[1][0]?"M24 190 q14 -8 28 0":"M24 186 q14 6 28 0");
  // fuera: Álex llama y se va a otra barbería
  const fuera=t>F[3][0]-.1&&t<F[4][0]+.4;$("fuera").setAttribute("opacity",fuera?1:0);
  $("bocaF").setAttribute("opacity",t>WT(3,-4)&&fuera?ease((t-WT(3,-4))/.3):0);
@@ -72,7 +72,7 @@ window.render=function(t){
  $("notiOk").setAttribute("opacity",aviso?ease((t-WT(4,-1)+.1)/.3):0);
  const agobio=jueves&&t<F[3][0], feliz=aviso, triste=t<F[1][0];
  $("dgota").setAttribute("opacity",agobio?.4+.6*Math.abs(Math.sin(t*3)):0);
- $("dojos").setAttribute("transform",feliz?"translate(0 86) scale(1 .5)":agobio&&(t*1.2%1)<.5?"translate(14 4)":triste?"translate(0 10)":"");$("dceja").setAttribute("opacity",agobio||triste?1:0);
+ $("dojos").setAttribute("transform",feliz?"translate(0 86) scale(1 .5)":agobio&&(t*1.2%1)<.5?"translate(14 4)":"");$("dceja").setAttribute("opacity",agobio||triste?1:0);
  const bl=[2.4,5.9,9.6,13.8].some(b=>t>b&&t<b+.14);$("fojos").style.opacity=bl?.1:1;
  sello("sPerd",t,F[2][1],F[3][0]); sello("sNo",t,WT(3,-1),F[4][0]+.1);
  // la web: móvil pequeño en la escena, solo la hora y «¡Cita pedida!»
