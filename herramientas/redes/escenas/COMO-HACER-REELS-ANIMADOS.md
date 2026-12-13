@@ -150,3 +150,9 @@ Curva de retención de la veterinaria: la historia aguanta (a los 10 s sigue la 
 - Guardados, compartidos y me gusta salieron «superior»: gusta, pero no al público que buscamos.
 - Caída marcada justo cuando se dice «Comenta FISIO» a mitad → la palabra va solo al final (regla de arriba).
 - El único reel con 35-54 alto (14 %) y con contacto fue el de Toni («rebobinar»: empieza por el problema del dueño). Próximos: arranque con el problema del dueño y reel más corto (~15 s).
+
+## 14. Barbería rebobinar (12-12-2026): lo que dijeron los datos (a las ~16 h)
+- 200 reproducciones, omisión 38,9 % (fisio 45 %), 8 s de media sobre 20 s, 35-54 años 11 % (fisio 7,9 %, gimnasio 8,8 %, Toni 14 %). 0 comentarios.
+- Sin la palabra a mitad no hubo caída brusca: ~20 % llega al final (fisio ~5 %). Confirma la regla: palabra SOLO al final.
+- Arranque con el problema del dueño (rebobinar) vuelve a traer más 35-54 que «¿Tienes un…?».
+- Aun así, ~20 dueños por reel no da contactos: el alcance orgánico de una cuenta pequeña con dibujos llega sobre todo a 13-34.
