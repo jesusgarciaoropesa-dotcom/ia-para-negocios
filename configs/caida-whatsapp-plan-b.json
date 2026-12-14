@@ -1,0 +1,119 @@
+{
+ "slug": "caida-whatsapp-plan-b",
+ "_nota": "Post urgente del Vigía (14-12-2026). Datos de eldiario.es (14-12-2026, 07:30, act. 08:39) que cita la web de estado de Meta.",
+ "palabra": "RESERVA",
+ "slides": [
+  {
+   "tipo": "portada",
+   "kicker": "Lunes 14 de diciembre",
+   "titulo": "Esta madrugada WhatsApp se cayó. ¿Y si pasa un sábado?",
+   "destacado": "¿Y si pasa un sábado?",
+   "subtitulo": "Tu plan B para no perder reservas."
+  },
+  {
+   "tipo": "tabla",
+   "titulo": "Qué falló esta madrugada",
+   "destacado": "falló",
+   "archivo": "caida-meta-14-dic.txt",
+   "columnas": [
+    "Servicio",
+    "Qué pasó"
+   ],
+   "filas": [
+    [
+     "WhatsApp",
+     {
+      "t": "Mensajes que no salían",
+      "mal": true
+     }
+    ],
+    [
+     "WhatsApp Business",
+     {
+      "t": "«Grandes disrupciones»",
+      "mal": true
+     }
+    ],
+    [
+     "Instagram y Facebook",
+     {
+      "t": "Fallos de acceso",
+      "mal": true
+     }
+    ],
+    [
+     "Ads Manager",
+     {
+      "t": "Problemas para anunciantes",
+      "mal": true
+     }
+    ]
+   ],
+   "globo": "Avisos desde las **5:00** (hora española). Fuente: eldiario.es y la web de estado de Meta."
+  },
+  {
+   "tipo": "cifra",
+   "titulo": "Lo que más falló: los mensajes",
+   "cifra": "58",
+   "unidad": "%",
+   "texto": "de los avisos de WhatsApp en España eran por los mensajes (Downdetector, vía eldiario.es).",
+   "compara": {
+    "antes_titulo": "Sin plan B",
+    "antes": "El cliente escribe y no te llega",
+    "despues_titulo": "Con reservas en tu web",
+    "despues": "Reserva solo, aunque WhatsApp falle"
+   },
+   "destacado": "los mensajes"
+  },
+  {
+   "tipo": "versus",
+   "titulo": "Solo WhatsApp frente a tener plan B",
+   "destacado": "plan B",
+   "izquierda": {
+    "titulo": "Solo WhatsApp",
+    "etiqueta": "Si cae, te quedas sin canal",
+    "items": [
+     "El cliente escribe y no llega",
+     "No sabes quién te ha escrito",
+     "Reserva al de enfrente"
+    ]
+   },
+   "derecha": {
+    "titulo": "Con plan B",
+    "etiqueta": "Si cae, sigues reservando",
+    "pasos": [
+     "Reservas en tu web",
+     "Teléfono visible en Google",
+     "Confirmación también por email"
+    ]
+   },
+   "conclusion": "WhatsApp para hablar. Las reservas, que no dependan solo de él."
+  },
+  {
+   "tipo": "pasos",
+   "titulo": "Qué hacer hoy, en 10 minutos",
+   "destacado": "hoy",
+   "pasos": [
+    {
+     "titulo": "Revisa los mensajes de esta mañana",
+     "texto": "Contesta a quien escribió durante el fallo."
+    },
+    {
+     "titulo": "Mira tu ficha de Google",
+     "texto": "Que salgan tu teléfono y tu web."
+    },
+    {
+     "titulo": "Elige tu segundo canal",
+     "texto": "Web con reservas, teléfono o email."
+    }
+   ]
+  },
+  {
+   "tipo": "cierre",
+   "titulo": "¿Te montamos las reservas fuera de WhatsApp?",
+   "destacado": "fuera de WhatsApp",
+   "texto": "Una web con reservas que funciona aunque WhatsApp falle.",
+   "palabra": "RESERVA"
+  }
+ ]
+}
