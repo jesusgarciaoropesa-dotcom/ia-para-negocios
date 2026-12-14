@@ -1,0 +1,60 @@
+{
+ "slug": "servicio-peluqueria-fiestas",
+ "_nota": "Reel animado de peluquería (14-12-2026). Forma: REBOBINAR. Empieza por el problema de la dueña (reseña de 1 estrella en fiestas) y vuelve al sábado 26: la clienta se encuentra la persiana bajada sin aviso y se va a la de al lado. La web avisa de los cierres por fiestas (función añadida a la demo de peluquería) y la clienta reserva para el martes 29. Palabra HORARIO SOLO al final. Sin precios. No se promete gestionar la ficha de Google.",
+ "palabra": "HORARIO",
+ "musica": "suave",
+ "reparto": {
+  "narrador": {
+   "voz": "Achird",
+   "estilo": "Lee este texto en español de España (acento castellano peninsular), como un narrador de un cuento corto en un reel: cercano, con intriga, ritmo ágil, sin sonar a anuncio."
+  },
+  "marta": {
+   "voz": "Sulafat",
+   "estilo": "Eres Marta, peluquera española de unos cuarenta y cinco años, dueña de su peluquería, leyendo en el móvil una reseña de una estrella. Habla en español de España (acento castellano), con naturalidad, como en una escena:"
+  },
+  "lucia": {
+   "voz": "Aoede",
+   "estilo": "Eres Lucía, una mujer española de unos cuarenta años, delante de la persiana bajada de su peluquería en plenas fiestas. Habla en español de España (acento castellano), como en una escena:"
+  }
+ },
+ "escenas": [
+  {
+   "quien": "marta",
+   "voz": "¿Una estrella? ¿En plenas fiestas?",
+   "clave": "estrella?",
+   "tono": "sorprendida y dolida, mirando el móvil",
+   "ruta": "reels/6f9e4fea26b00ec3.wav"
+  },
+  {
+   "quien": "narrador",
+   "voz": "Rebobinemos al sábado veintiséis.",
+   "clave": "veintiséis.",
+   "ruta": "reels/3753e30f24e4d8a8.wav"
+  },
+  {
+   "quien": "lucia",
+   "voz": "¿Cerrado? ¡Si no avisaron en ningún sitio!",
+   "clave": "¿Cerrado?",
+   "tono": "sorprendida y molesta",
+   "ruta": "reels/8e9b1d804a5feee3.wav"
+  },
+  {
+   "quien": "narrador",
+   "voz": "Y se fue a la peluquería de al lado.",
+   "clave": "lado.",
+   "ruta": "reels/5aa290c61dc45a7c.wav"
+  },
+  {
+   "quien": "narrador",
+   "voz": "Con una web de citas, avisas de tus fiestas… y tus clientas reservan para otro día.",
+   "clave": "fiestas…",
+   "ruta": "reels/b8013a0e826abf1d.wav"
+  },
+  {
+   "quien": "narrador",
+   "voz": "¿Tus clientas saben qué días cierras? Comenta HORARIO y te mando la demo para probarla en tu móvil.",
+   "clave": "HORARIO",
+   "ruta": "reels/2a417c26d971f28e.wav"
+  }
+ ]
+}
