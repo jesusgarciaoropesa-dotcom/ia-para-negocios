@@ -30,7 +30,8 @@ function C(){medir();
  const CALLE=plano("calle",1.0,1060), CALLE2=[CALLE[0],CALLE[1]-20,CALLE[2]*1.1], LADO=plano("lado",1.0,1060);
  const MOV=[CALLE[0]+250,CALLE[1]+60,CALLE[2]*.95];
  const tR=F[4][1]-.2;
- return [[0,...CERCA],[F[0][1]-.1,...CERCA2],[F[1][0]+.2,...CERCA2],[F[1][1],...CALLE],[F[2][1],...CALLE2],
+ const ATRAS=[CERCA2[0]-520,CERCA2[1],CERCA2[2]*.9];
+ return [[0,...CERCA],[F[0][1]-.1,...CERCA2],[F[1][0]+.05,...CERCA2],[F[1][1]-.06,...ATRAS],[F[1][1],...CALLE],[F[2][1],...CALLE2],
   [F[3][0]+.2,...CALLE],[F[3][1],...LADO],[F[4][0]+.4,...MOV],[tR-.1,...MOV],[tR+.5,...CERCA],[F[5][0]+.4,...CERCA2],[F[5][1]+.4,...CERCA]];}
 function cam(t){if(!CAM)CAM=C();let i=0;while(i<CAM.length-2&&t>CAM[i+1][0])i++;const A=CAM[i],B=CAM[i+1];const f=ease((t-A[0])/Math.max(.01,B[0]-A[0]));
  const cx=A[1]+(B[1]-A[1])*f,cy=A[2]+(B[2]-A[2])*f,z=A[3]+(B[3]-A[3])*f;
@@ -46,7 +47,9 @@ window.render=function(t){
  const tR=F[4][1]-.2; // vuelta al salón el martes 29
  const sab=t>F[1][1]-.3&&t<tR+.3;
  // fecha de la historia (abajo a la izquierda); crece mientras rebobina
- $("fechaS").textContent=sab?"SÁBADO":"MARTES";$("fechaN").textContent=sab?"26 DIC":"29 DIC";
+ const DIAS=[["MARTES","29 DIC"],["LUNES","28 DIC"],["DOMINGO","27 DIC"],["SÁBADO","26 DIC"]];
+ let di=sab?3:0;if(t>F[1][0]&&t<F[1][1]-.3)di=Math.min(3,Math.floor(4*(t-F[1][0])/(F[1][1]-.3-F[1][0])));
+ $("fechaS").textContent=DIAS[di][0];$("fechaN").textContent=DIAS[di][1];
  const rbF=t>F[1][0]&&t<F[1][1]?Math.sin(Math.PI*(t-F[1][0])/(F[1][1]-F[1][0])):0;$("fecha").style.transform=`scale(${1+.5*rbF})`;
  $("fecha").style.opacity=t>F[5][0]-.1?0:1;
  // rebobinado
@@ -54,7 +57,9 @@ window.render=function(t){
  $("rebob").style.opacity=rb;$("vp").style.filter=rb>0?`saturate(${1-.7*rb}) contrast(${1+.2*rb})`:"none";
  $("barra1").style.top=((t*900)%1920)+"px";$("barra2").style.top=((t*900+900)%1920)+"px";
  // reseña de 1 estrella: desde el fotograma 0
- const ro=t<F[0][1]+.3?1:1-ease((t-F[0][1]-.3)/.3);$("resena").style.opacity=t>F[1][0]+.2?0:ro;
+ let ro=t<F[0][1]+.3?1:1-ease((t-F[0][1]-.3)/.3);
+ if(t>F[1][0]&&t<F[1][1]){const p=(t-F[1][0])/(F[1][1]-F[1][0]);ro=p<.5?ease(p*4):1-ease((p-.5)*4)}
+ $("resena").style.opacity=ro;
  $("resena").style.transform=`translateY(${(1-ro)*-200}px)`;
  // Marta: triste con la reseña, contenta con la cita nueva
  const feliz=t>tR;
