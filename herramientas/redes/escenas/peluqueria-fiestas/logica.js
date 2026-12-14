@@ -19,10 +19,10 @@ function caption(t){let k=-1;for(let i=0;i<TROZOS.length;i++)if(t>=TROZOS[i][0][
 function habla(q,t){for(let k=0;k<F.length;k++)if(F[k][4]===q&&t>F[k][0]&&t<F[k][1])return Math.abs(Math.sin(t*22))>.35;return false}
 // cámara
 const CAJAS={};
-function medir(){const m=$("mundo");m.style.transform="none";$("fuera").setAttribute("transform","translate(3060 770)");
+function medir(){const m=$("mundo");m.style.transform="none";$("fuera").setAttribute("transform","translate(3060 770)");$("mundo").setAttribute("viewBox","0 0 4200 2100");
  for(const id of ["marta","sillon","fuera"]){const r=$(id).getBoundingClientRect();CAJAS[id]={x:r.left+r.width/2,y:r.top+r.height/2,w:r.width,h:r.height}}
  const d=CAJAS.marta;CAJAS.cerca={x:d.x+10,y:d.y-40,w:720,h:d.h};
- const f=CAJAS.fuera;CAJAS.calle={x:f.x+40,y:f.y-60,w:900,h:f.h};CAJAS.lado={x:3820,y:f.y-60,w:900,h:f.h};}
+ const f=CAJAS.fuera;CAJAS.calle={x:f.x+40,y:f.y-60,w:900,h:f.h};CAJAS.lado={x:f.x+760,y:f.y-60,w:900,h:f.h};}
 function plano(id,llenar,sy,alto){const c=CAJAS[id];const z=alto?alto/c.h:1080*llenar/c.w;return [c.x,c.y-(sy-960)/z,z]}
 let CAM=null;
 function C(){medir();
@@ -30,8 +30,7 @@ function C(){medir();
  const CALLE=plano("calle",1.0,1060), CALLE2=[CALLE[0],CALLE[1]-20,CALLE[2]*1.1], LADO=plano("lado",1.0,1060);
  const MOV=[CALLE[0]+250,CALLE[1]+60,CALLE[2]*.95];
  const tR=F[4][1]-.2;
- const ATRAS=[CERCA2[0]-520,CERCA2[1],CERCA2[2]*.9];
- return [[0,...CERCA],[F[0][1]-.1,...CERCA2],[F[1][0]+.05,...CERCA2],[F[1][1]-.06,...ATRAS],[F[1][1],...CALLE],[F[2][1],...CALLE2],
+ return [[0,...CERCA],[F[0][1]-.1,...CERCA2],[F[1][0]+.05,...CERCA2],[F[1][1],...CALLE],[F[2][1],...CALLE2],
   [F[3][0]+.2,...CALLE],[F[3][1],...LADO],[F[4][0]+.4,...MOV],[tR-.1,...MOV],[tR+.5,...CERCA],[F[5][0]+.4,...CERCA2],[F[5][1]+.4,...CERCA]];}
 function cam(t){if(!CAM)CAM=C();let i=0;while(i<CAM.length-2&&t>CAM[i+1][0])i++;const A=CAM[i],B=CAM[i+1];const f=ease((t-A[0])/Math.max(.01,B[0]-A[0]));
  const cx=A[1]+(B[1]-A[1])*f,cy=A[2]+(B[2]-A[2])*f,z=A[3]+(B[3]-A[3])*f;
@@ -70,6 +69,9 @@ window.render=function(t){
  $("mpant").setAttribute("fill",feliz?"#8ff0b0":"#ffd6d6");
  $("notiOk").setAttribute("opacity",feliz&&t<F[5][1]+1?ease((t-tR-.2)/.3):0);
  // Lucía en la calle
+ // reloj: hora quieta, y al rebobinar las agujas giran al revés muy deprisa
+ let ang=0;if(t>F[1][0]&&t<F[1][1])ang=-(t-F[1][0])*1440;
+ $("aguM").setAttribute("transform",`rotate(${60+ang})`);$("aguH").setAttribute("transform",`rotate(${300+ang/12})`);
  let lx=3060;const sale=t>F[3][0]&&t<F[4][0];if(sale)lx=3060+780*ease((t-F[3][0])/(F[3][1]-F[3][0]+.2));
  const paso=sale?Math.sin(t*14)*6:0;
  $("fuera").setAttribute("transform",`translate(${lx} ${770+Math.abs(paso)*-1})`);
