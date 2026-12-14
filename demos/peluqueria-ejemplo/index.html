@@ -72,6 +72,10 @@
 
   /* Cabecera */
   header { position: sticky; top: 0; z-index: 20; background: rgba(22,17,13,.62); border-bottom: 1px solid #2b231d; backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); box-shadow: 0 8px 24px -18px rgba(0,0,0,.45); }
+  .fiestas { margin: 0; background: var(--tinta); color: #fff; text-align: center; padding: 10px 16px; font-size: 1rem; line-height: 1.4; }
+  .fiestas b { color: var(--oro-claro); }
+  .fiestas a { color: #fff; font-weight: 600; }
+  .rv-fiestas { margin: 0 0 12px; padding: 10px 14px; border-radius: 12px; background: #fbf1dc; color: #5a3e0e; font-size: .98rem; }
   .cab { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 76px; }
   .logo { display: block; text-decoration: none; }
   .logo svg { height: 54px; width: auto; display: block; }
@@ -330,6 +334,7 @@
 
 <div class="franja">Web de ejemplo hecha por iando · ¿Quieres la tuya? <a href="https://wa.me/34637847114?text=Hola%20Jes%C3%BAs%2C%20he%20visto%20la%20web%20de%20ejemplo%20de%20la%20peluquer%C3%ADa%20y%20quiero%20una%20para%20mi%20negocio" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></div>
 
+<p class="fiestas" id="fiestas" hidden><b>Fiestas:</b> cerramos el 25 y el 26 de diciembre y el 1 de enero. <a href="#reservar">Reserva ya tu cita</a></p>
 <header>
   <div class="contenedor cab">
     <a class="logo" href="#" aria-label="Tu peluquería · Peluquería de ejemplo"><svg viewBox="0 0 262 60" role="img" aria-hidden="true"><use href="#logo"/></svg></a>
@@ -426,6 +431,7 @@
               <div class="rv-acciones"><button type="button" class="btn btn-pri" id="rv-sig1" disabled>Continuar</button></div>
             </div>
             <div class="paso" data-paso="2" hidden>
+              <p class="rv-fiestas" id="rv-fiestas" hidden>Cerramos por fiestas el 25 y el 26 de diciembre y el 1 de enero: esos días no salen en el calendario.</p>
               <span class="rv-lab" id="rv-dias-lab">Día</span>
               <div id="rv-dias" class="rv-dias" role="group" aria-labelledby="rv-dias-lab"></div>
               <label class="rv-otro">¿Otro día?<input type="date" id="rv-fecha"></label>
@@ -467,6 +473,8 @@
     var NEGOCIO = "03a86d75-72bf-46ed-8db8-4c4d381868d3";
     var WHATSAPP = "34637847114";
     var ABIERTO = [2, 3, 4, 5, 6]; /* getDay(): martes a sábado */
+    /* Cierres por fiestas: estos días no se pueden reservar. El aviso se quita solo cuando pasa el último. */
+    var FIESTAS = ["2026-12-25", "2026-12-26", "2027-01-01"];
     var ORDEN = ["Corte de mujer", "Corte de hombre", "Lavar y peinar", "Tinte", "Mechas", "Tratamiento hidratante"];
     var H = { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" };
     var $ = function (id) { return document.getElementById(id); };
@@ -474,6 +482,7 @@
     var esc = function (t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;"); };
     var estado = function (t, cls) { var e = $("rv-estado"); e.textContent = t || ""; e.className = "rv-estado " + (cls || ""); };
     var hoy = new Date(); var iso = function (d) { return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
+    if (FIESTAS.length && iso(hoy) <= FIESTAS[FIESTAS.length - 1]) { $("fiestas").hidden = false; $("rv-fiestas").hidden = false; }
     $("rv-fecha").min = iso(hoy); $("rv-fecha").max = iso(new Date(hoy.getTime() + 60 * 864e5));
 
     function ir(n) {
@@ -493,7 +502,7 @@
     var dias = $("rv-dias"), html = "", n = 0;
     for (var i = 0; n < 10 && i < 30; i++) {
       var d = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() + i);
-      if (ABIERTO.indexOf(d.getDay()) < 0) continue;
+      if (ABIERTO.indexOf(d.getDay()) < 0 || FIESTAS.indexOf(iso(d)) >= 0) continue;
       var et = i === 0 ? "hoy" : i === 1 ? "mañana" : d.toLocaleDateString("es-ES", { weekday: "short" }).replace(".", "");
       html += '<button type="button" aria-pressed="false" data-f="' + iso(d) + '"><small>' + et + "</small><b>" + d.getDate() + "</b><small>" + d.toLocaleDateString("es-ES", { month: "short" }).replace(".", "") + "</small></button>";
       n++;
@@ -529,6 +538,7 @@
       hora = null; $("rv-sig2").disabled = true;
       var f = $("rv-fecha").value, box = $("rv-horas");
       if (!serv || !f) { box.innerHTML = '<p class="rv-ayuda">' + (!serv ? "Elige primero el servicio." : "Toca un día.") + "</p>"; return; }
+      if (FIESTAS.indexOf(f) >= 0) { box.innerHTML = '<p class="rv-ayuda">Ese día cerramos por fiestas. Elige otro.</p>'; return; }
       box.innerHTML = '<p class="rv-ayuda">Buscando horas libres…</p>';
       fetch(SB + "/rest/v1/rpc/huecos_libres", { method: "POST", headers: H, body: JSON.stringify({ p_negocio_id: NEGOCIO, p_servicio_id: serv, p_fecha: f }) })
         .then(function (r) { return r.json(); })
