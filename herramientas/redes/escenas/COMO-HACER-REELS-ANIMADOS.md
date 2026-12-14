@@ -116,7 +116,7 @@ Plan inicial: mié 9 bar (Toni) · rebobinar; jue 10 gimnasio · dos negocios; v
 - La config lleva `reparto` {personaje: {voz, estilo}} y cada escena `quien` (+ `tono` opcional). El narrador (Achird) cuenta y explica; cada personaje dice como mucho 1-2 frases cortas en los momentos clave.
 - `python3 herramientas/redes/preparar_escena_voces.py configs/<reel>.json --pedido` imprime el SQL (una pieza por frase, cada una con su voz; la función `voz` ya acepta `voz` y `estilo` por pieza). Cuando estén, `preparar_escena_voces.py configs/<reel>.json escenas/<carpeta>` escribe voz.wav, frases.js (con quién habla) y palabras.js.
 - En la escena: la boca del personaje se mueve solo mientras habla (`habla(q,t)`), y su subtítulo va con su color y una etiqueta con su nombre.
-- Reparto fijo (siempre la misma voz para el mismo personaje): narrador = Achird · Toni (bar) = Algenib · clienta joven = Leda · Raúl (gimnasio) = Puck · clienta de 40 años = Aoede. Añade aquí cada personaje nuevo.
+- Reparto fijo (siempre la misma voz para el mismo personaje): narrador = Achird · Toni (bar) = Algenib · clienta joven = Leda · Raúl (gimnasio) = Puck · clienta de 40 años = Aoede (Lucía) · Marta (peluquera, 45 años) = Sulafat. Añade aquí cada personaje nuevo.
 - Comprueba con silencedetect que la palabra «Comenta» del cierre empieza tras la pausa de la pregunta; si el alineado la adelanta, corrige palabras.js (pasó en Toni).
 
 ## 9. Las personas (8-12-2026, Jesús: «a Toni le falta una mano, el pelo no está bien, solo la chica tiene ojos y boca»)
@@ -156,3 +156,8 @@ Curva de retención de la veterinaria: la historia aguanta (a los 10 s sigue la 
 - Sin la palabra a mitad no hubo caída brusca: ~20 % llega al final (fisio ~5 %). Confirma la regla: palabra SOLO al final.
 - Arranque con el problema del dueño (rebobinar) vuelve a traer más 35-54 que «¿Tienes un…?».
 - Aun así, ~20 dueños por reel no da contactos: el alcance orgánico de una cuenta pequeña con dibujos llega sobre todo a 13-34.
+
+## 15. Peluquería «cerrado por fiestas» (14-12-2026)
+- Idea de temporada elegida por Jesús. Antes de prometer algo en un reel, comprobar que la demo lo hace: la demo de peluquería no tenía cierres por fiestas y se añadieron (aviso arriba + calendario que se salta esos días; variable `FIESTAS` en la demo, el aviso se quita solo al pasar el último día).
+- Capturas con la fecha simulada (Date fijado al 26-12 con `add_init_script`) y con `LANG=es_ES.UTF-8` para que el campo de fecha salga en formato español.
+- No se dice que llevamos la ficha de Google: el servicio es la web de citas.
