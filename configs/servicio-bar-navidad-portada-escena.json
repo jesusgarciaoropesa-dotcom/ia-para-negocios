@@ -1,0 +1,1 @@
+{"t": 0.6, "cam": [540, 760, 1.0], "texto": "¿Por qué uno **se llena** en Navidad?", "pos": "arriba", "color": "#0d1430", "tam": 120, "js": "window.render(0.6);window.render(0.6);[\"quien\",\"cap\"].forEach(i=>document.getElementById(i).style.display=\"none\")"}

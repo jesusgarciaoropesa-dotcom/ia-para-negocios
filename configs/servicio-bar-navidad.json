@@ -1,0 +1,67 @@
+{
+ "slug": "servicio-bar-navidad",
+ "_nota": "Reel animado de bar (15-12-2026). Forma: DOS NEGOCIOS EN LA MISMA CALLE (la del gimnasio, la de más alcance: 1.274), de noche y en Navidad. Abre nombrando al dueño («¿Tienes un bar?»). La clienta quiere reservar la cena de Navidad para 8, Toni no lo coge y la reserva va a La Esquina, que tiene web. Capturas reales de la demo de bar (cena, 8 personas, viernes 18, 21:30). Palabra CENA SOLO al final. Sin precios.",
+ "palabra": "CENA",
+ "musica": "animada",
+ "reparto": {
+  "narrador": {
+   "voz": "Achird",
+   "estilo": "Lee este texto en español de España (acento castellano peninsular), como un narrador de un cuento corto en un reel: cercano, con intriga, ritmo ágil, sin sonar a anuncio."
+  },
+  "toni": {
+   "voz": "Algenib",
+   "estilo": "Eres Toni, dueño de un bar de barrio en España, de unos cincuenta años, con la barra llena en plena Navidad. Habla en español de España (acento castellano), con naturalidad, como en una escena:"
+  },
+  "clienta": {
+   "voz": "Aoede",
+   "estilo": "Eres una mujer española de unos cuarenta años que organiza la cena de Navidad con sus amigos y llama a un bar para reservar. Habla en español de España (acento castellano), como en una escena:"
+  }
+ },
+ "escenas": [
+  {
+   "quien": "narrador",
+   "voz": "¿Tienes un bar? Mira estos dos en plenas cenas de Navidad.",
+   "clave": "bar?",
+   "ruta": "reels/f71bd223503f9ddb.wav"
+  },
+  {
+   "quien": "toni",
+   "voz": "¡Ahora no puedo, que tengo la barra llena!",
+   "clave": "llena!",
+   "tono": "agobiado, con una bandeja en la mano y el teléfono sonando, mucho ruido de bar",
+   "ruta": "reels/7cc16d6cdb66f40b.wav"
+  },
+  {
+   "quien": "clienta",
+   "voz": "Nada, no lo coge… Pues la cena la hacemos en el de enfrente.",
+   "clave": "enfrente.",
+   "tono": "con el móvil en la oreja, resignada",
+   "ruta": "reels/90dd862a12be0ea9.wav"
+  },
+  {
+   "quien": "narrador",
+   "voz": "En el de enfrente, reservan mesa desde el móvil, en dos toques.",
+   "clave": "móvil,",
+   "ruta": "reels/9423db09f8cbab46.wav"
+  },
+  {
+   "quien": "narrador",
+   "voz": "Y a la dueña solo le llega el aviso.",
+   "clave": "aviso.",
+   "ruta": "reels/32f05fd5f4165ad3.wav"
+  },
+  {
+   "quien": "toni",
+   "voz": "Oye… ¿y yo por qué no tengo eso?",
+   "clave": "eso?",
+   "tono": "mirando al bar de enfrente, medio en broma, con envidia",
+   "ruta": "reels/0affe62eed15e829.wav"
+  },
+  {
+   "quien": "narrador",
+   "voz": "Comenta CENA y te mando la demo para probarla en tu móvil.",
+   "clave": "CENA",
+   "ruta": "reels/4f2bc93bd3e6ba2c.wav"
+  }
+ ]
+}
