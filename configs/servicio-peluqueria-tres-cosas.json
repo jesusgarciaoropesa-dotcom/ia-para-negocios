@@ -1,0 +1,44 @@
+{
+ "slug": "servicio-peluqueria-tres-cosas",
+ "_nota": "Reel animado de peluquería (16-12-2026). Forma nueva: «SI YO TUVIERA UNA…» (idea tomada de la competencia): el sector en el primer segundo para que se pare el dueño y no el público joven; tres consejos útiles (de los que se guardan) y el tercero es la web de citas. Reutiliza el mundo de peluqueria-fiestas. Capturas reales de la demo de peluquería. Palabra CITA solo al final. El recordatorio se dice «antes de cada cita» (el servicio manda recordatorio por correo antes de la cita). Sin precios.",
+ "palabra": "CITA",
+ "musica": "suave",
+ "reparto": {
+  "narrador": {
+   "voz": "Achird",
+   "estilo": "Lee este texto en español de España (acento castellano peninsular), como alguien que da tres consejos rápidos y útiles a un dueño de negocio en un reel: cercano, seguro, ritmo ágil, sin sonar a anuncio."
+  }
+ },
+ "escenas": [
+  {
+   "quien": "narrador",
+   "voz": "Si yo tuviera una peluquería, haría estas tres cosas para no perder clientas.",
+   "clave": "peluquería,",
+   "ruta": "reels/7f4d4b0e52381f5f.wav"
+  },
+  {
+   "quien": "narrador",
+   "voz": "Una: un recordatorio antes de cada cita. Una cita olvidada es un hueco que no cobras.",
+   "clave": "recordatorio",
+   "ruta": "reels/033add42f6629da9.wav"
+  },
+  {
+   "quien": "narrador",
+   "voz": "Dos: avisa de tus días de cierre, en la web y en Google.",
+   "clave": "cierre,",
+   "ruta": "reels/2c23d2b3f552a5c0.wav"
+  },
+  {
+   "quien": "narrador",
+   "voz": "Tres: que puedan pedir cita a cualquier hora, sin tener que llamarte.",
+   "clave": "hora,",
+   "ruta": "reels/3a4fc8061e201bef.wav"
+  },
+  {
+   "quien": "narrador",
+   "voz": "¿Cuál te falta? Comenta CITA y te mando la demo para probarla en tu móvil.",
+   "clave": "CITA",
+   "ruta": "reels/ed460a9950c25e26.wav"
+  }
+ ]
+}

@@ -166,3 +166,8 @@ Curva de retención de la veterinaria: la historia aguanta (a los 10 s sigue la 
 - Forma DOS NEGOCIOS (la del gimnasio, la de más alcance), de noche. Escena nueva `bar-navidad` con personajes enteros (piernas y zapatos, comensales sentados en sillas) y silueta gris en el comentario.
 - Capturas de la demo de bar con fecha simulada (cena, 8 personas —el máximo de la demo—, viernes 18, 21:30): `configs/cap-bar-navidad`.
 - El móvil pequeño va por debajo de las caras (sobre la mesa y las piernas), nunca tapando caras. La clienta sale de cuadro al cruzar para que no quede su cara cortada abajo en los planos de La Esquina.
+
+## 17. Forma «SI YO TUVIERA UNA…» (16-12-2026)
+- Idea tomada de la competencia (InterWeb): el sector en el primer segundo («Si yo tuviera una peluquería…») para que se pare el dueño y pase de largo el público joven, que es el que nos daba el alcance orgánico sin clientes.
+- Tres consejos útiles (de los que se guardan), cada uno con su tarjeta numerada arriba; el tercero es la web de citas con el móvil pequeño. Cierre «¿Cuál te falta? Comenta PALABRA…».
+- Solo narrador (voz Achird). Primera prueba: peluquería, reutilizando el mundo de peluqueria-fiestas (escena peluqueria-tres-cosas). Palabra CITA.
