@@ -814,5 +814,11 @@
 "desc": "Muse, el agente de IA de Meta, funciona en la UE desde el 7 de diciembre: rellena formularios y reserva por tus clientes. Cómo preparar tu negocio.",
 "cat": "Herramientas",
 "url": "articulos/muse-meta-reservas-negocio.html"
+},
+{
+"title": "Dicta en vez de escribir: el dictado de ChatGPT para tu negocio",
+"desc": "Cómo usar el dictado de ChatGPT en tu negocio: dónde está el botón, el dictado en tiempo real, en qué se diferencia del modo Voz y qué pasa con tu audio.",
+"cat": "Productividad",
+"url": "articulos/dictado-chatgpt-negocio.html"
 }
 ]
