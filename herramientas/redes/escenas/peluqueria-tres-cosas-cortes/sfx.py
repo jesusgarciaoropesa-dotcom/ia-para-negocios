@@ -19,20 +19,21 @@ def persiana(d=.7,sube=True):
 def buzz(d=.8): n=int(SR*d); t=np.arange(n)/SR; return np.sin(2*np.pi*150*t)*(np.sin(2*np.pi*6*t)>0)*.25
 def tic(): n=int(SR*.04); return rng.standard_normal(n)*np.exp(-np.arange(n)/200)*.4
 def sello(): return golpe(70)*1.1
-CORTES=[1.9,3.3,F[1][0]-.02,6.4,7.6,F[2][0]-.02,11.2,F[3][0]-.02,15.0,F[4][0]-.02]
+K=1.15
+CORTES=[1.9*K,3.3*K,F[1][0]-.02,6.4*K,7.6*K,F[2][0]-.02,11.2*K,F[3][0]-.02,15.0*K,F[4][0]-.02]
 for c in CORTES: add(c-.12,whoosh(.25),.8)
 add(.15,persiana(.75)); add(1.05,pop(500),.6); add(1.12,pop(500),.4)            # persiana y luces
-for i in range(3): add(1.9+.25+i*.38,pop(700+i*120))                            # huecos LIBRE
-add(3.3+.4,whoosh(.35))                                                          # reloj de arena
+for i in range(3): add(1.9*K+.25+i*.45,pop(700+i*120))                            # huecos LIBRE
+add(3.3*K+.4,whoosh(.35))                                                          # reloj de arena
 add(F[1][0]+.5,buzz(.9)); add(F[1][0]+.6,ding(1320))                             # recordatorio
-add(6.4+.25,pop(1400)); add(6.4+.3,ding(1760),.6)                                # ✓
-for k in range(10): add(7.6+k*.18,tic(),.8)                                       # reloj rápido
+add(6.4*K+.25,pop(1400)); add(6.4*K+.3,ding(1760),.6)                                # ✓
+for k in range(10): add(7.6*K+k*.18,tic(),.8)                                       # reloj rápido
 add(F[2][0]+.05,persiana(.6,False)); add(F[2][0]+.65,golpe(60))                  # persiana baja
 add(F[2][0]+1.12,golpe(110))                                                      # cae el cartel
-for k in range(6): add(11.2+k*.15,tic(),.5)                                       # pasos de Lucía
-add(12.25,pop(1200)); add(12.95,pop(900),.5)                                      # ficha del mapa · asiente
+for k in range(6): add(11.2*K+k*.15,tic(),.5)                                       # pasos de Lucía
+add(12.25*K,pop(1200)); add(12.95*K,pop(900),.5)                                      # ficha del mapa · asiente
 add(F[3][0]+.05,whoosh(.6)); add(F[3][0]+.4,ding(990),.6)                         # se hace de noche
-t1=15.0+.35; t2=t1+.6; add(t1,pop(1400)); add(t2,pop(1500)); add(t2+.6,sello()); add(t2+.62,ding(1560))
+t1=15.0*K+.45; t2=t1+.8; add(t1,pop(1400)); add(t2,pop(1500)); add(t2+.6,sello()); add(t2+.62,ding(1560))
 for p in (TW("recordatorio"),TW("cierre"),TW("cualquier"),TW("demo")): add(p-.03,golpe(140),.55)   # golpes de zoom
 add(F[4][0]+.2,buzz(.6)); add(F[4][0]+.25,ding(1560)); 
 for i in range(3): add(F[4][0]+.5+i*.25,pop(1700+i*150),.6); add(F[4][0]+2.1+i*.25,pop(1700+i*150),.4)

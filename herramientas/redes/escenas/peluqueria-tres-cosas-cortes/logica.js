@@ -111,7 +111,7 @@ function plano(c,llenar,sy){const z=1080*llenar/c.w;return [c.x,c.y-(sy-960)/z,z
 let P=null;
 function planos(){medir();const d=CAJAS.marta,c=CAJAS.cartel,f=CAJAS.fuera;
  const CERCA=plano({x:d.x+10,y:d.y-40,w:720},1,1080);
- return {CERCA, CERCA_Z:[CERCA[0]+10,CERCA[1]-10,CERCA[2]*1.18], AGOB:plano({x:d.x+40,y:d.y-130,w:600},1,1060),
+ return {CERCA, CERCA_Z:[CERCA[0]+170,CERCA[1]-10,CERCA[2]*1.18], AGOB:plano({x:d.x+40,y:d.y-130,w:600},1,1060),
   FACH:plano({x:c.x+185,y:c.y+250,w:860},1,1040), CALLE:plano({x:f.x+40,y:f.y-60,w:900},1,1120)};}
 function pon(cam){$("mundo").style.transform=`translate(${540-cam[0]*cam[2]}px,${960-cam[1]*cam[2]}px) scale(${cam[2]})`}
 const mezcla=(A,B,f)=>A.map((a,i)=>a+(B[i]-a)*f);
@@ -119,7 +119,8 @@ const dz=(c,k)=>[c[0],c[1],c[2]*k];
 
 // ---------- planos (cortes) ----------
 const tC=W(4).find(w=>/^Comenta/.test(w[1]))[0]-.05;
-const CORTES=[0,1.9,3.3,F[1][0]-.02,6.4,7.6,F[2][0]-.02,11.2,F[3][0]-.02,15.0,F[4][0]-.02];
+const K=1.15; // voz a velocidad normal (antes ×1,15): todos los cortes más largos para que dé tiempo a verlo
+const CORTES=[0,1.9*K,3.3*K,F[1][0]-.02,6.4*K,7.6*K,F[2][0]-.02,11.2*K,F[3][0]-.02,15.0*K,F[4][0]-.02];
 const PUNCH=[TW("recordatorio"),TW("cierre"),TW("cualquier"),TW("demo")];
 function plano_de(t){let i=0;while(i<CORTES.length-1&&t>=CORTES[i+1])i++;return i}
 window.render=function(t){
@@ -151,7 +152,7 @@ window.render=function(t){
  const agob=S===2;
  $("mboca").setAttribute("d",feliz?"M20 198 q16 14 32 0":agob?"M24 208 q12 -10 24 0":"M22 202 q14 4 28 0");
  $("mceja").setAttribute("d",feliz?"M10 144 q10 -6 20 -2 M40 142 q10 -4 20 2":agob?"M10 140 l20 8 M40 148 l20 -8":"M10 146 l20 -2 M40 144 l20 2");
- const blM=[2.1,8.4,15.3].some(b=>t>b&&t<b+.14);$("mojos").setAttribute("transform",blM||feliz?"translate(0 84) scale(1 .5)":"");
+ const blM=[2.1*K,8.4*K,15.3*K].some(b=>t>b&&t<b+.14);$("mojos").setAttribute("transform",blM||feliz?"translate(0 84) scale(1 .5)":"");
  $("mpant").setAttribute("fill",feliz?"#8ff0b0":"#ffd6d6");
  $("mbrazo").setAttribute("transform",agob?`rotate(${-150*ease((t-t0)/.3)} 70 286)`:"");
  ["sPerd","sNo","rebob","bocaF"].forEach(id=>{const e=$(id);if(e){e.style.opacity=0;e.setAttribute&&e.setAttribute("opacity",0)}});
@@ -161,7 +162,7 @@ window.render=function(t){
  const luz=t<.95?.6:t<1.05?.0:t<1.12?.45:t<1.3?.15*(1-(t-1.12)/.18):0;$("oscuro").style.opacity=S===0?luz:0;
  // S2: agenda con huecos libres
  const ag=S===1?sal((t-t0)/.35):0;$("agenda").style.opacity=S===1?cl((t-t0)/.15):0;$("agenda").style.transform=`scale(${.6+.4*ag})`;
- [...$("agenda").querySelectorAll(".f")].forEach((e,i)=>{const a=cl((t-t0-.25-i*.38)/.15);e.style.opacity=a;e.style.transform=`translateX(${(1-a)*60}px)`});
+ [...$("agenda").querySelectorAll(".f")].forEach((e,i)=>{const a=cl((t-t0-.25-i*.45)/.15);e.style.opacity=a;e.style.transform=`translateX(${(1-a)*60}px)`});
  // S3: reloj de arena que gira
  $("arena").style.opacity=S===2?cl((t-t0)/.15):0;$("arena").style.transform=`rotate(${S===2?180*ease((t-t0-.4)/.4):0}deg) scale(${S===2?sal((t-t0)/.3):0})`;
  // S7-S9: calle — persiana que baja, cartel que cae, Lucía que llega, ficha del mapa, se hace de noche
@@ -173,9 +174,9 @@ window.render=function(t){
  $("cartel").setAttribute("opacity",S===6&&cae<=0?0:1);
  const lx=S<7?3900:3700-640*ease((t-CORTES[7])/.9);const paso=S===7&&t<CORTES[7]+.9?Math.abs(Math.sin(t*12))*-10:0;
  $("fuera").setAttribute("transform",`translate(${lx} ${770+paso})`);
- const asiente=t>12.95&&t<13.5?Math.sin((t-12.95)*18)*6:0;$("lcab").setAttribute("transform",`translate(0 ${Math.sin(t*2.4)*3+asiente})`);
- const contenta=t>12.9;$("lboca").setAttribute("d",contenta?"M-16 96 q16 14 32 0":"M-14 100 q14 8 28 0");$("lceja").setAttribute("d","M-36 38 l20 -2 M12 36 l20 2");$("lojos").setAttribute("transform","");
- const mp=S===7?sal((t-12.25)/.35):S===8?1-ease((t-t0)/.25):0;$("mapa").style.opacity=cl(mp*2);$("mapa").style.transform=`scale(${Math.max(0,mp)})`;
+ const asiente=t>12.95*K&&t<12.95*K+.55?Math.sin((t-12.95*K)*18)*6:0;$("lcab").setAttribute("transform",`translate(0 ${Math.sin(t*2.4)*3+asiente})`);
+ const contenta=t>12.9*K;$("lboca").setAttribute("d",contenta?"M-16 96 q16 14 32 0":"M-14 100 q14 8 28 0");$("lceja").setAttribute("d","M-36 38 l20 -2 M12 36 l20 2");$("lojos").setAttribute("transform","");
+ const mp=S===7?sal((t-12.25*K)/.35):S===8?1-ease((t-t0)/.25):0;$("mapa").style.opacity=cl(mp*2);$("mapa").style.transform=`scale(${Math.max(0,mp)})`;
  const no=S===8?ease((t-t0-.05)/.5):0;$("noche").style.opacity=no*.62;$("luna").style.opacity=no;$("luna").style.transform=`translateY(${(1-no)*120}px)`;
  document.querySelectorAll("#luces circle").forEach((c,i)=>c.setAttribute("opacity",S===8?(Math.floor(t*6+i)%2?1:.4):1));
  const ch=S===8?cl((t-t0-.35)/.15):0;$("chip").style.opacity=ch;$("chip").style.transform=`scale(${.5+.5*sal((t-t0-.35)/.3)})`;
@@ -214,7 +215,7 @@ window.render=function(t){
  const zc=F[4][0]-.05;const enCama=S===9;
  const mv=enCama?ease((t-t0-.05)/.3):0;
  $("movil").style.opacity=mv;$("movil").style.transform=`translate(250px,${170+(1-mv)*260}px) scale(.5) rotate(3deg)`;dedo(0,0,0);
- const ta=t0+.35, tb=ta+.6;
+ const ta=t0+.45, tb=ta+.8;
  if(!enCama||t<tb+.45)pan("pHoras");else pan("pRes");
  if(enCama&&t>ta-.5&&t<tb+.45){toque(t,ta,67*2,349*2);toque(t,tb,69*2,573*2)}
  $("horasSel").style.opacity=t>tb+.05?1:0;
