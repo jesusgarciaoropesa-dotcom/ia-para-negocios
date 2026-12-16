@@ -45,7 +45,7 @@
 
 ## Herramientas
 
-- [Bono IA de 600 millones para pymes: qué se sabe y cuándo se podrá pedir](https://iando.xyz/articulos/bono-ia-pymes-plan-ia360.html): El Plan IA360 anuncia un bono de IA de 600 millones. Aún no hay bases: calendario previsto, qué financiará, qué no y cómo prepararte sin caer en humo.
+- [Bono IA para pymes y el «Kit Digital de la IA»: qué se sabe y cuándo se podrá pedir](https://iando.xyz/articulos/bono-ia-pymes-plan-ia360.html): El bono IA de 600 millones del Plan IA360 sigue sin bases y el Kit Digital está cerrado. Qué se sabe, cuándo llegará y cómo prepararte sin caer en humo.
 - [Canva con IA (Magic Studio) para tu negocio: guía práctica](https://iando.xyz/articulos/canva-ia-empresa.html): Guía práctica de Canva Magic Studio para empresas: Magic Design, Dream Lab, Magic Write y Magic Switch. Precio, créditos de IA y cómo usarlo en tu negocio.
 - [Claude AI vs ChatGPT para empresas: Comparativa completa 2026](https://iando.xyz/articulos/claude-ai-vs-chatgpt-empresas.html): Análisis exhaustivo de Claude (Anthropic) vs ChatGPT (OpenAI) para uso empresarial. Precios, capacidades, privacidad y en qué tareas destaca cada uno.
 - [Copy.ai para marketing: genera textos publicitarios y de ventas con IA](https://iando.xyz/articulos/copy-ai-marketing.html): Análisis completo de Copy.ai para marketing y ventas. Cómo usarlo para generar anuncios, emails, páginas de ventas y contenido de redes sociales con IA.
