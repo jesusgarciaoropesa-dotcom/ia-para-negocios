@@ -1,0 +1,45 @@
+{
+ "slug": "servicio-unas-nochevieja",
+ "_nota": "Reel animado de uñas (17-12-2026), A CORTES con lo aprendido del de peluquería: acción y a quién va desde el primer fotograma («Dueña de un centro de uñas:»), el antes/después (lo que más gustó) al principio, ~19 s, voz a velocidad normal. Demo unas-estetica-ejemplo. Palabra CITA solo al final. Sin precios.",
+ "palabra": "CITA",
+ "musica": "suave",
+ "reparto": {
+  "narrador": {
+   "voz": "Achird",
+   "estilo": "Lee este texto en español de España (acento castellano peninsular), como alguien que habla a una dueña de negocio en un reel: cercano, seguro, ritmo ágil, sin sonar a anuncio."
+  }
+ },
+ "escenas": [
+  {
+   "quien": "narrador",
+   "voz": "Dueña de un centro de uñas: llega Nochevieja y no das abasto.",
+   "clave": "Nochevieja",
+   "ruta": "reels/6d79b0c856e189d3.wav"
+  },
+  {
+   "quien": "narrador",
+   "voz": "Sin reservas online: mensajes sin contestar y clientas que se van a otro sitio.",
+   "clave": "contestar",
+   "ruta": "reels/c96c4d089597e42e.wav"
+  },
+  {
+   "quien": "narrador",
+   "voz": "Con ellas, el día se llena solo mientras trabajas.",
+   "clave": "solo",
+   "ruta": "reels/7ddb3da80ee4d43b.wav"
+  },
+  {
+   "quien": "narrador",
+   "voz": "Uno: reservar desde Instagram. Dos: recordatorio automático. Tres: huecos libres a la vista.",
+   "clave": "Instagram.",
+   "ruta": "reels/62b89f5653e625b6.wav"
+  },
+  {
+   "quien": "narrador",
+   "voz": "¿Cuál te falta? Comenta CITA y te mando la demo para probarla en tu móvil.",
+   "clave": "CITA",
+   "ruta": "reels/ed460a9950c25e26.wav",
+   "_nota": "Reutilizada del reel de peluquería (misma voz Achird): el 17-12 se agotó el cupo diario de voces de Gemini."
+  }
+ ]
+}
