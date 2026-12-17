@@ -15,16 +15,19 @@ def golpe(f=90): n=int(SR*.35); t=np.arange(n)/SR; return (np.sin(2*np.pi*f*t*np
 def buzz(d=.8): n=int(SR*d); t=np.arange(n)/SR; return np.sin(2*np.pi*150*t)*(np.sin(2*np.pi*6*t)>0)*.25
 def tic(): n=int(SR*.04); return rng.standard_normal(n)*np.exp(-np.arange(n)/200)*.4
 def chin(): n=int(SR*1.0); t=np.arange(n)/SR; return sum(np.sin(2*np.pi*f*t) for f in (2093,2637,3136))*np.exp(-t*4)*.12
+PRIMER=1.35
 tLlega=TW("llega"); tDos=TW("dos:"); tTres=TW("tres:"); tC=TW("comenta")
 CORTES=[tLlega-.05,F[1][0]-.02,F[2][0]-.02,F[3][0]-.02,tDos-.05,tTres-.05,F[4][0]-.02]
-for c in CORTES: add(c-.12,whoosh(.25),.8)
-add(0,buzz(1.6),.8)
-for i in range(6): add(.15+i*.22,pop(1500+i*60),.5)                                  # bocadillos ¿31?
+for c in CORTES+[PRIMER]: add(c-.12,whoosh(.25),.8)
+add(0,buzz(1.3),.6); add(.2,whoosh(.6),.4); add(.92,ding(2093),.35)            # pincel y brillo
+for i in range(4): add(.1+i*.25,pop(1500+i*60),.5)
+for i in range(6): add(PRIMER+.15+i*.22,pop(1500+i*60),.35)                                  # bocadillos ¿31?
 for i in range(10): add(tLlega+.1+i*.18,pop(1700),.35)                                # mensajes que llueven
 add(TW("nochevieja")-.03,golpe(120),.6); add(TW("nochevieja"),ding(990),.5)          # 31 DIC
 add(F[1][0]+.2,pop(1200)); add(TW("contestar")-.1,golpe(80),.5)                     # ¿Hueco el 31? · sin respuesta
-for k in range(6): add(TW("van")+k*.18,tic(),.5)                                       # se va andando
-for i in range(6): add(F[2][0]+.25+i*.32,ding(1320+i*90),.45)                          # la agenda se llena
+for k in range(5): add(TW("van")-.25+k*.16,tic(),.5)
+for k in range(3): add(TW("van")+.55+k*.3,pop(600),.6)                           # −1, −2, −3 clientas                                       # se va andando
+for i in range(3): add(F[2][0]+.25+i*.55,ding(1320+i*120),.5)                          # la agenda se llena
 add(tLlega*0+F[3][0]+.9,pop(1400)); add(F[3][0]+1.0,whoosh(.35))                      # toca Reservar, sube la hoja
 add(F[3][0]+1.9,pop(1500))
 add(tDos+.25,buzz(.9)); add(tDos+.35,ding(1320)); add(tDos+1.25,pop(1400)); add(tDos+1.3,ding(1760),.6)

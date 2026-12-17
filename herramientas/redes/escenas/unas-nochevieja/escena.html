@@ -41,8 +41,7 @@ body{width:1080px;height:1920px;overflow:hidden;font-family:I,sans-serif;color:#
 #perfil .bts{display:flex;gap:18px;margin-top:30px}
 #perfil .bt{flex:1;text-align:center;font-weight:800;font-size:36px;padding:20px 0;border-radius:20px;background:#efefef}
 #perfil .bt.res{background:#b02e5c;color:#fff}
-#perfil .rej{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:36px}#perfil .rej i{aspect-ratio:1;background:#f3c6d4}
-#perfil .rej i:nth-child(2n){background:#e8799f}#perfil .rej i:nth-child(3n){background:#b02e5c}
+#perfil .rej{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:36px}#perfil .rej i{aspect-ratio:1;display:block}#perfil .rej svg{width:100%;height:100%;display:block}
 #hojaRes{position:absolute;left:0;right:0;bottom:0;height:640px;background:#fff;border-radius:50px 50px 0 0;box-shadow:0 -20px 60px rgba(0,0,0,.25);padding:40px 44px;transform:translateY(700px)}
 #hojaRes h6{font-size:42px;font-weight:800}#hojaRes .dias{display:flex;gap:16px;margin-top:26px}
 #hojaRes .dias i{flex:1;font-style:normal;text-align:center;border-radius:22px;padding:18px 0;font-size:34px;font-weight:800;background:#f6e3e8;color:#2b1622}
@@ -68,6 +67,7 @@ body{width:1080px;height:1920px;overflow:hidden;font-family:I,sans-serif;color:#
 #fecha31{position:absolute;z-index:6;left:0;right:0;margin:auto;top:470px;width:fit-content;background:#2b1622;color:#ffd23f;font-weight:900;font-size:96px;padding:10px 40px;border-radius:30px;border:6px solid #ffd23f;opacity:0}
 </style></head><body>
 <script src="frases.js"></script><script src="palabras.js"></script>
+<div class="capa" id="cPrimer"></div>
 <div class="capa" id="cMesa"></div>
 <div class="capa" id="cSplit"></div>
 <div class="capa" id="cRosa"></div>
