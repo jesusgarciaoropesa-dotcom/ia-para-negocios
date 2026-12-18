@@ -1,9 +1,9 @@
 // «Lo voy dejando» (18-12-2026). Idea de Jesús: la vista DEL CLIENTE. A CORTES: un plano nuevo cada ~2 s y en cada uno pasa algo.
 //  S0 Dani se mira al espejo, despeinado (gancho «¿Te pasa con tu peluquero?») · S1 bocadillo con tijeras
-//  S2 busca «pelu» en contactos: ningún resultado · S3 23:47 en el sofá: deja el móvil
+//  S2 (18-12 18:05, Jesús: la dejadez, no el número) abre el WhatsApp de la pelu, empieza a escribir, ve que son las 23:45 y lo borra · S3 en el sofá: deja el móvil
 //  S4-S6 en casa: Mañana / El lunes / Esta semana (el calendario pasa hojas y a Dani le crece el pelo, cada vez más «mata»)
 //  18-12 tarde, Jesús: no mezclar negocios (fuera Carla y el fisio), el pelo que crece se veía raro, y los fallos que vi
-//  S7 «y al final, no vas»: la silla vacía, Sonia mira el reloj, pasa una bola de paja · S8 encuentra la pelu en Instagram, toca WhatsApp y escribe a las 23:47 · S9 le contestan al momento
+//  S7 «y al final, no vas»: la silla vacía, Sonia mira el reloj, pasa una bola de paja · S8 esta vez SÍ le escribe a las 23:47 · S9 le contestan al momento
 //  S10 corte de pelo + «Mándaselo a tu peluquero» (avión de papel a «Mi peluquera») · CTA «¿La peluquería es tuya? Comenta CITA» solo al final
 const $=id=>document.getElementById(id);
 const ease=x=>{x=Math.min(1,Math.max(0,x));return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
@@ -135,8 +135,8 @@ $("cPelu").innerHTML=SALON_VACIO;
 const tTengo=TW("tengo"), tEstas=TW("estas",F[1][0]), tLunes=TW("lunes"), tEsta=TW("esta",F[2][0]), tFinal=TW("final"),
  tVas=TW("vas",F[2][0]), tCual=TW("cualquier"), tC=TW("si",F[4][0])-.05, tEscr=TW("escribir");
 const CORTES=[0,tTengo-.05,F[1][0]-.02,tEstas-.05,F[2][0]-.02,tLunes-.08,tEsta-.08,tFinal-.3,F[3][0]-.02,tCual-.05,F[4][0]-.02];
-const IG=.85; // en S8: primero el perfil de Instagram (toca WhatsApp), luego el chat
-const PUNCH=[TW("pelo"),TW("número"),TW("horas"),TW("mañana"),tLunes,TW("semana"),tVas,TW("momento"),TW("cita",F[3][0]),TW("mándaselo"),TW("cita",F[4][0])];
+const IG=0; // en S8: primero el perfil de Instagram (toca WhatsApp), luego el chat
+const PUNCH=[TW("pelo"),TW("medianoche"),TW("horas"),TW("mañana"),tLunes,TW("semana"),tVas,TW("momento"),TW("cita",F[3][0]),TW("mándaselo"),TW("cita",F[4][0])];
 const planoDe=t=>{let i=0;while(i<CORTES.length-1&&t>=CORTES[i+1])i++;return i};
 let salonCon=null;
 function pon(id,show){$(id).style.display=show?"block":"none"}
@@ -147,7 +147,7 @@ window.render=function(t){
  const quiere=S===10;if(salonCon!==quiere&&(S===7||S===10)){$("cPelu").innerHTML=quiere?SALON_DANI:SALON_VACIO;salonCon=quiere}
  const capa={0:"cBano",1:"cBano",2:"cFondo",3:"cNoche",4:"cSplit",5:"cSplit",6:"cSplit",7:"cPelu",8:"cFondo",9:"cFondo",10:"cPelu"}[S];
  ["cBano","cNoche","cSplit","cPelu","cFondo"].forEach(id=>pon(id,id===capa));
- pon("agenda",S===2);pon("ig",S===8&&a<IG);pon("wa",(S===8&&a>=IG)||S===9);pon("cal",S>=4&&S<=6);
+ pon("agenda",false);pon("ig",S===8&&a<IG);pon("wa",S===2||(S===8&&a>=IG)||S===9);pon("cal",S>=4&&S<=6);
  let pz=1;PUNCH.forEach(p=>{if(p&&t>p-.05&&t<p+.6)pz+=.12*Math.exp(-(t-p)*5)*cl((t-p+.05)/.05)});
  const zoomBase={1:1.12}[S]||1;
  $(capa).style.transform=`scale(${pz*(zoomBase+.05*u)})`;
@@ -165,13 +165,17 @@ window.render=function(t){
   const b=S===1?sal(a/.35):0;at("bBur","opacity",cl(b*2));at("bBur","transform",`translate(330 560) scale(${Math.max(0,b)})`);
   const ab=S===1?Math.abs(Math.sin(a*10))*26:0;at("bH1","d",`M-50 0 L60 ${-ab}`);at("bH2","d",`M-50 0 L60 ${ab}`);
  }
- // ===== S2: contactos =====
+ // ===== S2: abre el chat de la pelu, empieza a escribir… ve la hora y lo borra =====
  if(S===2){
-  const n=Math.min(4,Math.floor(Math.max(0,a-.15)/.16));$("busT").textContent="Pelu".slice(0,n);$("busC").style.opacity=Math.floor(t*3)%2;
-  const fil=[...$("filasA").children];fil.forEach(e=>{e.style.display=n>=2?"none":"flex"});
-  const nd=n>=2?sal((a-.15-.32-.05)/.35):0;$("nada").style.opacity=cl(nd*2);$("nada").style.transform=`scale(${.6+.4*Math.max(0,nd)})`;
-  $("agenda").style.transform=`scale(${pz}) translateY(${(1-ease(a/.3))*300}px) rotate(${n>=4&&a<1.4?Math.sin(t*50)*1.2:0}deg)`;
+  ["m1","m2","m3","okCita","escr"].forEach(id=>$(id).style.display="none");
+  $("wa").style.transform=`scale(${pz}) translateY(${(1-ease(a/.25))*300}px)`;
+  const txt="Hola, ¿tenéis hueco p";const tr=t1-t0, tBorra=Math.max(.9,tr*.55);
+  const n=a<tBorra?Math.min(txt.length,Math.floor(Math.max(0,a-.2)/.04)):Math.max(0,txt.length-Math.floor((a-tBorra-.25)/.025));
+  $("waInT").textContent=txt.slice(0,Math.min(txt.length,n));$("waCur").style.opacity=Math.floor(t*3)%2;
+  const r=a>tBorra-.35?sal((a-tBorra+.35)/.3):0;$("reloj").style.opacity=cl(r*2);$("reloj").style.transform=`scale(${Math.max(0,r)*(1+.06*Math.sin(t*12))}) rotate(${Math.sin(t*30)*2*(a<tBorra+.3)}deg)`;
  }
+ if(S!==2)$("reloj").style.opacity=0;
+ if(S!==2){$("waInT").textContent="";}
  // ===== S3: 23:47 en el sofá =====
  if(S===3){
   const suelta=t>tEscr-.1;
@@ -204,7 +208,7 @@ window.render=function(t){
   if(S===8&&a<IG){$("ig").style.transform=`scale(${pz}) translateY(${(1-ease(a/.25))*300}px)`;
    const bt=a>.45&&a<.6;$("btWa").style.transform=`scale(${bt?.92:1+.05*Math.sin(a*14)})`;
    const q=ease((a-.1)/.35),d=$("dedo");d.style.opacity=a>.1?1:0;d.style.left="622px";d.style.top=(950+(1-q)*220)+"px";d.style.transform=bt?"scale(.8)":"scale(1)";}
-  const b8=S===8?a-IG:99;
+  ["m1"].forEach(id=>$(id).style.display="block");const b8=S===8?a-IG:99;
   const ent=S===8?ease(b8/.2):1;$("wa").style.transform=`scale(${pz}) translateY(${(1-ent)*120}px)`;
   const txt="Hola, ¿tenéis hueco para cortar el pelo?";const tt=Math.floor(Math.max(0,b8-.1)/.025);
   $("m1").style.opacity=b8<.1?0:1;$("m1t").textContent=txt.slice(0,tt);

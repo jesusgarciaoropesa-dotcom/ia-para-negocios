@@ -21,8 +21,10 @@ CORTES=[tTengo-.05,F[1][0]-.02,tEstas-.05,F[2][0]-.02,tLunes-.08,tEsta-.08,tFina
 for c in CORTES: add(c-.12,whoosh(.25),.8)
 for i in range(3): add(.2+i*.5,ruido(.18,6)*.25,.6)                                        # se rasca el pelo
 add(tTengo+.15,pop(1300)); [add(tTengo+.4+i*.2,tijera(),.8) for i in range(6)]            # bocadillo con tijeras
-for i in range(4): add(F[1][0]+.2+i*.16,tic(),.7)                                          # teclea «Pelu»
-add(F[1][0]+.95,golpe(70),.5); add(F[1][0]+1.0,pop(400),.6)                               # ningún resultado
+tr2=TW("estas",F[1][0])-.05-F[1][0]; tB=max(.9,tr2*.55)
+for i in range(10): add(F[1][0]+.2+i*.08,tic(),.6)                                         # empieza a escribir
+add(F[1][0]+tB-.35,golpe(70),.5); add(F[1][0]+tB-.3,ding(990),.5)                          # ve la hora
+for i in range(10): add(F[1][0]+tB+.25+i*.05,tic(),.4)                                      # lo borra
 add(tEstas,ding(880),.25); add(tEscr-.1,golpe(60),.6)                                       # 23:47 · deja el móvil
 for k,c in enumerate([F[2][0],tLunes,tEsta]): add(c+.05,ruido(.2,4)*.4,.7); add(c+.1,pop(700-k*120),.6)   # hoja de calendario
 add(tEsta+.2,buzz(220,1.2),.5)                                                              # la mosca

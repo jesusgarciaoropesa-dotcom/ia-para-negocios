@@ -1,6 +1,6 @@
 {
  "slug": "cliente-lo-voy-dejando",
- "_nota": "Reel animado (18-12-2026), idea de Jesús: la vista DEL CLIENTE. Se acuerda tarde, no tiene el número, no escribe a esas horas, lo va dejando y no va. Pensado para COMPARTIR: «mándaselo a tu peluquero». A cortes, ~18 s, voz a velocidad normal. Palabra CITA solo al final. Sin precios. 18-12 tarde: Jesús pide no mezclar negocios: solo peluquería (fuera Carla y el fisio).",
+ "_nota": "Reel animado (18-12-2026), idea de Jesús: la vista DEL CLIENTE. Se acuerda tarde, no tiene el número, no escribe a esas horas, lo va dejando y no va. Pensado para COMPARTIR: «mándaselo a tu peluquero». A cortes, ~18 s, voz a velocidad normal. Palabra CITA solo al final. Sin precios. 18-12 tarde: Jesús pide no mezclar negocios: solo peluquería (fuera Carla y el fisio). 18-12 18:05: Jesús: enfocarlo a la dejadez (cuando te acuerdas no son horas), no a no tener el número.",
  "palabra": "CITA",
  "musica": "suave",
  "reparto": {
@@ -18,9 +18,9 @@
   },
   {
    "quien": "narrador",
-   "voz": "Pero no tienes su número… y a estas horas no vas a escribir.",
+   "voz": "Pero es casi medianoche… y a estas horas no vas a escribir.",
    "clave": "horas",
-   "ruta": "reels/a4fad8c165adb140.wav"
+   "ruta": "reels/2873c1ca4099fb3e.wav"
   },
   {
    "quien": "narrador",
