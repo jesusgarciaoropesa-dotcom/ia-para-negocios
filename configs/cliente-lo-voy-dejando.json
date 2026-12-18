@@ -1,0 +1,44 @@
+{
+ "slug": "cliente-lo-voy-dejando",
+ "_nota": "Reel animado (18-12-2026), idea de Jesús: la vista DEL CLIENTE. Se acuerda tarde, no tiene el número, no escribe a esas horas, lo va dejando y no va. Pensado para COMPARTIR: «mándaselo a tu peluquero o a tu fisio». A cortes, ~18 s, voz a velocidad normal. Palabra CITA solo al final. Sin precios.",
+ "palabra": "CITA",
+ "musica": "suave",
+ "reparto": {
+  "narrador": {
+   "voz": "Achird",
+   "estilo": "Lee este texto en español de España (acento castellano peninsular), como un amigo que te cuenta algo que nos pasa a todos: cercano, con un punto de humor y complicidad, ritmo ágil, sin sonar a anuncio."
+  }
+ },
+ "escenas": [
+  {
+   "quien": "narrador",
+   "voz": "¿Te pasa? Te miras al espejo y piensas: tengo que cortarme el pelo.",
+   "clave": "pelo.",
+   "ruta": "reels/d6fdd7b3c098642c.wav"
+  },
+  {
+   "quien": "narrador",
+   "voz": "Pero no tienes su número… y a estas horas no vas a escribir.",
+   "clave": "horas",
+   "ruta": "reels/a4fad8c165adb140.wav"
+  },
+  {
+   "quien": "narrador",
+   "voz": "Mañana. El lunes. Esta semana… y al final, no vas.",
+   "clave": "vas.",
+   "ruta": "reels/26c2f1212ffad052.wav"
+  },
+  {
+   "quien": "narrador",
+   "voz": "Si te contestara al momento, a cualquier hora, ya tendrías cita.",
+   "clave": "cita.",
+   "ruta": "reels/c18a0e7054dc267e.wav"
+  },
+  {
+   "quien": "narrador",
+   "voz": "Mándaselo a tu peluquero o a tu fisio. Y si el negocio es tuyo, comenta CITA.",
+   "clave": "CITA.",
+   "ruta": "reels/0dda20f4910823a4.wav"
+  }
+ ]
+}

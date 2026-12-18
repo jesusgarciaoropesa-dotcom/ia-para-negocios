@@ -1,0 +1,88 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:I;src:url(file:///home/claude/ia-para-negocios/herramientas/redes/fuentes/inter-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:I;src:url(file:///home/claude/ia-para-negocios/herramientas/redes/fuentes/inter-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:I;src:url(file:///home/claude/ia-para-negocios/herramientas/redes/fuentes/inter-latin-400-normal.woff2);font-weight:400}
+/* «Lo voy dejando» (18-12-2026), idea de Jesús: la vista DEL CLIENTE, pensado para compartir con tu peluquero o tu fisio.
+   A CORTES (un plano cada ~2 s). Personajes: Dani (cliente), Carla (la del fisio), Sonia (la peluquera). CITA solo al final. Sin precios. */
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;overflow:hidden;font-family:I,sans-serif;color:#fff;position:relative;background:#e9eef5}
+.capa{position:absolute;inset:0;z-index:1;display:none;transform-origin:540px 960px}
+.capa svg{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#sombra{position:absolute;left:0;right:0;top:0;height:640px;background:linear-gradient(rgba(14,20,34,.55),rgba(14,20,34,0));z-index:2}
+#cap{position:absolute;z-index:6;top:256px;left:60px;right:60px;text-align:center;font-weight:800;font-size:72px;line-height:1.12;text-shadow:0 4px 18px rgba(0,0,0,.5)}
+#cap span{display:inline-block;margin:0 9px}
+#cap .k{background:#ffd23f;color:#1f1f1f;padding:0 12px;border-radius:12px;text-shadow:none}
+#gancho{position:absolute;z-index:7;top:60px;left:0;right:0;text-align:center;font-weight:900;font-size:96px;line-height:1.05;color:#fff;text-shadow:0 6px 24px rgba(0,0,0,.55)}
+#gancho i{font-style:normal;background:#ffd23f;color:#1f1f1f;padding:0 18px;border-radius:16px}
+#flash{position:absolute;inset:0;z-index:5;background:#fff;opacity:0;pointer-events:none}
+.etq{position:absolute;z-index:3;left:40px;font-weight:800;font-size:46px;padding:8px 26px;border-radius:22px;color:#fff;display:none}
+#etq1{top:1090px;background:#3d5a80}#etq2{top:1836px;background:#5f8a4a}
+.tel{position:absolute;z-index:4;left:190px;top:480px;width:700px;height:1300px;border-radius:80px;background:#0b0b14;border:16px solid #2b2b3d;box-shadow:0 40px 120px rgba(0,0,0,.5);overflow:hidden;display:none;color:#1f1f1f}
+.tel .scr{position:absolute;inset:0;background:#fff}
+.barra{display:flex;justify-content:space-between;padding:26px 50px 0;font-size:34px;font-weight:800;color:#111}
+#agenda .tit{font-size:64px;font-weight:800;padding:40px 44px 20px}
+#agenda .bus{margin:0 40px 10px;background:#efeff4;border-radius:24px;padding:22px 28px;font-size:44px;color:#111;display:flex;gap:18px;align-items:center}
+#agenda .bus span{color:#3b82f6}
+#agenda .fila{display:flex;align-items:center;gap:24px;padding:24px 44px;border-bottom:2px solid #eee;font-size:40px;font-weight:600}
+#agenda .fila i{width:80px;height:80px;border-radius:50%;flex:none}
+#nada{text-align:center;margin-top:110px;opacity:0}
+#nada .x{width:150px;height:150px;border-radius:50%;background:#fde3e6;color:#d6283f;font-size:96px;font-weight:900;margin:0 auto 26px;display:flex;align-items:center;justify-content:center}
+#nada b{display:block;font-size:56px;color:#d6283f}#nada small{display:block;font-size:36px;color:#777;margin-top:14px;font-weight:600}
+#wa .scr{background:#efe7dd}
+#wa .msgs{padding:30px 28px;display:flex;flex-direction:column;gap:22px}
+.bu{max-width:540px;padding:22px 26px 16px;border-radius:30px;font-size:40px;line-height:1.25;box-shadow:0 3px 6px rgba(0,0,0,.08);opacity:0}
+.bu small{display:block;text-align:right;font-size:24px;color:#777;margin-top:6px}
+.yo{align-self:flex-end;background:#d7f8c4;border-top-right-radius:8px}.el{align-self:flex-start;background:#fff;border-top-left-radius:8px}
+#escr{align-self:flex-start;background:#fff;border-radius:30px;padding:24px 30px;display:flex;gap:12px;opacity:0}#escr i{width:18px;height:18px;border-radius:50%;background:#999}
+#okCita{align-self:center;background:#1f8a4c;color:#fff;font-weight:800;font-size:40px;padding:18px 36px;border-radius:40px;opacity:0;margin-top:10px}
+#hora{position:absolute;z-index:6;left:0;right:0;margin:auto;top:420px;width:fit-content;background:#1b2340;color:#ffd23f;font-weight:900;font-size:64px;padding:4px 30px;border-radius:24px;border:5px solid #ffd23f;opacity:0}
+#cal{position:absolute;z-index:4;left:690px;top:990px;width:330px;height:360px;display:none}
+#cal .an{position:absolute;inset:0;background:#fff;border-radius:26px;box-shadow:0 20px 50px rgba(0,0,0,.3);overflow:hidden}
+#cal .an:before{content:"";position:absolute;left:0;right:0;top:0;height:90px;background:#d6283f}
+#cal .an b{position:absolute;left:10px;right:10px;top:140px;text-align:center;color:#1b2340;font-size:66px;font-weight:900;line-height:1.05}
+#cal .an small{position:absolute;left:0;right:0;top:20px;text-align:center;color:#fff;font-size:40px;font-weight:800}
+#tarjeta{position:absolute;z-index:7;left:50px;right:50px;top:90px;background:#fff;color:#1b2340;border-radius:44px;padding:34px 36px 30px;box-shadow:0 24px 70px rgba(0,0,0,.35);opacity:0;text-align:center}
+#tarjeta h3{font-size:68px;font-weight:900;line-height:1.08}#tarjeta h3 i{font-style:normal;background:#ffd23f;padding:0 14px;border-radius:14px}
+#tarjeta p{font-size:42px;font-weight:600;color:#555;margin-top:10px}
+#tarjeta .cont{display:flex;justify-content:center;gap:90px;margin-top:26px}
+#tarjeta .cont>div{position:relative;font-size:34px;font-weight:800;color:#333}
+#tarjeta .cont .av{width:124px;height:124px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:62px}
+#tarjeta .cont em{position:absolute;right:-10px;top:-8px;width:58px;height:58px;border-radius:50%;background:#1f8a4c;color:#fff;font-style:normal;font-size:38px;font-weight:900;display:flex;align-items:center;justify-content:center;opacity:0}
+#avion{position:absolute;z-index:8;width:110px;height:110px;opacity:0;left:0;top:0}
+#cta{position:absolute;z-index:8;left:30px;right:30px;bottom:95px;border-radius:40px;background:rgba(20,26,44,.95);color:#fff;text-align:center;padding:18px 30px 26px;box-shadow:0 14px 50px rgba(0,0,0,.4);opacity:0}
+#cta .l0{font-size:42px;font-weight:800;color:#ffd23f}
+#cta .l1{font-size:76px;font-weight:800;white-space:nowrap}#cta .l1 i{font-style:normal;background:#ffd23f;color:#1a1208;padding:0 20px;border-radius:18px;margin-left:14px;display:inline-block;box-shadow:0 0 0 6px rgba(255,210,63,.35)}
+#cta .l2{font-size:36px;font-weight:600;margin-top:8px;white-space:nowrap;opacity:.9}
+#cta .caja{margin:16px auto 0;width:760px;background:#fff;border-radius:50px;padding:12px 26px;display:flex;align-items:center;gap:20px;color:#111;font-size:38px;text-align:left}
+#cta .av{width:52px;height:52px;border-radius:50%;overflow:hidden;flex:none;line-height:0}
+#marca{position:absolute;z-index:9;bottom:40px;right:60px;font-weight:600;font-size:34px;opacity:.85;text-shadow:0 3px 12px rgba(0,0,0,.7)}
+</style></head><body>
+<script src="frases.js"></script><script src="palabras.js"></script>
+<div class="capa" id="cBano"></div>
+<div class="capa" id="cNoche"></div>
+<div class="capa" id="cSplit"></div>
+<div class="capa" id="cPelu"></div>
+<div class="capa" id="cFondo"></div>
+<div id="sombra"></div>
+<div class="etq" id="etq1">✂️ Peluquería</div><div class="etq" id="etq2">🩺 Fisio</div>
+<div id="cal"><div class="an"><small id="calD">Calendario</small><b id="calT">Mañana</b></div></div>
+<div class="tel" id="agenda"><div class="scr"><div class="barra"><span>23:46</span><span>🔋</span></div><div class="tit">Contactos</div>
+ <div class="bus">🔍 <b id="busT"></b><span id="busC">|</span></div>
+ <div id="filasA"><div class="fila"><i style="background:#7fa3d6"></i>Papá</div><div class="fila"><i style="background:#e0a84f"></i>Pablo curro</div><div class="fila"><i style="background:#8bb174"></i>Pizzería Roma</div><div class="fila"><i style="background:#e8799f"></i>Paula</div></div>
+ <div id="nada"><div class="x">?</div><b>Ningún resultado</b><small>¿Cómo se llamaba la pelu…?</small></div></div></div>
+<div class="tel" id="wa"><div class="scr"><div style="background:#1f7a5a;color:#fff;padding:0 0 24px"><div class="barra" style="color:#fff"><span>23:47</span><span>🔋</span></div>
+ <div style="display:flex;align-items:center;gap:22px;padding:20px 30px 0"><i style="width:90px;height:90px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:50px">✂️</i><div><b style="display:block;font-size:42px">Peluquería Sonia</b><small style="font-size:30px;opacity:.85">en línea</small></div></div></div>
+ <div class="msgs"><div class="bu yo" id="m1"><span id="m1t"></span><small>23:47</small></div><div id="escr"><i></i><i></i><i></i></div>
+  <div class="bu el" id="m2">¡Hola Dani! 😊 Tengo hueco el <b>martes a las 18:00</b>. ¿Te lo guardo?<small>23:47</small></div>
+  <div class="bu yo" id="m3">¡Sí! 👍<small>23:47</small></div><div id="okCita">✓ Cita guardada · martes 18:00</div></div></div></div>
+<div id="hora">23:47</div>
+<div id="cap"></div>
+<div id="tarjeta"><h3>Mándaselo a tu <i>peluquero</i></h3><p>(o a tu fisio, o a tu dentista…)</p>
+ <div class="cont"><div><div class="av" style="background:#fde7ee">✂️</div>Mi pelu<em id="ok1">✓</em></div><div><div class="av" style="background:#e3f6ea">🩺</div>Mi fisio<em id="ok2">✓</em></div></div></div>
+<svg id="avion" viewBox="0 0 100 100"><path d="M8 48 L92 10 L66 90 L48 58z" fill="#3b82f6"/><path d="M48 58 L92 10 L40 52z" fill="#1d4ed8"/></svg>
+<div id="gancho">¿Te pasa con<br><i>tu peluquero?</i></div>
+<div id="cta"><div class="l0">¿El negocio es tuyo?</div><div class="l1">Comenta<i id="yoT">CITA</i></div><div class="l2">y te mando la demo para probarla en tu móvil</div>
+ <div class="caja"><div class="av"><svg viewBox="0 0 52 52" width="52" height="52"><circle cx="26" cy="26" r="26" fill="#dbdbdb"/><circle cx="26" cy="20" r="9" fill="#fff"/><path d="M9 44 q3 -14 17 -14 q14 0 17 14 a26 26 0 0 1 -34 0z" fill="#fff"/></svg></div><span id="teclea"></span><b style="margin-left:auto;color:#3b82f6;font-size:34px">Publicar</b></div></div>
+<div id="flash"></div>
+<div id="marca">iando.xyz</div>
+<script src="logica.js"></script></body></html>
