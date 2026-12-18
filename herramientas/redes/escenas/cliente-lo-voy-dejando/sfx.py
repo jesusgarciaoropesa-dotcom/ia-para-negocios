@@ -16,25 +16,23 @@ def tic(): n=int(SR*.04); return rng.standard_normal(n)*np.exp(-np.arange(n)/200
 def tijera(): n=int(SR*.09); t=np.arange(n)/SR; return (ruido(.09,3)*np.exp(-t*60)*.5+np.sin(2*np.pi*3200*t)*np.exp(-t*70)*.2)
 def papel(): return whoosh(.45)*.8
 def buzz(f=110,d=.25): n=int(SR*d); t=np.arange(n)/SR; return np.sin(2*np.pi*f*t)*(np.sin(2*np.pi*30*t)>0)*.12
-tTengo=TW("tengo"); tPelu=TW("peluquero",F[1][0]); tHoras=TW("horas",F[1][0]); tPero2=TW("pero",F[2][0]); tLunes=TW("lunes"); tPasan=TW("pasan"); tFinal=TW("final"); tVas=TW("vas",F[2][0]); tCual=TW("cualquier")
-CORTES=[tTengo-.05,F[1][0]-.02,tPelu+.25,F[2][0]-.02,tPero2-.08,tLunes-.08,tPasan-.08,tFinal-.3,F[3][0]-.02,tCual-.05,F[4][0]-.02]
+fr=lambda i: F[i][0]-.02
+tUy=TW("uy",F[2][0]); tMejor=TW("mejor",F[2][0]); tHecho=TW("hecho")
+CORTES=[fr(1),fr(2),fr(3),fr(4),fr(5),fr(6),fr(7),fr(8),tHecho+.05,fr(10)]
 for c in CORTES: add(c-.12,whoosh(.25),.8)
 for i in range(3): add(.2+i*.5,ruido(.18,6)*.25,.6)                                        # se rasca el pelo
-add(tTengo+.15,pop(1300)); [add(tTengo+.4+i*.2,tijera(),.8) for i in range(4)]            # bocadillo con tijeras
-tr2=tPelu+.25-F[1][0]; tB=max(.9,tr2*.55)
-for i in range(10): add(F[1][0]+.2+i*.08,tic(),.6)                                         # empieza a escribir
-add(F[1][0]+tB-.35,golpe(70),.5); add(F[1][0]+tB-.3,ding(990),.5)                          # salta la hora
-for i in range(10): add(F[1][0]+tB+.25+i*.05,tic(),.4)                                      # lo borra
-add(tHoras-.1,golpe(60),.6)                                                                 # suelta el móvil
-add(F[2][0]+.15,pop(1100),.6)                                                               # «Mañana la llamo»
-for k,c in enumerate([F[2][0],tPero2,tLunes,tPasan]): add(c+.05,ruido(.2,4)*.4,.7); add(c+.1,pop(700-k*100),.5)   # hoja de calendario
-add(tPasan+.2,buzz(220,1.2),.5)                                                             # la mosca
-add(tFinal-.2,whoosh(.9),.4); add(tVas,golpe(110),.9)                                       # bola de paja · NO VAS
-du=(tCual-.05)-(F[3][0]-.02)
-for k,x in enumerate([.14,.36,.58,.8]): add(F[3][0]-.02+x*du,pop(1200+k*150),.8)                   # toca Corte, Mar 22, 18:00, Reservar
-add(tCual,ding(1320),.8); add(tCual+.5,ding(1760),.4)                                       # ¡Cita confirmada!
-for i in range(10): add(F[4][0]+.1+i*.25,tijera(),.6)                                      # corte de pelo
-add(F[4][0]+.6,papel()); add(F[4][0]+1.05,ding(1568),.5)                                   # avión de papel
+add(fr(1)+.15,pop(1300)); [add(fr(1)+.4+i*.2,tijera(),.6) for i in range(4)]              # bocadillo con tijeras
+for i in range(10): add(fr(2)+.2+i*.08,tic(),.6)                                           # escribe
+add(tUy-.05,golpe(70),.5); add(tUy,ding(990),.5)                                            # salta la hora
+for i in range(10): add(tMejor+.1+i*.05,tic(),.4)                                           # lo borra
+add(fr(3)+.25,golpe(60),.6)                                                                 # suelta el móvil
+for k,c in enumerate([fr(4),fr(5),fr(6)]): add(c+.05,ruido(.2,4)*.4,.7); add(c+.1,pop(700-k*100),.5)   # hoja de calendario
+add(fr(6)+.2,buzz(220,1.2),.5)                                                              # la mosca
+add(fr(7)-.1,whoosh(.9),.4); add(F[7][1]-.2,golpe(110),.9)                                  # bola de paja · NO VAS
+for k,x in enumerate([TW("corte"),TW("martes"),TW("seis"),tHecho]): add(x-.05,pop(1200+k*150),.8)   # toca en la web
+add(tHecho+.05,ding(1320),.8); add(tHecho+.55,ding(1760),.4)                                # ¡Cita confirmada!
+for i in range(12): add(fr(10)+.1+i*.25,tijera(),.6)                                       # corte de pelo
+add(fr(11)+.6,papel()); add(fr(11)+1.05,ding(1568),.5)                                     # avión de papel
 add(TW("comenta")-.03,golpe(140),.5)
 out=out/max(1,np.abs(out).max()*1.05)
 with wave.open('sfx.wav','wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((out*32767*.6).astype('<i2').tobytes())

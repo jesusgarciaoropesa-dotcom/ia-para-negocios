@@ -1,5 +1,9 @@
 // «Lo voy dejando» (18-12-2026). Idea de Jesús: la vista DEL CLIENTE, solo peluquería. A CORTES: un plano nuevo cada ~2 s.
 // v5 (18:25, guion aprobado por Jesús): la solución es la CITA ONLINE.
+// v6 (18:57): con VOCES de los personajes. Dani (Puck) y Sonia (Aoede) dicen sus frases y mueven la boca; el narrador solo abre, enlaza y cierra.
+//  Frases: 0 narr gancho · 1 Dani «Uf… tengo que cortarme el pelo» · 2 Dani escribe/«Uy, las doce menos cuarto… mejor no» · 3 Dani «mañana la llamo»
+//  4 Dani «¡Se me olvidó!» · 5 Dani «la semana que viene» · 6 narr «Y pasan dos semanas» · 7 Sonia «¿Y Dani?…» · 8 narr «Si tu peluquero tuviera cita online…»
+//  9 Dani «Corte… martes… a las seis. ¡Hecho!» · 10 Sonia «¿Ves? Si era facilísimo» · 11 narr CTA
 //  S0 espejo, despeinado (gancho «¿Cuántas veces has dicho «mañana pido cita»?») · S1 bocadillo con tijeras
 //  S2 «¿quién le manda un WhatsApp a su peluquero a estas horas?»: empieza a escribir, salta 23:47 y lo borra · S3 sofá: suelta el móvil
 //  S4-S7 en casa, el calendario con contexto: Hoy «Mañana la llamo» / Mañana «¡Se me olvidó!» / Lunes «Tampoco» / 2 semanas «Sin cita»; el pelo crece
@@ -20,7 +24,8 @@ function caption(t){let k=-1;for(let i=0;i<TROZOS.length;i++)if(t>=TROZOS[i][0][
  if(k<0||(t>fin&&(k===TROZOS.length-1||t<TROZOS[k+1][0][0]))){$("cap").innerHTML="";return}
  const tr=TROZOS[k];const key=F[tr[0][2]][3]||"";const norm=x=>x.replace(/[.,…?¿:¡!]/g,"").toLowerCase();
  if(!tr.some(w=>t>=w[0]+.05)){$("cap").innerHTML="";return}
- $("cap").innerHTML=`<div style="display:inline-block;background:rgba(14,20,34,.62);border-radius:30px;padding:14px 16px">`+tr.filter(w=>t>=w[0]).map(w=>{
+ const quien=F[tr[0][2]][4], nom={dani:["Dani","#7fb2ff"],sonia:["Sonia","#ff9b8f"]}[quien];
+ $("cap").innerHTML=`<div style="display:inline-block;background:rgba(14,20,34,.62);border-radius:30px;padding:14px 16px">`+(nom?`<span style="color:${nom[1]};font-size:52px;margin-right:4px">${nom[0]}:</span>`:"")+tr.filter(w=>t>=w[0]).map(w=>{
   const isk=key&&norm(w[1])===norm(key);const a=Math.min(1,(t-w[0])/.12);
   return `<span class="${isk?"k":""}" style="opacity:${a};transform:translateY(${(1-a)*10}px) scale(${isk?1+.12*Math.max(0,1-(t-w[0])*3):1})">${w[1]}</span>`}).join("")+'</div>';}
 
@@ -150,21 +155,26 @@ const SALON_VACIO=salon(false), SALON_DANI=salon(true);
 $("cPelu").innerHTML=SALON_VACIO;
 
 // ---------- planos ----------
-const tTengo=TW("tengo"), tEstas=TW("estas",F[1][0]), tPero2=TW("pero",F[2][0]), tLunes=TW("lunes"), tPasan=TW("pasan"), tFinal=TW("final"),
- tVas=TW("vas",F[2][0]), tCual=TW("cualquier"), tC=TW("si",F[4][0])-.05, tHoras=TW("horas",F[1][0]), tPelu=TW("peluquero",F[1][0]);
-const CORTES=[0,tTengo-.05,F[1][0]-.02,tPelu+.25,F[2][0]-.02,tPero2-.08,tLunes-.08,tPasan-.08,tFinal-.3,F[3][0]-.02,tCual-.05,F[4][0]-.02];
-const PUNCH=[TW("pelo"),TW("medianoche"),TW("whatsapp"),tHoras,TW("llamo"),TW("olvida"),tLunes,TW("semanas"),tVas,TW("online"),TW("minuto"),TW("mándaselo"),TW("cita",F[4][0])];
+const fr=i=>F[i][0]-.02;
+const tUy=TW("uy",F[2][0]), tMejor=TW("mejor",F[2][0]), tHecho=TW("hecho"), tC=TW("si",F[11][0])-.05;
+const TAP=[TW("corte"),TW("martes"),TW("seis"),tHecho];
+//         0 baño · 1 baño+bocadillo · 2 WhatsApp · 3 sofá · 4 «¡Se me olvidó!» · 5 «la semana que viene» · 6 +2 semanas · 7 silla vacía · 8 web · 9 ¡cita! · 10 corte
+const CORTES=[0,fr(1),fr(2),fr(3),fr(4),fr(5),fr(6),fr(7),fr(8),tHecho+.05,fr(10)];
+const PUNCH=[TW("pelo"),tUy,TW("llamo"),TW("olvidó"),TW("semana",F[5][0]),TW("semanas",F[6][0]),TW("dani"),TW("online"),tHecho,TW("facilísimo"),TW("mándaselo"),TW("cita",F[11][0])];
 const planoDe=t=>{let i=0;while(i<CORTES.length-1&&t>=CORTES[i+1])i++;return i};
 let salonCon=null;
+// boca que habla: abre y cierra mientras dice su frase
+const habla=(t,quien)=>F.some(f=>f[4]===quien&&t>=f[0]&&t<=f[1]-.05);
+function boca(id,t,quien,reposo){at(id+"boca","d",habla(t,quien)?(Math.sin(t*23)>-.1?BOCA_O:BOCA_NORMAL):reposo)}
 function pon(id,show){$(id).style.display=show?"block":"none"}
 function dedoEn(id,q,pulsa){const r=$(id).getBoundingClientRect(),d=$("dedo");d.style.opacity=1;d.style.left=(r.left+r.width/2-50)+"px";d.style.top=(r.top+r.height/2-50+(1-q)*160)+"px";d.style.transform=pulsa?"scale(.8)":"scale(1)"}
 window.render=function(t){
- const S=planoDe(t),t0=CORTES[S],t1=CORTES[S+1]||t0+4,u=cl((t-t0)/(t1-t0)),a=t-t0;
- caption(t);if(t>F[4][0]-.05)$("cap").innerHTML="";$("cap").style.top=S===0?"370px":"256px";
- const quiere=S===11;if(salonCon!==quiere&&(S===8||S===11)){$("cPelu").innerHTML=quiere?SALON_DANI:SALON_VACIO;salonCon=quiere}
- const capa={0:"cBano",1:"cBano",2:"cFondo",3:"cNoche",4:"cSplit",5:"cSplit",6:"cSplit",7:"cSplit",8:"cPelu",9:"cFondo",10:"cFondo",11:"cPelu"}[S];
+ const S=planoDe(t),t0=CORTES[S],t1=CORTES[S+1]||t0+4,u=cl((t-t0)/(t1-t0)),a=t-t0;const F11=fr(11);
+ caption(t);if(S===0||t>F11-.03)$("cap").innerHTML="";$("cap").style.top=S===0?"370px":"256px";
+ const quiere=S===10;if(salonCon!==quiere&&(S===7||S===10)){$("cPelu").innerHTML=quiere?SALON_DANI:SALON_VACIO;salonCon=quiere}
+ const capa={0:"cBano",1:"cBano",2:"cFondo",3:"cNoche",4:"cSplit",5:"cSplit",6:"cSplit",7:"cPelu",8:"cFondo",9:"cFondo",10:"cPelu"}[S];
  ["cBano","cNoche","cSplit","cPelu","cFondo"].forEach(id=>pon(id,id===capa));
- pon("agenda",false);pon("ig",false);pon("wa",S===2);pon("web",S===9||S===10);pon("cal",S>=4&&S<=7);
+ pon("agenda",false);pon("ig",false);pon("wa",S===2);pon("web",S===8||S===9);pon("cal",S>=4&&S<=6);
  let pz=1;PUNCH.forEach(p=>{if(p&&t>p-.05&&t<p+.6)pz+=.12*Math.exp(-(t-p)*5)*cl((t-p+.05)/.05)});
  const zoomBase={1:1.12}[S]||1;
  $(capa).style.transform=`scale(${pz*(zoomBase+.05*u)})`;
@@ -177,7 +187,7 @@ window.render=function(t){
   const ras=Math.sin(t*16);at("bDbdma","transform",`translate(${ras*10} ${Math.abs(ras)*-6})`);
   setPelo("bD",.4,1,t);setPelo("re",.4,1,t);
   at("bDcab","transform",`translate(0 ${Math.sin(t*2.4)*3}) rotate(${Math.sin(t*1.7)*3} 0 60)`);
-  at("bDboca","d",S===0?BOCA_O:BOCA_MAL);at("bDceja","d",S===0?CEJA_NORMAL:CEJA_MAL);
+  boca("bD",t,"dani",S===0?BOCA_O:BOCA_MAL);at("bDceja","d",S===0?CEJA_NORMAL:CEJA_MAL);
   at("reboca","d",BOCA_O);
   const b=S===1?sal(a/.35):0;at("bBur","opacity",cl(b*2));at("bBur","transform",`translate(330 560) scale(${Math.max(0,b)})`);
   const ab=S===1?Math.abs(Math.sin(a*10))*26:0;at("bH1","d",`M-50 0 L60 ${-ab}`);at("bH2","d",`M-50 0 L60 ${ab}`);
@@ -186,62 +196,62 @@ window.render=function(t){
  if(S===2){
   ["m1","m2","m3","okCita","escr"].forEach(id=>$(id).style.display="none");
   $("wa").style.transform=`scale(${pz}) translateY(${(1-ease(a/.25))*300}px)`;
-  const txt="Hola, ¿tenéis hueco p";const tr=t1-t0, tBorra=Math.max(.9,tr*.55);
+  const txt="Hola, ¿tenéis hueco p";const tBorra=Math.max(.9,tMejor-t0);
   const n=a<tBorra?Math.min(txt.length,Math.floor(Math.max(0,a-.2)/.04)):Math.max(0,txt.length-Math.floor((a-tBorra-.25)/.025));
   $("waInT").textContent=txt.slice(0,Math.min(txt.length,n));$("waCur").style.opacity=Math.floor(t*3)%2;
-  const r=a>tBorra-.35?sal((a-tBorra+.35)/.3):0;$("reloj").style.opacity=cl(r*2);$("reloj").style.transform=`scale(${Math.max(0,r)*(1+.06*Math.sin(t*12))}) rotate(${Math.sin(t*30)*2*(a<tBorra+.3)}deg)`;
+  const tR=tUy-t0-.05;const r=a>tR?sal((a-tR)/.3):0;$("reloj").style.opacity=cl(r*2);$("reloj").style.transform=`scale(${Math.max(0,r)*(1+.06*Math.sin(t*12))}) rotate(${Math.sin(t*30)*2*(a<tR+.4)}deg)`;
  }
  if(S!==2)$("reloj").style.opacity=0;
  if(S!==2){$("waInT").textContent="";}
  // ===== S3: 23:47 en el sofá =====
  if(S===3){
-  const suelta=t>tHoras-.1;setPelo("nD",.4,.6,t);setPelo("nE",.4,.6,t);
+  const suelta=a>.25;setPelo("nD",.4,.6,t);setPelo("nE",.4,.6,t);
   $("nCon").style.display=suelta?"none":"block";$("nSin").style.display=suelta?"block":"none";
   at("nTelSofa","opacity",suelta?1:0);at("nLuz","opacity",suelta?0:.22+.05*Math.sin(t*8));
   at("nReloj","opacity",.75+.25*(Math.floor(t*2)%2));
   at("nDboca","d",BOCA_NORMAL);at("nDceja","d",CEJA_MAL);at("nDcab","transform",`rotate(${-6+Math.sin(t*2)*2} 0 60)`);
-  at("nEboca","d",BOCA_MAL);at("nEcab","transform",`translate(0 ${Math.sin(t*2.4)*3}) rotate(8 0 60)`);
-  const uf=suelta?sal((t-tHoras+.1)/.35):0;at("nUf","opacity",cl(uf*2));at("nUf","transform",`translate(800 840) scale(${Math.max(0,uf)})`);
+  boca("nE",t,"dani",BOCA_MAL);at("nEcab","transform",`translate(0 ${Math.sin(t*2.4)*3}) rotate(8 0 60)`);
+  const uf=0;at("nUf","opacity",cl(uf*2));at("nUf","transform",`translate(800 840) scale(${Math.max(0,uf)})`);
  }
  // ===== S4-S7: en casa, el calendario con contexto; el pelo crece y se despeina =====
- if(S>=4&&S<=7){const k=S-3;
+ if(S>=4&&S<=6){const k=S-2;
   const L=.4+.2*(k-1)+.2*ease(a/.35), D=.45+.18*k;setPelo("sD",Math.min(1.05,L),Math.min(1,D),t);
-  at("sDboca","d",k===1?BOCA_FELIZ:BOCA_MAL);at("sDceja","d",k===1?CEJA_NORMAL:CEJA_MAL);at("sDcab","transform",`translate(0 ${Math.sin(t*2.4)*3}) rotate(${k===4?Math.sin(t*3)*4:0} 0 60)`);
+  boca("sD",t,"dani",BOCA_MAL);at("sDceja","d",k===1?CEJA_NORMAL:CEJA_MAL);at("sDcab","transform",`translate(0 ${Math.sin(t*2.4)*3}) rotate(${k===4?Math.sin(t*3)*4:0} 0 60)`);
   at("sDbi","transform",k===4?`rotate(${Math.sin(t*9)*10} -78 186)`:"");
   const bu=k===1?sal((a-.15)/.35):0;at("spBur","opacity",cl(bu*2));at("spBur","transform",`translate(420 590) scale(${Math.max(0,bu)})`);
   at("spMosca","opacity",k===4?1:0);at("spMosca","transform",`translate(${560+Math.sin(t*5)*70} ${640+Math.cos(t*7)*40})`);
-  $("calD").textContent=["","Hoy · 23:48","Mañana","Lunes","+2 semanas"][k];$("calT").textContent=["","Mañana la llamo 📞","¡Se me olvidó! 🤦","Tampoco 🙈","Sin cita 😩"][k];
+  $("calD").textContent=["","Hoy · 23:48","Mañana","Lunes","+2 semanas"][k];$("calT").textContent=["","Mañana la llamo 📞","¡Se me olvidó! 🤦","Otra vez no 🙈","Sin cita 😩"][k];
   const p=ease(a/.3);$("cal").style.transform=`rotate(${(1-p)*-80+3*Math.sin(t*2)}deg) scale(${pz})`;$("cal").style.transformOrigin="50% 0";
  }
- // ===== S8: la silla vacía =====
- if(S===8&&!salonCon){
+ // ===== S7: la silla vacía (Sonia: «¿Y Dani?») =====
+ if(S===7&&!salonCon){const tVas=F[7][1]-.2;
   at("pAguja","transform",`rotate(${t*200} 0 0)`);
-  at("pVboca","d",BOCA_MAL);at("pVcab","transform",`rotate(${-8+Math.sin(t*3)*4} 0 60)`);at("pVojos","transform","translate(8 -6)");
+  boca("pV",t,"sonia",BOCA_MAL);at("pVcab","transform",`rotate(${-8+Math.sin(t*3)*4} 0 60)`);at("pVojos","transform","translate(8 -6)");
   const bx=-140+1360*cl(a/1.9);at("pBola","transform",`translate(${bx} ${1560-Math.abs(Math.sin(a*6))*50}) rotate(${bx*.6})`);
   const s=sal((t-tVas+.05)/.3);at("pSello","opacity",t>tVas-.05?1:0);at("pSello","transform",`translate(400 960) scale(${t>tVas-.05?2-1*Math.max(0,s):0}) rotate(-10)`);
  }
  // ===== S9/S10: la web de la pelu: «Pide tu cita» → Corte → Mar 22 → 18:00 → Reservar → ¡Cita confirmada! (y Sonia durmiendo) =====
- if(S===9||S===10){
-  const b=S===9?a:99;const du=CORTES[10]-CORTES[9];const T=[.14,.36,.58,.8].map(x=>x*du);
-  if(S===9)$("web").style.transform=`scale(${pz}) translateY(${(1-ease(a/.25))*300}px)`;
+ if(S===8||S===9){
+  const b=S===8?a:99;const T=TAP.map(x=>x-t0-.05);
+  if(S===8)$("web").style.transform=`scale(${pz}) translateY(${(1-ease(a/.25))*300}px)`;
   [["w_corte",T[0]],["w_mar",T[1]],["w_18",T[2]]].forEach(([id,tt])=>$(id).classList.toggle("on",b>=tt+.08));
   $("w_res").style.opacity=b>=T[2]+.08?1:.45;$("w_res").style.transform=`scale(${b>=T[3]&&b<T[3]+.15?.94:1})`;
-  let k=T.findIndex(x=>b<x+.15);if(S===9&&k>=0){const ids=["w_corte","w_mar","w_18","w_res"],prev=k?T[k-1]+.15:.1;dedoEn(ids[k],ease((b-prev)/(T[k]-prev)),b>T[k]-.02&&b<T[k]+.12)}
-  const ok=S===10?sal(a/.35):0;$("w_ok").style.opacity=cl(ok*2);$("w_chk").style.transform=`scale(${Math.max(0,ok)})`;
+  let k=T.findIndex(x=>b<x+.15);if(S===8&&k>=0){const ids=["w_corte","w_mar","w_18","w_res"],prev=k?T[k-1]+.15:.1;dedoEn(ids[k],ease((b-prev)/(T[k]-prev)),b>T[k]-.02&&b<T[k]+.12)}
+  const ok=S===9?sal(a/.35):0;$("w_ok").style.opacity=cl(ok*2);$("w_chk").style.transform=`scale(${Math.max(0,ok)})`;
  }
- const dz=S===10?sal((a-.45)/.35):0;$("dormida").style.opacity=cl(dz*2);$("dormida").style.transform=`translateY(${(1-Math.max(0,Math.min(1,dz)))*60}px)`;
+ const dz=S===9?sal((a-.45)/.35):0;$("dormida").style.opacity=cl(dz*2);$("dormida").style.transform=`translateY(${(1-Math.max(0,Math.min(1,dz)))*60}px)`;
  // ===== S11: corte de pelo + «Mándaselo a tu peluquero» =====
- if(S===11&&salonCon){setPelo("pD",0,0,t);
-  at("pDboca","d",BOCA_FELIZ);at("pDcab","transform",`translate(0 ${Math.sin(t*2.4)*3})`);at("pSboca","d",BOCA_FELIZ);
+ if(S===10&&salonCon){setPelo("pD",0,0,t);
+  at("pDboca","d",BOCA_FELIZ);at("pDcab","transform",`translate(0 ${Math.sin(t*2.4)*3})`);boca("pS",t,"sonia",BOCA_FELIZ);
   const ab=Math.abs(Math.sin(a*14))*14;at("pSbih1","d",`M0 0 L-54 ${-ab}`);at("pSbih2","d",`M0 0 L-54 ${ab}`);
   at("pSbi","transform",`translate(${Math.sin(a*3)*10} ${Math.cos(a*3)*8})`);
   let h="";for(let i=0;i<10;i++){const d=(a*1.3+i*.17)%1.4;h+=`<path d="M${470+(i*23)%60-20} ${720+d*420} q8 ${6} 16 0" stroke="#5a3a22" stroke-width="5" fill="none" opacity="${1-d/1.4}"/>`}
   $("pPelos").innerHTML=h;
   at("pAguja","transform",`rotate(${t*200} 0 0)`);
  }
- const tj=S===11?sal(a/.4):0;$("tarjeta").style.opacity=cl(tj*2);$("tarjeta").style.transform=`translateY(${(1-ease(a/.4))*-120*(S===11)}px) scale(${S===11?Math.max(.01,tj):0})`;
+ const a2=t-F11,enT=S===10&&a2>=0;const tj=enT?sal(a2/.4):0;$("tarjeta").style.opacity=cl(tj*2);$("tarjeta").style.transform=`translateY(${(1-ease(a2/.4))*-120*enT}px) scale(${enT?Math.max(.01,tj):0})`;
  // avión de papel: de la tarjeta a «Mi peluquera»
- if(S===11){const P0=[540,500],P1=[540,370],P2=[540,370];const v1=cl((a-.6)/.45),v2=cl((a-1.25)/.45);
+ if(enT){const a=a2;const P0=[540,500],P1=[540,370],P2=[540,370];const v1=cl((a-.6)/.45),v2=cl((a-1.25)/.45);
   let x,y,o=0;if(a>.6&&a<1.05){x=P0[0]+(P1[0]-P0[0])*ease(v1);y=P0[1]+(P1[1]-P0[1])*ease(v1)-Math.sin(v1*Math.PI)*120;o=1}
   else if(false){x=P0[0]+(P2[0]-P0[0])*ease(v2);y=P0[1]+(P2[1]-P0[1])*ease(v2)-Math.sin(v2*Math.PI)*120;o=1}
   $("avion").style.opacity=o;if(o){$("avion").style.left=(x-55)+"px";$("avion").style.top=(y-55)+"px"}
