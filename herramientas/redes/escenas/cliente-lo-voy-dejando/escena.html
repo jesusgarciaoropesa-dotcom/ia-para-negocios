@@ -39,8 +39,8 @@ body{width:1080px;height:1920px;overflow:hidden;font-family:I,sans-serif;color:#
 #cal{position:absolute;z-index:4;left:690px;top:640px;width:330px;height:360px;display:none}
 #cal .an{position:absolute;inset:0;background:#fff;border-radius:26px;box-shadow:0 20px 50px rgba(0,0,0,.3);overflow:hidden}
 #cal .an:before{content:"";position:absolute;left:0;right:0;top:0;height:90px;background:#d6283f}
-#cal .an b{position:absolute;left:10px;right:10px;top:140px;text-align:center;color:#1b2340;font-size:66px;font-weight:900;line-height:1.05}
-#cal .an small{position:absolute;left:0;right:0;top:20px;text-align:center;color:#fff;font-size:40px;font-weight:800}
+#cal .an b{position:absolute;left:12px;right:12px;top:0;bottom:0;padding-top:96px;display:flex;align-items:center;justify-content:center;text-align:center;color:#1b2340;font-size:56px;font-weight:900;line-height:1.08}
+#cal .an small{position:absolute;left:0;right:0;top:20px;text-align:center;color:#fff;font-size:38px;font-weight:800;white-space:nowrap}
 #tarjeta{position:absolute;z-index:7;left:50px;right:50px;top:90px;background:#fff;color:#1b2340;border-radius:44px;padding:34px 36px 30px;box-shadow:0 24px 70px rgba(0,0,0,.35);opacity:0;text-align:center}
 #tarjeta h3{font-size:68px;font-weight:900;line-height:1.08}#tarjeta h3 i{font-style:normal;background:#ffd23f;padding:0 14px;border-radius:14px}
 #tarjeta p{font-size:42px;font-weight:600;color:#555;margin-top:10px}
@@ -49,6 +49,10 @@ body{width:1080px;height:1920px;overflow:hidden;font-family:I,sans-serif;color:#
 #tarjeta .cont .av{width:124px;height:124px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:62px}
 #tarjeta .cont em{position:absolute;right:-10px;top:-8px;width:58px;height:58px;border-radius:50%;background:#1f8a4c;color:#fff;font-style:normal;font-size:38px;font-weight:900;display:flex;align-items:center;justify-content:center;opacity:0}
 .dedo{position:absolute;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.6);border:7px solid rgba(255,255,255,.95);box-shadow:0 0 0 4px rgba(0,0,0,.25);opacity:0;z-index:8}
+#web .wsec{padding:34px 40px 12px;font-size:32px;font-weight:800;color:#444}
+#web .wfila{display:flex;gap:16px;padding:0 40px}
+#web .wfila i{flex:1;font-style:normal;text-align:center;font-size:36px;font-weight:700;padding:22px 0;border-radius:22px;background:#fff;border:3px solid #e2dad2;color:#333}
+#web .wfila i.on{background:#c0392b;border-color:#c0392b;color:#fff}
 #avion{position:absolute;z-index:8;width:110px;height:110px;opacity:0;left:0;top:0}
 #cta{position:absolute;z-index:8;left:30px;right:30px;bottom:95px;border-radius:40px;background:rgba(20,26,44,.95);color:#fff;text-align:center;padding:18px 30px 26px;box-shadow:0 14px 50px rgba(0,0,0,.4);opacity:0}
 #cta .l0{font-size:42px;font-weight:800;color:#ffd23f}
@@ -83,6 +87,19 @@ body{width:1080px;height:1920px;overflow:hidden;font-family:I,sans-serif;color:#
  <div style="padding:24px 40px 0"><b style="font-size:42px">Peluquería Sonia</b><div style="font-size:32px;color:#444;margin-top:6px;line-height:1.3">Corte, color y peinados 💇<br>Pide tu cita por WhatsApp 👇</div></div>
  <div style="display:flex;gap:18px;padding:30px 40px 0"><div style="flex:1;text-align:center;font-weight:800;font-size:36px;padding:20px 0;border-radius:20px;background:#efefef">Seguir</div><div id="btWa" style="flex:1.3;text-align:center;font-weight:800;font-size:36px;padding:20px 0;border-radius:20px;background:#25d366;color:#fff">WhatsApp</div></div>
  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:36px"><i style="aspect-ratio:1;display:block;background:#f3d3dc"></i><i style="aspect-ratio:1;display:block;background:#e6d3c4"></i><i style="aspect-ratio:1;display:block;background:#d9c2a5"></i><i style="aspect-ratio:1;display:block;background:#cfe6ef"></i><i style="aspect-ratio:1;display:block;background:#f3d3dc"></i><i style="aspect-ratio:1;display:block;background:#e6d3c4"></i><i style="aspect-ratio:1;display:block;background:#d9c2a5"></i><i style="aspect-ratio:1;display:block;background:#cfe6ef"></i><i style="aspect-ratio:1;display:block;background:#f3d3dc"></i></div></div></div>
+<div class="tel" id="web"><div class="scr" style="background:#faf6f2">
+ <div class="barra"><span>23:47</span><span>🔋</span></div>
+ <div style="margin:18px 30px 0;background:#efeae4;border-radius:22px;padding:12px 22px;font-size:28px;color:#666">🔒 Reserva online · Peluquería Sonia</div>
+ <div style="padding:30px 40px 0"><b style="font-size:54px;color:#c0392b">Pide tu cita</b><div style="font-size:30px;color:#777;margin-top:4px">Sin llamar · a cualquier hora</div></div>
+ <div class="wsec">1. Servicio</div><div class="wfila"><i id="w_corte">Corte</i><i>Color</i><i>Peinado</i></div>
+ <div class="wsec">2. Día</div><div class="wfila"><i>Lun 21</i><i id="w_mar">Mar 22</i><i>Mié 23</i></div>
+ <div class="wsec">3. Hora</div><div class="wfila"><i>17:00</i><i id="w_18">18:00</i><i>19:00</i></div>
+ <div id="w_res" style="margin:44px 40px 0;background:#c0392b;color:#fff;text-align:center;font-weight:900;font-size:46px;padding:26px 0;border-radius:30px;opacity:.45">Reservar</div>
+ <div id="w_ok" style="position:absolute;inset:0;background:rgba(250,246,242,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0">
+  <div id="w_chk" style="width:200px;height:200px;border-radius:50%;background:#1f8a4c;color:#fff;font-size:130px;font-weight:900;display:flex;align-items:center;justify-content:center">✓</div>
+  <b style="font-size:64px;color:#1b2340;margin-top:34px">¡Cita confirmada!</b><div style="font-size:40px;color:#555;margin-top:14px;font-weight:600">Martes 22 · 18:00 · Corte</div><div style="font-size:30px;color:#888;margin-top:30px">Te mandamos un recordatorio el día antes</div></div>
+</div></div>
+<div id="dormida" style="position:absolute;z-index:6;left:60px;right:60px;top:1600px;background:#1b2340;color:#fff;border-radius:34px;padding:22px 30px;font-size:40px;font-weight:800;text-align:center;opacity:0;box-shadow:0 14px 40px rgba(0,0,0,.4)">😴 Sonia está durmiendo… <span style="color:#ffd23f">y tu cita, guardada</span></div>
 <div class="dedo" id="dedo"></div>
 <div id="cap"></div>
 <div id="tarjeta"><h3>Mándaselo a tu <i>peluquero</i></h3><p>Seguro que no eres el único al que le pasa</p>

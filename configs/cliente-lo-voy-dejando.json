@@ -1,6 +1,6 @@
 {
  "slug": "cliente-lo-voy-dejando",
- "_nota": "Reel animado (18-12-2026), idea de Jesús: la vista DEL CLIENTE. Se acuerda tarde, no tiene el número, no escribe a esas horas, lo va dejando y no va. Pensado para COMPARTIR: «mándaselo a tu peluquero». A cortes, ~18 s, voz a velocidad normal. Palabra CITA solo al final. Sin precios. 18-12 tarde: Jesús pide no mezclar negocios: solo peluquería (fuera Carla y el fisio). 18-12 18:05: Jesús: enfocarlo a la dejadez (cuando te acuerdas no son horas), no a no tener el número. 18:14: Jesús: el «¿Te pasa?» no se entiende; empezar con «¿Cuántas veces…?».",
+ "_nota": "Reel animado (18-12-2026), idea de Jesús: la vista DEL CLIENTE. Se acuerda tarde, no tiene el número, no escribe a esas horas, lo va dejando y no va. Pensado para COMPARTIR: «mándaselo a tu peluquero». A cortes, ~18 s, voz a velocidad normal. Palabra CITA solo al final. Sin precios. 18-12 tarde: Jesús pide no mezclar negocios: solo peluquería (fuera Carla y el fisio). 18-12 18:05: Jesús: enfocarlo a la dejadez (cuando te acuerdas no son horas), no a no tener el número. 18:14: Jesús: el «¿Te pasa?» no se entiende; empezar con «¿Cuántas veces…?». 18:25 v5: la solución es la CITA ONLINE (no el asistente); «¿quién le manda un WhatsApp a su peluquero a estas horas?»; el calendario con contexto (mañana la llamo / se te olvida / el lunes tampoco / dos semanas); pelo y despeinado mejorados.",
  "palabra": "CITA",
  "musica": "suave",
  "reparto": {
@@ -18,21 +18,21 @@
   },
   {
    "quien": "narrador",
-   "voz": "Pero es casi medianoche… y a estas horas no vas a escribir.",
-   "clave": "horas",
-   "ruta": "reels/2873c1ca4099fb3e.wav"
+   "voz": "Pero es casi medianoche… ¿y quién le manda un WhatsApp a su peluquero a estas horas?",
+   "clave": "horas?",
+   "ruta": "reels/78f701159e0e4503.wav"
   },
   {
    "quien": "narrador",
-   "voz": "Mañana. El lunes. Esta semana… y al final, no vas.",
+   "voz": "Así que piensas: mañana la llamo. Pero mañana se te olvida… el lunes tampoco… y pasan dos semanas… y al final, no vas.",
    "clave": "vas.",
-   "ruta": "reels/26c2f1212ffad052.wav"
+   "ruta": "reels/2f7e8baac342ef1b.wav"
   },
   {
    "quien": "narrador",
-   "voz": "Si te contestara al momento, a cualquier hora, ya tendrías cita.",
-   "clave": "cita.",
-   "ruta": "reels/c18a0e7054dc267e.wav"
+   "voz": "Si tu peluquero tuviera cita online, la pedirías en un minuto, a cualquier hora y sin molestar a nadie.",
+   "clave": "online,",
+   "ruta": "reels/a1f85b367ae9abde.wav"
   },
   {
    "quien": "narrador",

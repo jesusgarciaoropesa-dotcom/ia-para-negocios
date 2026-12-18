@@ -1,11 +1,12 @@
-// «Lo voy dejando» (18-12-2026). Idea de Jesús: la vista DEL CLIENTE. A CORTES: un plano nuevo cada ~2 s y en cada uno pasa algo.
-//  S0 Dani se mira al espejo, despeinado (gancho «¿Te pasa con tu peluquero?») · S1 bocadillo con tijeras
-//  S2 (18-12 18:05, Jesús: la dejadez, no el número) abre el WhatsApp de la pelu, empieza a escribir, ve que son las 23:45 y lo borra · S3 en el sofá: deja el móvil
-//  S4-S6 en casa: Mañana / El lunes / Esta semana (el calendario pasa hojas y a Dani le crece el pelo, cada vez más «mata»)
-//  18-12 tarde, Jesús: no mezclar negocios (fuera Carla y el fisio), el pelo que crece se veía raro, y los fallos que vi
-//  S7 «y al final, no vas»: la silla vacía, Sonia mira el reloj, pasa una bola de paja · S8 esta vez SÍ le escribe a las 23:47 · S9 le contestan al momento
-//  S10 corte de pelo + «Mándaselo a tu peluquero» (avión de papel a «Mi peluquera») · CTA «¿La peluquería es tuya? Comenta CITA» solo al final
+// «Lo voy dejando» (18-12-2026). Idea de Jesús: la vista DEL CLIENTE, solo peluquería. A CORTES: un plano nuevo cada ~2 s.
+// v5 (18:25, guion aprobado por Jesús): la solución es la CITA ONLINE.
+//  S0 espejo, despeinado (gancho «¿Cuántas veces has dicho «mañana pido cita»?») · S1 bocadillo con tijeras
+//  S2 «¿quién le manda un WhatsApp a su peluquero a estas horas?»: empieza a escribir, salta 23:47 y lo borra · S3 sofá: suelta el móvil
+//  S4-S7 en casa, el calendario con contexto: Hoy «Mañana la llamo» / Mañana «¡Se me olvidó!» / Lunes «Tampoco» / 2 semanas «Sin cita»; el pelo crece
+//  S8 «y al final, no vas»: silla vacía, sello NO VAS · S9 web «Pide tu cita»: Corte → Mar 22 → 18:00 → Reservar · S10 ¡Cita confirmada! y Sonia durmiendo
+//  S11 corte de pelo + «Mándaselo a tu peluquero» · CTA «¿La peluquería es tuya? Comenta CITA» solo al final
 const $=id=>document.getElementById(id);
+const at=(el,k,v)=>{const e=$(el);if(e)e.setAttribute(k,v)};
 const ease=x=>{x=Math.min(1,Math.max(0,x));return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
 const cl=x=>Math.min(1,Math.max(0,x));
 const sal=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
@@ -35,12 +36,29 @@ function brazo(s,tipo,ropa,piel,id){
  if(tipo==="cadera")return `<g id="${id||""}"><path d="M${X(78)} 186 q${X(46)} 50 ${X(14)} 120" stroke="${ropa}" stroke-width="34" fill="none" stroke-linecap="round"/><circle cx="${X(88)}" cy="308" r="19" fill="${piel}"/></g>`;
  if(tipo==="cruzado")return `<g id="${id||""}"><path d="M${X(78)} 186 q${X(10)} 90 ${X(-70)} 80" stroke="${ropa}" stroke-width="34" fill="none" stroke-linecap="round"/><circle cx="${X(-64)}" cy="264" r="18" fill="${piel}"/></g>`;
  return `<g id="${id||""}"><path d="M${X(78)} 186 q${X(36)} 80 0 170" stroke="${ropa}" stroke-width="34" fill="none" stroke-linecap="round"/><circle cx="${X(72)}" cy="356" r="19" fill="${piel}"/></g>`;}
-// pelo de Dani: L = largo (0 recién cortado … 1 melena), D = despeinado (pinchos)
-// el pelo crece como una «mata» redonda alrededor de la cabeza (orejas tapadas, volumen arriba) y el flequillo baja hasta las cejas
-const peloA=L=>{const rx=76+44*L,ry=68+34*L,cy=16+14*L;return `M${-rx} ${cy} a${rx} ${ry} 0 1 0 ${2*rx} 0 a${rx} ${ry} 0 1 0 ${-2*rx} 0z`};
-const flequillo=L=>`M${-74-10*L} ${52+22*L} Q${-78-12*L} ${-40-22*L} 0 ${-44-26*L} Q${78+12*L} ${-40-22*L} ${74+10*L} ${52+22*L} Q${60} ${10+10*L} ${34} ${14+12*L} Q0 ${2+26*L} ${-34} ${14+12*L} Q${-60} ${10+10*L} ${-74-10*L} ${52+22*L}Z`;
-const mechas=L=>"";const mechasViejas=L=>`M${-60-40*L} ${-20-20*L} l${-14-10*L} ${-10} M${60+40*L} ${-20-20*L} l${14+10*L} ${-10} M${-90-36*L} ${50+20*L} l${-16-8*L} 4 M${90+36*L} ${50+20*L} l${16+8*L} 4`;
-const pinchos=(D,L=0)=>[-48,-22,4,30,54].map((x,i)=>`M${x-17} ${-30-26*L} L${x+(i%2?12:-12)} ${-30-26*L-54*D} L${x+17} ${-30-26*L} Z`).join(" ");
+// pelo de Dani (v5): L = largo (0 recién cortado … 1 dos semanas sin ir), D = despeinado (0 peinado … 1 recién levantado)
+// detrás: una «nube» de mechones alrededor de la cabeza; con D algunos mechones se disparan en punta (cada uno hacia un lado);
+// delante: flequillo de mechones en pico que baja con L hasta las cejas (nunca tapa los ojos); y unos pelos sueltos arriba
+const K=[.9,.2,.7,.4,1,.1,.6,.8,.3,.95,.5,.15,.75,.45,.65,.25];
+function peloAtras(L,D,ph=0){
+ const rx=72+30*L, ry=66+24*L, cy=22+8*L, be=.25+.6*L, N=13, t0=Math.PI-be, t1=2*Math.PI+be;
+ const P=th=>[rx*Math.cos(th),cy+ry*Math.sin(th)];
+ let d="M"+P(t0).map(v=>v.toFixed(1)).join(" ");
+ for(let i=0;i<N;i++){const a=t0+(t1-t0)*i/N,b=t0+(t1-t0)*(i+1)/N,m=(a+b)/2,arriba=Math.sin(m)<.2;
+  const amp=(arriba?9+10*L:5+8*L)+(arriba?D*K[i]*(22+16*L)*(.85+.15*Math.sin(ph*7+i*1.7)):0), q=P(b);
+  if(arriba&&D>.15&&K[i]>.5){const tilt=(K[(i+5)%16]-.5)*.5*D, r=1+amp*1.7/Math.max(rx,ry);
+   d+=` L${(rx*r*Math.cos(m+tilt)).toFixed(1)} ${(cy+ry*r*Math.sin(m+tilt)).toFixed(1)} L${q[0].toFixed(1)} ${q[1].toFixed(1)}`}
+  else{const r=1+amp*2/Math.max(rx,ry);d+=` Q${(rx*r*Math.cos(m)).toFixed(1)} ${(cy+ry*r*Math.sin(m)).toFixed(1)} ${q[0].toFixed(1)} ${q[1].toFixed(1)}`}}
+ return d+"Z";}
+function flequillo(L,D){
+ const ys=46+22*L, n=6; let d=`M-71 ${ys} Q-76 -36 0 -40 Q76 -36 71 ${ys}`;
+ for(let j=0;j<n;j++){const x0=70-140*j/n,x1=70-140*(j+1)/n,xm=(x0+x1)/2+D*(K[j]-.5)*22;
+  const tip=Math.min(34,12+20*L+8*K[j+3]), val=Math.min(20,-2+12*L);
+  d+=` L${x0.toFixed(1)} ${j===0?ys:val} L${xm.toFixed(1)} ${tip.toFixed(1)}`}
+ return d+` L-70 ${-2+12*L} Z`;}
+function sueltos(L,D,ph=0){if(D<.2)return "";const top=-44-18*L;
+ return [-26,6,34].map((x,i)=>`M${x} ${top+8} q${(i%2?14:-14)+Math.sin(ph*5+i)*4} ${-26*D} ${(i%2?30:-30)*D} ${-44*D}`).join(" ");}
+function setPelo(p,L,D,ph){at(p+"pa","d",peloAtras(L,D,ph));at(p+"pf","d",flequillo(L,D));at(p+"pp","d",sueltos(L,D,ph))}
 function persona(id,o){
  const ropa=o.ropa,pant=o.pant,zap=o.zap,piel=o.piel||"#e2ad86",pelo=o.pelo||"#3a2418";
  const piernas=o.pie
@@ -51,14 +69,14 @@ function persona(id,o){
     <ellipse cx="-50" cy="540" rx="40" ry="18" fill="${zap}"/><ellipse cx="50" cy="540" rx="40" ry="18" fill="${zap}"/>
     <rect x="-92" y="326" width="184" height="72" rx="28" fill="${pant}"/><path d="M-82 150 q82 -24 164 0 l12 196 h-188z" fill="${ropa}"/>`;
  let atras,delante;
- if(o.dani){atras=`<path id="${id}pa" d="${peloA(o.L||0)}" fill="${pelo}"/>`;
-  delante=`<path id="${id}pf" d="${flequillo(o.L||0)}" fill="${pelo}"/><path id="${id}pm" d="${mechas(o.L||0)}" stroke="${pelo}" stroke-width="12" fill="none" stroke-linecap="round"/><path id="${id}pp" d="${pinchos(o.D||0,o.L||0)}" fill="${pelo}"/>`}
+ if(o.dani){atras=`<path id="${id}pa" d="${peloAtras(o.L||0,o.D||0)}" fill="${pelo}" stroke="${pelo}" stroke-width="4" stroke-linejoin="round"/>`;
+  delante=`<path id="${id}pf" d="${flequillo(o.L||0,o.D||0)}" fill="${pelo}"/><path id="${id}pp" d="${sueltos(o.L||0,o.D||0)}" stroke="${pelo}" stroke-width="9" fill="none" stroke-linecap="round"/>`}
  else if(o.mono){atras=`<circle cx="0" cy="-36" r="40" fill="${pelo}"/>`;delante=`<path d="M-68 52 q0 -80 68 -82 q68 2 68 82 q-24 -44 -68 -46 q-44 2 -68 46z" fill="${pelo}"/>`}
  else{atras=`<path d="M-78 56 q-6 -100 78 -102 q84 2 78 102 l8 110 q-28 12 -48 0 l-8 -80 h-60 l-8 80 q-22 12 -48 0z" fill="${pelo}"/>`;delante=`<path d="M-68 48 q2 -78 68 -80 q66 2 70 78 q-30 -36 -70 -38 q-40 6 -68 40z" fill="${pelo}"/>`}
  return `<g id="${id}">${piernas}${o.extra||""}
   ${brazo(-1,o.izq||"regazo",ropa,piel,id+"bi")}
   <g id="${id}cab">${atras}<circle cx="0" cy="60" r="68" fill="${piel}"/>${delante}
-   ${o.dani?`<path id="${id}pa2" d="M-80 40 q-6 30 4 54 M80 40 q6 30 -4 54" stroke="none"/>`:""}<g id="${id}ojos"><circle cx="-22" cy="58" r="8" fill="#17162b"/><circle cx="24" cy="58" r="8" fill="#17162b"/></g>
+   <g id="${id}ojos"><circle cx="-22" cy="58" r="8" fill="#17162b"/><circle cx="24" cy="58" r="8" fill="#17162b"/></g>
    <path id="${id}ceja" d="M-36 38 l20 -2 M12 36 l20 2" stroke="${o.dani?pelo:pelo}" stroke-width="6" stroke-linecap="round"/>
    <path id="${id}boca" d="M-14 100 q14 8 28 0" stroke="#a3334d" stroke-width="6" fill="none" stroke-linecap="round"/>${o.pendiente?`<circle cx="-66" cy="84" r="7" fill="#d9ad5f"/>`:""}</g>
   ${brazo(1,o.der||"regazo",ropa,piel,id+"bd")}</g>`;}
@@ -67,17 +85,16 @@ const SONIA={ropa:"#2b2b3d",pant:"#1b1b28",zap:"#d6283f",pelo:"#c0392b",mono:tru
 const conJ=(o,x)=>Object.assign({},o,x);
 const BOCA_FELIZ="M-16 96 q16 14 32 0", BOCA_NORMAL="M-14 100 q14 8 28 0", BOCA_MAL="M-14 106 q14 -10 28 0", BOCA_O="M-8 102 a8 9 0 1 0 16 0 a8 9 0 1 0 -16 0";
 const CEJA_MAL="M-36 34 l20 8 M12 42 l20 -8", CEJA_NORMAL="M-36 38 l20 -2 M12 36 l20 2";
-const at=(el,k,v)=>{const e=$(el);if(e)e.setAttribute(k,v)};
 
 // ---------- escenarios ----------
 const azulejos=(y0,y1,c1,c2)=>{let s=`<rect y="${y0}" width="1080" height="${y1-y0}" fill="${c1}"/>`;for(let y=y0;y<y1;y+=90)for(let x=(y/90)%2?0:45;x<1080;x+=90)s+=`<rect x="${x}" y="${y}" width="86" height="86" fill="${c2}" opacity=".5"/>`;return s};
 $("cBano").innerHTML=`<svg viewBox="0 0 1080 1920">${azulejos(0,1360,"#dfeef6","#cfe3ef")}<rect y="1360" width="1080" height="560" fill="#9fb3c8"/><rect y="1352" width="1080" height="14" fill="#7e93ab"/>
  <defs><clipPath id="esp"><rect x="630" y="600" width="360" height="470" rx="40"/></clipPath></defs>
  <rect x="614" y="584" width="392" height="502" rx="52" fill="#c9a46b"/><rect x="630" y="600" width="360" height="470" rx="40" fill="#bfe0ee"/>
- <g clip-path="url(#esp)"><g transform="translate(810 830) scale(-1.15 1.15)">${persona("re",conJ(DANI,{D:1,L:.35}))}</g><path d="M660 640 l80 -60 M690 700 l140 -110" stroke="#fff" stroke-width="16" opacity=".45"/></g>
+ <g clip-path="url(#esp)"><g transform="translate(810 830) scale(-1.15 1.15)">${persona("re",conJ(DANI,{D:1,L:.4}))}</g><path d="M660 640 l80 -60 M690 700 l140 -110" stroke="#fff" stroke-width="16" opacity=".45"/></g>
  <rect x="600" y="1130" width="420" height="34" rx="12" fill="#fff"/><ellipse cx="810" cy="1132" rx="120" ry="18" fill="#dfe7ee"/><rect x="800" y="1086" width="16" height="44" fill="#9aa3b5"/><rect x="782" y="1080" width="52" height="14" rx="6" fill="#9aa3b5"/>
  <rect x="620" y="1164" width="380" height="196" rx="10" fill="#f4f4f4"/><circle cx="810" cy="1262" r="10" fill="#9aa3b5"/>
- <g transform="translate(330 760) scale(1.3)">${persona("bD",conJ(DANI,{der:"cabeza",D:1,L:.35}))}</g>
+ <g transform="translate(330 760) scale(1.3)">${persona("bD",conJ(DANI,{der:"cabeza",D:1,L:.4}))}</g>
  <g id="bBur" opacity="0" transform="translate(330 560)"><ellipse rx="190" ry="84" fill="#fff"/><circle cx="60" cy="100" r="18" fill="#fff"/><circle cx="40" cy="130" r="10" fill="#fff"/>
   <g id="bTij" transform="translate(0 0)"><path id="bH1" d="M-50 -10 L60 -30" stroke="#5a6478" stroke-width="14" stroke-linecap="round"/><path id="bH2" d="M-50 10 L60 30" stroke="#5a6478" stroke-width="14" stroke-linecap="round"/>
    <circle cx="-74" cy="-22" r="22" fill="none" stroke="#d6283f" stroke-width="10"/><circle cx="-74" cy="22" r="22" fill="none" stroke="#d6283f" stroke-width="10"/></g></g>
@@ -97,7 +114,7 @@ $("cNoche").innerHTML=`<svg viewBox="0 0 1080 1920">
  <rect x="150" y="1300" width="780" height="120" rx="30" fill="#5b6e98"/><rect x="150" y="1400" width="780" height="80" rx="20" fill="#3f4f70"/>
  <rect x="190" y="1480" width="26" height="40" fill="#2a1f18"/><rect x="864" y="1480" width="26" height="40" fill="#2a1f18"/>
  <g id="nTelSofa" opacity="0" transform="translate(800 1290) rotate(-70)"><rect x="-24" y="-44" width="48" height="84" rx="9" fill="#17162b"/><rect x="-18" y="-37" width="36" height="66" rx="5" fill="#2b2b3d"/></g>
- <g transform="translate(540 830) scale(1.45)"><g id="nCon">${persona("nD",conJ(DANI,{der:"movil",L:.35}))}</g><g id="nSin" style="display:none">${persona("nE",conJ(DANI,{L:.35}))}</g></g>
+ <g transform="translate(540 830) scale(1.45)"><g id="nCon">${persona("nD",conJ(DANI,{der:"movil",L:.4,D:.6}))}</g><g id="nSin" style="display:none">${persona("nE",conJ(DANI,{L:.4,D:.6}))}</g></g>
  <g id="nUf" opacity="0" transform="translate(760 760)"><rect x="-110" y="-56" width="220" height="100" rx="30" fill="#fff"/><path d="M-40 40 l-30 40 l50 -40z" fill="#fff"/><text x="0" y="18" text-anchor="middle" font-family="I" font-weight="900" font-size="54" fill="#1b2340">Uff…</text></g>
 </svg>`;
 
@@ -107,7 +124,8 @@ $("cSplit").innerHTML=`<svg viewBox="0 0 1080 1920">
  <g transform="translate(110 640)"><rect width="300" height="380" rx="12" fill="#fff"/><rect x="16" y="16" width="268" height="348" fill="#cfe6ef"/><rect x="142" y="16" width="16" height="348" fill="#fff"/><circle id="spSol" cx="90" cy="110" r="40" fill="#ffd23f"/></g>
  <rect x="640" y="1100" width="360" height="30" rx="8" fill="#8a6a4c"/><rect x="660" y="1130" width="20" height="310" fill="#8a6a4c"/><rect x="960" y="1130" width="20" height="310" fill="#8a6a4c"/>
  <g transform="translate(820 1060)"><rect x="-50" y="-40" width="100" height="40" rx="10" fill="#c0392b"/><path d="M-30 -40 q30 -60 60 0" stroke="#5a6478" stroke-width="8" fill="none"/></g>
- <g transform="translate(400 820) scale(1.35)"><g id="spD">${persona("sD",conJ(DANI,{pie:true,L:.35}))}</g></g>
+ <g transform="translate(400 820) scale(1.35)"><g id="spD">${persona("sD",conJ(DANI,{pie:true,L:.4,D:.5}))}</g></g>
+ <g id="spBur" opacity="0" transform="translate(420 590)"><rect x="-250" y="-70" width="500" height="130" rx="60" fill="#fff"/><circle cx="-10" cy="84" r="16" fill="#fff"/><circle cx="-24" cy="112" r="9" fill="#fff"/><text x="0" y="16" text-anchor="middle" font-family="I" font-weight="900" font-size="50" fill="#1b2340">Mañana la llamo 📞</text></g>
  <g id="spMosca" opacity="0"><circle r="12" fill="#222"/><ellipse cx="-10" cy="-12" rx="12" ry="7" fill="#fff" opacity=".8"/><ellipse cx="10" cy="-12" rx="12" ry="7" fill="#fff" opacity=".8"/></g>
 </svg>`;
 
@@ -132,33 +150,32 @@ const SALON_VACIO=salon(false), SALON_DANI=salon(true);
 $("cPelu").innerHTML=SALON_VACIO;
 
 // ---------- planos ----------
-const tTengo=TW("tengo"), tEstas=TW("estas",F[1][0]), tLunes=TW("lunes"), tEsta=TW("esta",F[2][0]), tFinal=TW("final"),
- tVas=TW("vas",F[2][0]), tCual=TW("cualquier"), tC=TW("si",F[4][0])-.05, tEscr=TW("escribir");
-const CORTES=[0,tTengo-.05,F[1][0]-.02,tEstas-.05,F[2][0]-.02,tLunes-.08,tEsta-.08,tFinal-.3,F[3][0]-.02,tCual-.05,F[4][0]-.02];
-const IG=0; // en S8: primero el perfil de Instagram (toca WhatsApp), luego el chat
-const PUNCH=[TW("pelo"),TW("medianoche"),TW("horas"),TW("mañana"),tLunes,TW("semana"),tVas,TW("momento"),TW("cita",F[3][0]),TW("mándaselo"),TW("cita",F[4][0])];
+const tTengo=TW("tengo"), tEstas=TW("estas",F[1][0]), tPero2=TW("pero",F[2][0]), tLunes=TW("lunes"), tPasan=TW("pasan"), tFinal=TW("final"),
+ tVas=TW("vas",F[2][0]), tCual=TW("cualquier"), tC=TW("si",F[4][0])-.05, tHoras=TW("horas",F[1][0]), tPelu=TW("peluquero",F[1][0]);
+const CORTES=[0,tTengo-.05,F[1][0]-.02,tPelu+.25,F[2][0]-.02,tPero2-.08,tLunes-.08,tPasan-.08,tFinal-.3,F[3][0]-.02,tCual-.05,F[4][0]-.02];
+const PUNCH=[TW("pelo"),TW("medianoche"),TW("whatsapp"),tHoras,TW("llamo"),TW("olvida"),tLunes,TW("semanas"),tVas,TW("online"),TW("minuto"),TW("mándaselo"),TW("cita",F[4][0])];
 const planoDe=t=>{let i=0;while(i<CORTES.length-1&&t>=CORTES[i+1])i++;return i};
 let salonCon=null;
 function pon(id,show){$(id).style.display=show?"block":"none"}
-
+function dedoEn(id,q,pulsa){const r=$(id).getBoundingClientRect(),d=$("dedo");d.style.opacity=1;d.style.left=(r.left+r.width/2-50)+"px";d.style.top=(r.top+r.height/2-50+(1-q)*160)+"px";d.style.transform=pulsa?"scale(.8)":"scale(1)"}
 window.render=function(t){
  const S=planoDe(t),t0=CORTES[S],t1=CORTES[S+1]||t0+4,u=cl((t-t0)/(t1-t0)),a=t-t0;
  caption(t);if(t>F[4][0]-.05)$("cap").innerHTML="";$("cap").style.top=S===0?"370px":"256px";
- const quiere=S===10;if(salonCon!==quiere&&(S===7||S===10)){$("cPelu").innerHTML=quiere?SALON_DANI:SALON_VACIO;salonCon=quiere}
- const capa={0:"cBano",1:"cBano",2:"cFondo",3:"cNoche",4:"cSplit",5:"cSplit",6:"cSplit",7:"cPelu",8:"cFondo",9:"cFondo",10:"cPelu"}[S];
+ const quiere=S===11;if(salonCon!==quiere&&(S===8||S===11)){$("cPelu").innerHTML=quiere?SALON_DANI:SALON_VACIO;salonCon=quiere}
+ const capa={0:"cBano",1:"cBano",2:"cFondo",3:"cNoche",4:"cSplit",5:"cSplit",6:"cSplit",7:"cSplit",8:"cPelu",9:"cFondo",10:"cFondo",11:"cPelu"}[S];
  ["cBano","cNoche","cSplit","cPelu","cFondo"].forEach(id=>pon(id,id===capa));
- pon("agenda",false);pon("ig",S===8&&a<IG);pon("wa",S===2||(S===8&&a>=IG)||S===9);pon("cal",S>=4&&S<=6);
+ pon("agenda",false);pon("ig",false);pon("wa",S===2);pon("web",S===9||S===10);pon("cal",S>=4&&S<=7);
  let pz=1;PUNCH.forEach(p=>{if(p&&t>p-.05&&t<p+.6)pz+=.12*Math.exp(-(t-p)*5)*cl((t-p+.05)/.05)});
  const zoomBase={1:1.12}[S]||1;
  $(capa).style.transform=`scale(${pz*(zoomBase+.05*u)})`;
- ["agenda","wa","ig"].forEach(id=>$(id).style.transform=`scale(${pz})`);$("dedo").style.opacity=0;
+ ["agenda","wa","ig","web"].forEach(id=>$(id).style.transform=`scale(${pz})`);$("dedo").style.opacity=0;
  let fl=0;CORTES.slice(1).forEach(c=>{if(t>=c&&t<c+.14)fl=.35*(1-(t-c)/.14)});$("flash").style.opacity=fl;
  $("gancho").style.opacity=S===0?1:0;$("gancho").style.transform=`scale(${1+.08*(1-ease(t/.35))})`;
 
  // ===== S0/S1: el espejo =====
  if(S<=1){
   const ras=Math.sin(t*16);at("bDbdma","transform",`translate(${ras*10} ${Math.abs(ras)*-6})`);
-  const D=1+.12*Math.sin(t*9);at("bDpp","d",pinchos(D,.35));at("repp","d",pinchos(D,.35));
+  setPelo("bD",.4,1,t);setPelo("re",.4,1,t);
   at("bDcab","transform",`translate(0 ${Math.sin(t*2.4)*3}) rotate(${Math.sin(t*1.7)*3} 0 60)`);
   at("bDboca","d",S===0?BOCA_O:BOCA_MAL);at("bDceja","d",S===0?CEJA_NORMAL:CEJA_MAL);
   at("reboca","d",BOCA_O);
@@ -178,48 +195,43 @@ window.render=function(t){
  if(S!==2){$("waInT").textContent="";}
  // ===== S3: 23:47 en el sofá =====
  if(S===3){
-  const suelta=t>tEscr-.1;
+  const suelta=t>tHoras-.1;setPelo("nD",.4,.6,t);setPelo("nE",.4,.6,t);
   $("nCon").style.display=suelta?"none":"block";$("nSin").style.display=suelta?"block":"none";
   at("nTelSofa","opacity",suelta?1:0);at("nLuz","opacity",suelta?0:.22+.05*Math.sin(t*8));
   at("nReloj","opacity",.75+.25*(Math.floor(t*2)%2));
   at("nDboca","d",BOCA_NORMAL);at("nDceja","d",CEJA_MAL);at("nDcab","transform",`rotate(${-6+Math.sin(t*2)*2} 0 60)`);
   at("nEboca","d",BOCA_MAL);at("nEcab","transform",`translate(0 ${Math.sin(t*2.4)*3}) rotate(8 0 60)`);
-  const uf=suelta?sal((t-tEscr+.1)/.35):0;at("nUf","opacity",cl(uf*2));at("nUf","transform",`translate(800 840) scale(${Math.max(0,uf)})`);
+  const uf=suelta?sal((t-tHoras+.1)/.35):0;at("nUf","opacity",cl(uf*2));at("nUf","transform",`translate(800 840) scale(${Math.max(0,uf)})`);
  }
- // ===== S4-S6: en casa (Mañana / El lunes / Esta semana): el calendario pasa hoja y el pelo crece =====
- if(S>=4&&S<=6){const k=S-3;
-  const L=.35+.22*(k-1)+.22*ease(a/.35);at("sDpa","d",peloA(L));at("sDpf","d",flequillo(L));at("sDpm","d",mechas(L));at("sDpp","d",pinchos(.25+.2*k,L));
-  at("sDboca","d",k===1?BOCA_NORMAL:BOCA_MAL);at("sDceja","d",k===1?CEJA_NORMAL:CEJA_MAL);at("sDcab","transform",`translate(0 ${Math.sin(t*2.4)*3}) rotate(${k===3?Math.sin(t*3)*4:0} 0 60)`);
-  at("sDbi","transform",k===3?`rotate(${Math.sin(t*9)*10} -78 186)`:"");
-  at("spMosca","opacity",k===3?1:0);at("spMosca","transform",`translate(${560+Math.sin(t*5)*70} ${700+Math.cos(t*7)*40})`);
-  
-  $("calT").textContent=["","Mañana","El lunes","Esta semana"][k];$("calD").textContent=["","+1 día","+5 días","+2 semanas"][k];
+ // ===== S4-S7: en casa, el calendario con contexto; el pelo crece y se despeina =====
+ if(S>=4&&S<=7){const k=S-3;
+  const L=.4+.2*(k-1)+.2*ease(a/.35), D=.45+.18*k;setPelo("sD",Math.min(1.05,L),Math.min(1,D),t);
+  at("sDboca","d",k===1?BOCA_FELIZ:BOCA_MAL);at("sDceja","d",k===1?CEJA_NORMAL:CEJA_MAL);at("sDcab","transform",`translate(0 ${Math.sin(t*2.4)*3}) rotate(${k===4?Math.sin(t*3)*4:0} 0 60)`);
+  at("sDbi","transform",k===4?`rotate(${Math.sin(t*9)*10} -78 186)`:"");
+  const bu=k===1?sal((a-.15)/.35):0;at("spBur","opacity",cl(bu*2));at("spBur","transform",`translate(420 590) scale(${Math.max(0,bu)})`);
+  at("spMosca","opacity",k===4?1:0);at("spMosca","transform",`translate(${560+Math.sin(t*5)*70} ${640+Math.cos(t*7)*40})`);
+  $("calD").textContent=["","Hoy · 23:48","Mañana","Lunes","+2 semanas"][k];$("calT").textContent=["","Mañana la llamo 📞","¡Se me olvidó! 🤦","Tampoco 🙈","Sin cita 😩"][k];
   const p=ease(a/.3);$("cal").style.transform=`rotate(${(1-p)*-80+3*Math.sin(t*2)}deg) scale(${pz})`;$("cal").style.transformOrigin="50% 0";
  }
- // ===== S7: la silla vacía =====
- if(S===7&&!salonCon){
+ // ===== S8: la silla vacía =====
+ if(S===8&&!salonCon){
   at("pAguja","transform",`rotate(${t*200} 0 0)`);
   at("pVboca","d",BOCA_MAL);at("pVcab","transform",`rotate(${-8+Math.sin(t*3)*4} 0 60)`);at("pVojos","transform","translate(8 -6)");
   const bx=-140+1360*cl(a/1.9);at("pBola","transform",`translate(${bx} ${1560-Math.abs(Math.sin(a*6))*50}) rotate(${bx*.6})`);
   const s=sal((t-tVas+.05)/.3);at("pSello","opacity",t>tVas-.05?1:0);at("pSello","transform",`translate(400 960) scale(${t>tVas-.05?2-1*Math.max(0,s):0}) rotate(-10)`);
  }
- // ===== S8/S9: WhatsApp a las 23:47 =====
- if(S===8||S===9){
-  if(S===8&&a<IG){$("ig").style.transform=`scale(${pz}) translateY(${(1-ease(a/.25))*300}px)`;
-   const bt=a>.45&&a<.6;$("btWa").style.transform=`scale(${bt?.92:1+.05*Math.sin(a*14)})`;
-   const q=ease((a-.1)/.35),d=$("dedo");d.style.opacity=a>.1?1:0;d.style.left="622px";d.style.top=(950+(1-q)*220)+"px";d.style.transform=bt?"scale(.8)":"scale(1)";}
-  ["m1"].forEach(id=>$(id).style.display="block");const b8=S===8?a-IG:99;
-  const ent=S===8?ease(b8/.2):1;$("wa").style.transform=`scale(${pz}) translateY(${(1-ent)*120}px)`;
-  const txt="Hola, ¿tenéis hueco para cortar el pelo?";const tt=Math.floor(Math.max(0,b8-.1)/.025);
-  $("m1").style.opacity=b8<.1?0:1;$("m1t").textContent=txt.slice(0,tt);
-  const b=S===9?a:-1;
-  $("escr").style.display=b>=0&&b<.4?"flex":"none";$("escr").style.opacity=1;[...$("escr").children].forEach((e,i)=>e.style.transform=`translateY(${-Math.abs(Math.sin(t*10+i))*8}px)`);
-  const m2=b>=.4?sal((b-.4)/.3):0;$("m2").style.opacity=cl(m2*2);$("m2").style.transform=`scale(${Math.max(0,m2)})`;$("m2").style.display=b>=.4?"block":"none";
-  const m3=b>=1.0?sal((b-1.0)/.3):0;$("m3").style.opacity=cl(m3*2);$("m3").style.transform=`scale(${Math.max(0,m3)})`;$("m3").style.display=b>=1.0?"block":"none";
-  const ok=b>=1.5?sal((b-1.5)/.35):0;$("okCita").style.opacity=cl(ok*2);$("okCita").style.transform=`scale(${Math.max(0,ok)})`;$("okCita").style.display=b>=1.5?"block":"none";
+ // ===== S9/S10: la web de la pelu: «Pide tu cita» → Corte → Mar 22 → 18:00 → Reservar → ¡Cita confirmada! (y Sonia durmiendo) =====
+ if(S===9||S===10){
+  const b=S===9?a:99;const du=CORTES[10]-CORTES[9];const T=[.14,.36,.58,.8].map(x=>x*du);
+  if(S===9)$("web").style.transform=`scale(${pz}) translateY(${(1-ease(a/.25))*300}px)`;
+  [["w_corte",T[0]],["w_mar",T[1]],["w_18",T[2]]].forEach(([id,tt])=>$(id).classList.toggle("on",b>=tt+.08));
+  $("w_res").style.opacity=b>=T[2]+.08?1:.45;$("w_res").style.transform=`scale(${b>=T[3]&&b<T[3]+.15?.94:1})`;
+  let k=T.findIndex(x=>b<x+.15);if(S===9&&k>=0){const ids=["w_corte","w_mar","w_18","w_res"],prev=k?T[k-1]+.15:.1;dedoEn(ids[k],ease((b-prev)/(T[k]-prev)),b>T[k]-.02&&b<T[k]+.12)}
+  const ok=S===10?sal(a/.35):0;$("w_ok").style.opacity=cl(ok*2);$("w_chk").style.transform=`scale(${Math.max(0,ok)})`;
  }
- // ===== S10: corte de pelo + «Mándaselo a tu peluquero» =====
- if(S===10&&salonCon){
+ const dz=S===10?sal((a-.45)/.35):0;$("dormida").style.opacity=cl(dz*2);$("dormida").style.transform=`translateY(${(1-Math.max(0,Math.min(1,dz)))*60}px)`;
+ // ===== S11: corte de pelo + «Mándaselo a tu peluquero» =====
+ if(S===11&&salonCon){setPelo("pD",0,0,t);
   at("pDboca","d",BOCA_FELIZ);at("pDcab","transform",`translate(0 ${Math.sin(t*2.4)*3})`);at("pSboca","d",BOCA_FELIZ);
   const ab=Math.abs(Math.sin(a*14))*14;at("pSbih1","d",`M0 0 L-54 ${-ab}`);at("pSbih2","d",`M0 0 L-54 ${ab}`);
   at("pSbi","transform",`translate(${Math.sin(a*3)*10} ${Math.cos(a*3)*8})`);
@@ -227,9 +239,9 @@ window.render=function(t){
   $("pPelos").innerHTML=h;
   at("pAguja","transform",`rotate(${t*200} 0 0)`);
  }
- const tj=S===10?sal(a/.4):0;$("tarjeta").style.opacity=cl(tj*2);$("tarjeta").style.transform=`translateY(${(1-ease(a/.4))*-120*(S===10)}px) scale(${S===10?Math.max(.01,tj):0})`;
- // avión de papel: de la tarjeta a «Mi pelu» y luego a «Mi fisio»
- if(S===10){const P0=[540,500],P1=[540,370],P2=[540,370];const v1=cl((a-.6)/.45),v2=cl((a-1.25)/.45);
+ const tj=S===11?sal(a/.4):0;$("tarjeta").style.opacity=cl(tj*2);$("tarjeta").style.transform=`translateY(${(1-ease(a/.4))*-120*(S===11)}px) scale(${S===11?Math.max(.01,tj):0})`;
+ // avión de papel: de la tarjeta a «Mi peluquera»
+ if(S===11){const P0=[540,500],P1=[540,370],P2=[540,370];const v1=cl((a-.6)/.45),v2=cl((a-1.25)/.45);
   let x,y,o=0;if(a>.6&&a<1.05){x=P0[0]+(P1[0]-P0[0])*ease(v1);y=P0[1]+(P1[1]-P0[1])*ease(v1)-Math.sin(v1*Math.PI)*120;o=1}
   else if(false){x=P0[0]+(P2[0]-P0[0])*ease(v2);y=P0[1]+(P2[1]-P0[1])*ease(v2)-Math.sin(v2*Math.PI)*120;o=1}
   $("avion").style.opacity=o;if(o){$("avion").style.left=(x-55)+"px";$("avion").style.top=(y-55)+"px"}
