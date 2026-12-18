@@ -1,6 +1,6 @@
 {
  "slug": "cliente-lo-voy-dejando",
- "_nota": "Reel animado (18-12-2026), idea de Jesús: la vista DEL CLIENTE. Se acuerda tarde, no tiene el número, no escribe a esas horas, lo va dejando y no va. Pensado para COMPARTIR: «mándaselo a tu peluquero». A cortes, ~18 s, voz a velocidad normal. Palabra CITA solo al final. Sin precios. 18-12 tarde: Jesús pide no mezclar negocios: solo peluquería (fuera Carla y el fisio). 18-12 18:05: Jesús: enfocarlo a la dejadez (cuando te acuerdas no son horas), no a no tener el número.",
+ "_nota": "Reel animado (18-12-2026), idea de Jesús: la vista DEL CLIENTE. Se acuerda tarde, no tiene el número, no escribe a esas horas, lo va dejando y no va. Pensado para COMPARTIR: «mándaselo a tu peluquero». A cortes, ~18 s, voz a velocidad normal. Palabra CITA solo al final. Sin precios. 18-12 tarde: Jesús pide no mezclar negocios: solo peluquería (fuera Carla y el fisio). 18-12 18:05: Jesús: enfocarlo a la dejadez (cuando te acuerdas no son horas), no a no tener el número. 18:14: Jesús: el «¿Te pasa?» no se entiende; empezar con «¿Cuántas veces…?».",
  "palabra": "CITA",
  "musica": "suave",
  "reparto": {
@@ -12,9 +12,9 @@
  "escenas": [
   {
    "quien": "narrador",
-   "voz": "¿Te pasa? Te miras al espejo y piensas: tengo que cortarme el pelo.",
-   "clave": "pelo.",
-   "ruta": "reels/d6fdd7b3c098642c.wav"
+   "voz": "¿Cuántas veces te has mirado al espejo y has pensado: tengo que cortarme el pelo?",
+   "clave": "pelo?",
+   "ruta": "reels/6a9d46ae87cd9ca9.wav"
   },
   {
    "quien": "narrador",

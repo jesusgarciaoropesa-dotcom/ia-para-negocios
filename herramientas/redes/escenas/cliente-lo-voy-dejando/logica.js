@@ -143,7 +143,7 @@ function pon(id,show){$(id).style.display=show?"block":"none"}
 
 window.render=function(t){
  const S=planoDe(t),t0=CORTES[S],t1=CORTES[S+1]||t0+4,u=cl((t-t0)/(t1-t0)),a=t-t0;
- caption(t);if(t>F[4][0]-.05)$("cap").innerHTML="";$("cap").style.top=S===0?"330px":"256px";
+ caption(t);if(t>F[4][0]-.05)$("cap").innerHTML="";$("cap").style.top=S===0?"370px":"256px";
  const quiere=S===10;if(salonCon!==quiere&&(S===7||S===10)){$("cPelu").innerHTML=quiere?SALON_DANI:SALON_VACIO;salonCon=quiere}
  const capa={0:"cBano",1:"cBano",2:"cFondo",3:"cNoche",4:"cSplit",5:"cSplit",6:"cSplit",7:"cPelu",8:"cFondo",9:"cFondo",10:"cPelu"}[S];
  ["cBano","cNoche","cSplit","cPelu","cFondo"].forEach(id=>pon(id,id===capa));
