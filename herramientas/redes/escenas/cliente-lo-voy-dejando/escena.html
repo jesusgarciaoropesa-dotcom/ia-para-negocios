@@ -15,7 +15,7 @@ body{width:1080px;height:1920px;overflow:hidden;font-family:I,sans-serif;color:#
 #gancho{position:absolute;z-index:7;top:60px;left:0;right:0;text-align:center;font-weight:900;font-size:96px;line-height:1.05;color:#fff;text-shadow:0 6px 24px rgba(0,0,0,.55)}
 #gancho i{font-style:normal;background:#ffd23f;color:#1f1f1f;padding:0 18px;border-radius:16px}
 #flash{position:absolute;inset:0;z-index:5;background:#fff;opacity:0;pointer-events:none}
-.etq{position:absolute;z-index:3;left:40px;font-weight:800;font-size:46px;padding:8px 26px;border-radius:22px;color:#fff;display:none}
+.etqX{position:absolute;z-index:3;left:40px;font-weight:800;font-size:46px;padding:8px 26px;border-radius:22px;color:#fff;display:none}
 #etq1{top:1090px;background:#3d5a80}#etq2{top:1836px;background:#5f8a4a}
 .tel{position:absolute;z-index:4;left:190px;top:480px;width:700px;height:1300px;border-radius:80px;background:#0b0b14;border:16px solid #2b2b3d;box-shadow:0 40px 120px rgba(0,0,0,.5);overflow:hidden;display:none;color:#1f1f1f}
 .tel .scr{position:absolute;inset:0;background:#fff}
@@ -36,7 +36,7 @@ body{width:1080px;height:1920px;overflow:hidden;font-family:I,sans-serif;color:#
 #escr{align-self:flex-start;background:#fff;border-radius:30px;padding:24px 30px;display:flex;gap:12px;opacity:0}#escr i{width:18px;height:18px;border-radius:50%;background:#999}
 #okCita{align-self:center;background:#1f8a4c;color:#fff;font-weight:800;font-size:40px;padding:18px 36px;border-radius:40px;opacity:0;margin-top:10px}
 #hora{position:absolute;z-index:6;left:0;right:0;margin:auto;top:420px;width:fit-content;background:#1b2340;color:#ffd23f;font-weight:900;font-size:64px;padding:4px 30px;border-radius:24px;border:5px solid #ffd23f;opacity:0}
-#cal{position:absolute;z-index:4;left:690px;top:990px;width:330px;height:360px;display:none}
+#cal{position:absolute;z-index:4;left:690px;top:640px;width:330px;height:360px;display:none}
 #cal .an{position:absolute;inset:0;background:#fff;border-radius:26px;box-shadow:0 20px 50px rgba(0,0,0,.3);overflow:hidden}
 #cal .an:before{content:"";position:absolute;left:0;right:0;top:0;height:90px;background:#d6283f}
 #cal .an b{position:absolute;left:10px;right:10px;top:140px;text-align:center;color:#1b2340;font-size:66px;font-weight:900;line-height:1.05}
@@ -48,6 +48,7 @@ body{width:1080px;height:1920px;overflow:hidden;font-family:I,sans-serif;color:#
 #tarjeta .cont>div{position:relative;font-size:34px;font-weight:800;color:#333}
 #tarjeta .cont .av{width:124px;height:124px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:62px}
 #tarjeta .cont em{position:absolute;right:-10px;top:-8px;width:58px;height:58px;border-radius:50%;background:#1f8a4c;color:#fff;font-style:normal;font-size:38px;font-weight:900;display:flex;align-items:center;justify-content:center;opacity:0}
+.dedo{position:absolute;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.6);border:7px solid rgba(255,255,255,.95);box-shadow:0 0 0 4px rgba(0,0,0,.25);opacity:0;z-index:8}
 #avion{position:absolute;z-index:8;width:110px;height:110px;opacity:0;left:0;top:0}
 #cta{position:absolute;z-index:8;left:30px;right:30px;bottom:95px;border-radius:40px;background:rgba(20,26,44,.95);color:#fff;text-align:center;padding:18px 30px 26px;box-shadow:0 14px 50px rgba(0,0,0,.4);opacity:0}
 #cta .l0{font-size:42px;font-weight:800;color:#ffd23f}
@@ -64,9 +65,8 @@ body{width:1080px;height:1920px;overflow:hidden;font-family:I,sans-serif;color:#
 <div class="capa" id="cPelu"></div>
 <div class="capa" id="cFondo"></div>
 <div id="sombra"></div>
-<div class="etq" id="etq1">✂️ Peluquería</div><div class="etq" id="etq2">🩺 Fisio</div>
-<div id="cal"><div class="an"><small id="calD">Calendario</small><b id="calT">Mañana</b></div></div>
-<div class="tel" id="agenda"><div class="scr"><div class="barra"><span>23:46</span><span>🔋</span></div><div class="tit">Contactos</div>
+<div id="cal"><div class="an"><small id="calD">+1 día</small><b id="calT">Mañana</b></div></div>
+<div class="tel" id="agenda"><div class="scr"><div class="barra"><span>23:45</span><span>🔋</span></div><div class="tit">Contactos</div>
  <div class="bus">🔍 <b id="busT"></b><span id="busC">|</span></div>
  <div id="filasA"><div class="fila"><i style="background:#7fa3d6"></i>Papá</div><div class="fila"><i style="background:#e0a84f"></i>Pablo curro</div><div class="fila"><i style="background:#8bb174"></i>Pizzería Roma</div><div class="fila"><i style="background:#e8799f"></i>Paula</div></div>
  <div id="nada"><div class="x">?</div><b>Ningún resultado</b><small>¿Cómo se llamaba la pelu…?</small></div></div></div>
@@ -75,13 +75,19 @@ body{width:1080px;height:1920px;overflow:hidden;font-family:I,sans-serif;color:#
  <div class="msgs"><div class="bu yo" id="m1"><span id="m1t"></span><small>23:47</small></div><div id="escr"><i></i><i></i><i></i></div>
   <div class="bu el" id="m2">¡Hola Dani! 😊 Tengo hueco el <b>martes a las 18:00</b>. ¿Te lo guardo?<small>23:47</small></div>
   <div class="bu yo" id="m3">¡Sí! 👍<small>23:47</small></div><div id="okCita">✓ Cita guardada · martes 18:00</div></div></div></div>
-<div id="hora">23:47</div>
+<div class="tel" id="ig"><div class="scr"><div class="barra"><span>23:47</span><span>🔋</span></div>
+ <div style="display:flex;align-items:center;gap:30px;padding:40px 40px 0"><div style="width:160px;height:160px;border-radius:50%;background:#fde7ee;border:7px solid #c0392b;display:flex;align-items:center;justify-content:center;font-size:80px">✂️</div>
+  <div style="font-size:30px;color:#444;display:flex;gap:28px;text-align:center"><div><b style="display:block;font-size:40px;color:#111">312</b>publicaciones</div><div><b style="display:block;font-size:40px;color:#111">2.140</b>seguidores</div></div></div>
+ <div style="padding:24px 40px 0"><b style="font-size:42px">Peluquería Sonia</b><div style="font-size:32px;color:#444;margin-top:6px;line-height:1.3">Corte, color y peinados 💇<br>Pide tu cita por WhatsApp 👇</div></div>
+ <div style="display:flex;gap:18px;padding:30px 40px 0"><div style="flex:1;text-align:center;font-weight:800;font-size:36px;padding:20px 0;border-radius:20px;background:#efefef">Seguir</div><div id="btWa" style="flex:1.3;text-align:center;font-weight:800;font-size:36px;padding:20px 0;border-radius:20px;background:#25d366;color:#fff">WhatsApp</div></div>
+ <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:36px"><i style="aspect-ratio:1;display:block;background:#f3d3dc"></i><i style="aspect-ratio:1;display:block;background:#e6d3c4"></i><i style="aspect-ratio:1;display:block;background:#d9c2a5"></i><i style="aspect-ratio:1;display:block;background:#cfe6ef"></i><i style="aspect-ratio:1;display:block;background:#f3d3dc"></i><i style="aspect-ratio:1;display:block;background:#e6d3c4"></i><i style="aspect-ratio:1;display:block;background:#d9c2a5"></i><i style="aspect-ratio:1;display:block;background:#cfe6ef"></i><i style="aspect-ratio:1;display:block;background:#f3d3dc"></i></div></div></div>
+<div class="dedo" id="dedo"></div>
 <div id="cap"></div>
-<div id="tarjeta"><h3>Mándaselo a tu <i>peluquero</i></h3><p>(o a tu fisio, o a tu dentista…)</p>
- <div class="cont"><div><div class="av" style="background:#fde7ee">✂️</div>Mi pelu<em id="ok1">✓</em></div><div><div class="av" style="background:#e3f6ea">🩺</div>Mi fisio<em id="ok2">✓</em></div></div></div>
+<div id="tarjeta"><h3>Mándaselo a tu <i>peluquero</i></h3><p>Seguro que no eres el único al que le pasa</p>
+ <div class="cont"><div><div class="av" style="background:#fde7ee">✂️</div>Mi peluquera<em id="ok1">✓</em></div></div></div>
 <svg id="avion" viewBox="0 0 100 100"><path d="M8 48 L92 10 L66 90 L48 58z" fill="#3b82f6"/><path d="M48 58 L92 10 L40 52z" fill="#1d4ed8"/></svg>
 <div id="gancho">¿Te pasa con<br><i>tu peluquero?</i></div>
-<div id="cta"><div class="l0">¿El negocio es tuyo?</div><div class="l1">Comenta<i id="yoT">CITA</i></div><div class="l2">y te mando la demo para probarla en tu móvil</div>
+<div id="cta"><div class="l0">¿La peluquería es tuya?</div><div class="l1">Comenta<i id="yoT">CITA</i></div><div class="l2">y te mando la demo para probarla en tu móvil</div>
  <div class="caja"><div class="av"><svg viewBox="0 0 52 52" width="52" height="52"><circle cx="26" cy="26" r="26" fill="#dbdbdb"/><circle cx="26" cy="20" r="9" fill="#fff"/><path d="M9 44 q3 -14 17 -14 q14 0 17 14 a26 26 0 0 1 -34 0z" fill="#fff"/></svg></div><span id="teclea"></span><b style="margin-left:auto;color:#3b82f6;font-size:34px">Publicar</b></div></div>
 <div id="flash"></div>
 <div id="marca">iando.xyz</div>
