@@ -1,0 +1,123 @@
+{
+ "fotos": [
+  {
+   "nombre": "ext-soria",
+   "url": "https://unsplash.com/photos/UBJOev2frg0",
+   "ancho": 1800,
+   "alto": 1000,
+   "foco_y": 0.5
+  },
+  {
+   "nombre": "ext-vina",
+   "url": "https://unsplash.com/photos/I2XrNatztiA",
+   "ancho": 1800,
+   "alto": 1000,
+   "foco_y": 0.5
+  },
+  {
+   "nombre": "ext-jardin",
+   "url": "https://unsplash.com/photos/lP2tg70MWlM",
+   "ancho": 1800,
+   "alto": 1000,
+   "foco_y": 0.5
+  },
+  {
+   "nombre": "ext-puerta",
+   "url": "https://unsplash.com/photos/_8B4QZo5W9Y",
+   "ancho": 1800,
+   "alto": 1000,
+   "foco_y": 0.5
+  },
+  {
+   "nombre": "ext-asturias",
+   "url": "https://unsplash.com/photos/R0SFo4NnhgU",
+   "ancho": 1800,
+   "alto": 1000,
+   "foco_y": 0.5
+  },
+  {
+   "nombre": "sal-vigas",
+   "url": "https://unsplash.com/photos/Fku4R8DiSAY",
+   "ancho": 900,
+   "alto": 675,
+   "foco_y": 0.5
+  },
+  {
+   "nombre": "sal-chimenea",
+   "url": "https://unsplash.com/photos/dSEvi19rV-8",
+   "ancho": 900,
+   "alto": 675,
+   "foco_y": 0.5
+  },
+  {
+   "nombre": "sal-fuego",
+   "url": "https://unsplash.com/photos/zkNxmzkBq_Q",
+   "ancho": 900,
+   "alto": 675,
+   "foco_y": 0.5
+  },
+  {
+   "nombre": "sal-cabana",
+   "url": "https://unsplash.com/photos/aqdQyt580zY",
+   "ancho": 900,
+   "alto": 675,
+   "foco_y": 0.5
+  },
+  {
+   "nombre": "hab-lino",
+   "url": "https://unsplash.com/photos/OZiflZqq0N0",
+   "ancho": 900,
+   "alto": 675,
+   "foco_y": 0.5
+  },
+  {
+   "nombre": "hab-buhardilla",
+   "url": "https://unsplash.com/photos/XcWIBvPPJzc",
+   "ancho": 900,
+   "alto": 675,
+   "foco_y": 0.5
+  },
+  {
+   "nombre": "coc-luz",
+   "url": "https://unsplash.com/photos/HtQ_GyMLX3w",
+   "ancho": 900,
+   "alto": 675,
+   "foco_y": 0.5
+  },
+  {
+   "nombre": "coc-mesa",
+   "url": "https://unsplash.com/photos/JXCyBAXyQ5c",
+   "ancho": 900,
+   "alto": 675,
+   "foco_y": 0.5
+  },
+  {
+   "nombre": "coc-ventana",
+   "url": "https://unsplash.com/photos/Hpms9qP2T_g",
+   "ancho": 900,
+   "alto": 675,
+   "foco_y": 0.5
+  },
+  {
+   "nombre": "coc-fregadero",
+   "url": "https://unsplash.com/photos/LG6Q-N1cA9w",
+   "ancho": 900,
+   "alto": 675,
+   "foco_y": 0.5
+  },
+  {
+   "nombre": "jar-porche",
+   "url": "https://unsplash.com/photos/n6eEjyOWWag",
+   "ancho": 900,
+   "alto": 675,
+   "foco_y": 0.5
+  },
+  {
+   "nombre": "jar-chimenea",
+   "url": "https://unsplash.com/photos/jwmbfQBaOSo",
+   "ancho": 900,
+   "alto": 675,
+   "foco_y": 0.5
+  }
+ ]
+}
