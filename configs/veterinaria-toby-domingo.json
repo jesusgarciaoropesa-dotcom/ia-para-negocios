@@ -1,0 +1,93 @@
+{
+ "slug": "veterinaria-toby-domingo",
+ "_nota": "Reel animado. Veterinaria: domingo por la noche el perro Toby no para de rascarse; no escribe en domingo; clínica cerrada; cita online «Consulta general» el lunes a las 18 con nota. Demo veterinaria-ejemplo. Palabra MASCOTA solo al final. Sin precios ni Oropesa.",
+ "palabra": "MASCOTA",
+ "musica": "suave",
+ "reparto": {
+  "narrador": {
+   "voz": "Achird",
+   "estilo": "Lee este texto en español de España (acento castellano peninsular), como un amigo que te cuenta algo que nos pasa a todos: cercano, con un punto de humor y complicidad, ritmo ágil, sin sonar a anuncio."
+  },
+  "elena": {
+   "voz": "Sulafat",
+   "estilo": "Lee este texto en español de España (acento castellano peninsular) como una mujer de unos treinta y cinco años hablando con cariño a su perro, un poco preocupada: natural, con algo de humor, nada de locutor."
+  },
+  "javier": {
+   "voz": "Algenib",
+   "estilo": "Lee este texto en español de España (acento castellano peninsular) como un veterinario de unos cuarenta años, tranquilo y cariñoso, leyendo la agenda en su clínica: natural, con algo de humor, nada de locutor."
+  }
+ },
+ "escenas": [
+  {
+   "quien": "narrador",
+   "voz": "Domingo por la noche. Y Toby no deja de rascarse.",
+   "clave": "rascarse.",
+   "ruta": "reels/9ae9b501f4c305cb.wav"
+  },
+  {
+   "quien": "elena",
+   "voz": "¿Qué te pasa, Toby? Para ya…",
+   "clave": "ya…",
+   "tono": "preocupada y cariñosa",
+   "ruta": "reels/c90213bc1c5c64a2.wav"
+  },
+  {
+   "quien": "elena",
+   "voz": "¿Escribo a la clínica? Es domingo… no van a contestar.",
+   "clave": "contestar.",
+   "tono": "dudando",
+   "ruta": "reels/77abea618dbcdc44.wav"
+  },
+  {
+   "quien": "narrador",
+   "voz": "Y la clínica, cerrada hasta el lunes.",
+   "clave": "lunes.",
+   "ruta": "reels/9c4379beaaac9df5.wav"
+  },
+  {
+   "quien": "elena",
+   "voz": "Mañana llamo… en el descanso del trabajo.",
+   "clave": "trabajo.",
+   "tono": "resignada",
+   "ruta": "reels/b4488559fe58c4fc.wav"
+  },
+  {
+   "quien": "narrador",
+   "voz": "Pero esta clínica tiene cita online.",
+   "clave": "online.",
+   "ruta": "reels/6caf057c8114482a.wav"
+  },
+  {
+   "quien": "elena",
+   "voz": "Consulta… el lunes a las seis… ¡Hecho!",
+   "clave": "¡Hecho!",
+   "tono": "aliviada al final",
+   "ruta": "reels/67e1c315d6fa9d63.wav"
+  },
+  {
+   "quien": "narrador",
+   "voz": "Sin llamar. Aunque sea domingo.",
+   "clave": "domingo.",
+   "ruta": "reels/19cbbb843b70623b.wav"
+  },
+  {
+   "quien": "javier",
+   "voz": "Toby, a las seis. Se rasca mucho. Así ya sé qué mirar.",
+   "clave": "mirar.",
+   "ruta": "reels/b685270846fa861e.wav"
+  },
+  {
+   "quien": "elena",
+   "voz": "¡Gracias, de verdad!",
+   "clave": "verdad!",
+   "tono": "muy agradecida",
+   "ruta": "reels/06e4238301ece749.wav"
+  },
+  {
+   "quien": "narrador",
+   "voz": "¿Tienes una clínica veterinaria? Comenta MASCOTA y te enseño cómo quedaría la tuya.",
+   "clave": "MASCOTA",
+   "ruta": "reels/b11e13ec4c315133.wav"
+  }
+ ]
+}

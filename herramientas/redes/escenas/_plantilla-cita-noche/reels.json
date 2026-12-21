@@ -1,0 +1,343 @@
+{
+ "taller-coche-domingo": {
+  "titulo": "«La luz del coche, un domingo» (taller, 22-12-2026)",
+  "icono": "🔧",
+  "negocio": "Taller Motor Sur",
+  "hora_web": "22:07",
+  "hero": "Tu coche,<br>en buenas manos",
+  "paso1": "1. ¿Qué necesitas?",
+  "servicios": [
+   "Diagnosis",
+   "Aceite",
+   "Frenos"
+  ],
+  "dias": [
+   "Lunes",
+   "Martes",
+   "Miérc."
+  ],
+  "horas": [
+   "*9:00",
+   "10:30",
+   "12:00"
+  ],
+  "confirmada": "Lunes · 9:00 · Diagnosis de avería",
+  "dormida": "🌙 El taller, cerrado…",
+  "agenda_dia": "Lunes",
+  "agenda_hora": "8:55",
+  "agenda": [
+   [
+    "8:30",
+    "Pre-ITV · M. Gil"
+   ],
+   [
+    "9:00",
+    "Diagnosis",
+    "Pablo",
+    "Luz naranja del motor",
+    "Reservada el domingo a las 22:07 · online"
+   ],
+   [
+    "10:30",
+    "Neumáticos · L. Sanz"
+   ]
+  ],
+  "gancho": "Domingo · 22:04<br><i>y se enciende una luz</i>",
+  "cta": "¿Tienes un taller?",
+  "C": {
+   "palabra": "TALLER",
+   "color": "#2b5d8a",
+   "cli": "pablo",
+   "due": "rosa",
+   "nombres": {
+    "pablo": [
+     "Pablo",
+     "#9fc4ff"
+    ],
+    "rosa": [
+     "Rosa",
+     "#ffc58f"
+    ]
+   },
+   "CLI": {
+    "ropa": "#3f7d5c",
+    "pant": "#2f3550",
+    "zap": "#222",
+    "pelo": "#4a3020",
+    "piel": "#e2ad86",
+    "corto": true
+   },
+   "DUE": {
+    "ropa": "#2f5d8f",
+    "pant": "#2f5d8f",
+    "zap": "#2b2b3d",
+    "pelo": "#6b3a1f",
+    "piel": "#d9a07a",
+    "pendiente": true
+   },
+   "reloj": [
+    "22:04",
+    "22:06",
+    "22:10"
+   ],
+   "s0": "coche",
+   "prop": "coche",
+   "modoS2": "llamada",
+   "fondo": "taller",
+   "badge": "Lun 9:00 ✓",
+   "keys": {
+    "horas": "estas",
+    "borra": "no",
+    "taps": [
+     "diagnosis",
+     "lunes",
+     "nueve",
+     "hecho"
+    ],
+    "cta": "tienes"
+   },
+   "nota": "luz naranja del motor",
+   "calle": {
+    "nombre": "Taller Motor Sur",
+    "icono": "🔧",
+    "cartel": [
+     "CERRADO",
+     "Abrimos el lunes",
+     "a las 9:00"
+    ]
+   },
+   "brazoS9": "cadera",
+   "brazoDueS9": "llave"
+  }
+ },
+ "estetica-unas-cena": {
+  "titulo": "«Las uñas, la noche antes de la cena» (estética, 23-12-2026)",
+  "icono": "💅",
+  "negocio": "Nerea Estética",
+  "hora_web": "00:06",
+  "hero": "Tus uñas,<br>como tú quieras",
+  "paso1": "1. ¿Qué te hacemos?",
+  "servicios": [
+   "Semiperm.",
+   "Gel",
+   "Cejas"
+  ],
+  "dias": [
+   "Viernes",
+   "Sábado",
+   "Lunes"
+  ],
+  "horas": [
+   "*10:00",
+   "11:30",
+   "17:00"
+  ],
+  "confirmada": "Viernes · 10:00 · Manicura semipermanente",
+  "dormida": "🌙 El centro, cerrado…",
+  "agenda_dia": "Viernes",
+  "agenda_hora": "9:55",
+  "agenda": [
+   [
+    "9:00",
+    "Cejas · S. Ruiz"
+   ],
+   [
+    "10:00",
+    "Semipermanente",
+    "Lucía",
+    "Rojo, para una cena",
+    "Reservada el jueves a las 00:06 · online"
+   ],
+   [
+    "11:30",
+    "Gel · M. Díaz"
+   ]
+  ],
+  "gancho": "Jueves · 00:04<br><i>y mira esas uñas</i>",
+  "cta": "¿Tienes un centro de estética?",
+  "C": {
+   "palabra": "BRILLO",
+   "color": "#b03a6f",
+   "cli": "lucia",
+   "due": "nerea",
+   "nombres": {
+    "lucia": [
+     "Lucía",
+     "#ff9bb3"
+    ],
+    "nerea": [
+     "Nerea",
+     "#ffd38f"
+    ]
+   },
+   "CLI": {
+    "ropa": "#4a6fa5",
+    "pant": "#2f3550",
+    "zap": "#f2f2f2",
+    "pelo": "#2a1a12",
+    "piel": "#e7b48f",
+    "pendiente": true
+   },
+   "DUE": {
+    "ropa": "#2b2b3d",
+    "pant": "#2b2b3d",
+    "zap": "#2b2b3d",
+    "pelo": "#b5651d",
+    "piel": "#f0c7a0",
+    "pendiente": true
+   },
+   "reloj": [
+    "00:04",
+    "00:06",
+    "00:10"
+   ],
+   "s0": "casa",
+   "prop": "unas",
+   "modoS2": "escribe",
+   "textoWA": "Hola Nerea, ¿tendrías hue",
+   "fondo": "salon",
+   "badge": "Vie 10:00 ✓",
+   "keys": {
+    "horas": "son",
+    "borra": "mejor",
+    "taps": [
+     "semipermanente",
+     "viernes",
+     "diez",
+     "hecho"
+    ],
+    "cta": "tienes"
+   },
+   "nota": "rojo, para una cena",
+   "calle": {
+    "nombre": "Nerea Estética",
+    "icono": "💅",
+    "cartel": [
+     "CERRADO",
+     "Abrimos mañana",
+     "a las 10:00"
+    ]
+   },
+   "unasColor": "#d6283f",
+   "unasViejo": "#e9b7b7",
+   "unasPelo": "#d6283f",
+   "brazoS9": "unas",
+   "brazoDueS9": "cadera",
+   "brazoMal": "unas",
+   "brazoFeliz": "unas"
+  }
+ },
+ "veterinaria-toby-domingo": {
+  "titulo": "«Toby no para de rascarse» (veterinaria, 26-12-2026)",
+  "icono": "🐾",
+  "negocio": "Veterinaria Huellas",
+  "hora_web": "21:47",
+  "hero": "Cuidamos<br>de los tuyos",
+  "paso1": "1. ¿Qué necesita?",
+  "servicios": [
+   "Consulta",
+   "Vacuna",
+   "Revisión"
+  ],
+  "dias": [
+   "Lunes",
+   "Martes",
+   "Miérc."
+  ],
+  "horas": [
+   "17:00",
+   "*18:00",
+   "19:00"
+  ],
+  "confirmada": "Lunes · 18:00 · Consulta general",
+  "dormida": "🌙 La clínica, cerrada…",
+  "agenda_dia": "Lunes",
+  "agenda_hora": "17:50",
+  "agenda": [
+   [
+    "17:00",
+    "Vacuna · Luna"
+   ],
+   [
+    "18:00",
+    "Consulta",
+    "Toby",
+    "Se rasca mucho",
+    "Reservada el domingo a las 21:47 · online"
+   ],
+   [
+    "19:00",
+    "Revisión · Coco"
+   ]
+  ],
+  "gancho": "Domingo · 21:40<br><i>y Toby, rascándose</i>",
+  "cta": "¿Tienes una clínica veterinaria?",
+  "C": {
+   "palabra": "MASCOTA",
+   "color": "#2f7d4a",
+   "cli": "elena",
+   "due": "javier",
+   "nombres": {
+    "elena": [
+     "Elena",
+     "#ff9bb3"
+    ],
+    "javier": [
+     "Javier",
+     "#8fe0b0"
+    ]
+   },
+   "CLI": {
+    "ropa": "#8a5cb8",
+    "pant": "#2f3550",
+    "zap": "#f2f2f2",
+    "pelo": "#5a3a22",
+    "piel": "#e7b48f",
+    "pendiente": true
+   },
+   "DUE": {
+    "ropa": "#3f9e6a",
+    "pant": "#3f9e6a",
+    "zap": "#2b2b3d",
+    "pelo": "#2a1a12",
+    "piel": "#d9a07a",
+    "corto": true,
+    "gafas": true
+   },
+   "reloj": [
+    "21:40",
+    "21:42",
+    "21:48"
+   ],
+   "s0": "casa",
+   "prop": "perro",
+   "modoS2": "escribe",
+   "textoWA": "Hola, mi perro no para de",
+   "fondo": "vet",
+   "badge": "Lun 18:00 ✓",
+   "keys": {
+    "horas": "domingo",
+    "borra": "no",
+    "taps": [
+     "consulta",
+     "lunes",
+     "seis",
+     "hecho"
+    ],
+    "cta": "tienes"
+   },
+   "nota": "se rasca mucho",
+   "calle": {
+    "nombre": "Veterinaria Huellas",
+    "icono": "🐾",
+    "cartel": [
+     "CERRADO",
+     "Abrimos el lunes",
+     "a las 17:00"
+    ]
+   },
+   "brazoS9": "cadera",
+   "brazoDueS9": "cadera"
+  }
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "slug": "estetica-unas-cena",
+ "_nota": "Reel animado. Estética: jueves a medianoche, mañana cena de empresa y uñas desconchadas; no escribe a esas horas; centro cerrado; cita online «Manicura semipermanente» el viernes a las 10 con nota. Demo unas-estetica-ejemplo. Palabra BRILLO solo al final. Sin precios ni Oropesa.",
+ "palabra": "BRILLO",
+ "musica": "suave",
+ "reparto": {
+  "narrador": {
+   "voz": "Achird",
+   "estilo": "Lee este texto en español de España (acento castellano peninsular), como un amigo que te cuenta algo que nos pasa a todos: cercano, con un punto de humor y complicidad, ritmo ágil, sin sonar a anuncio."
+  },
+  "lucia": {
+   "voz": "Leda",
+   "estilo": "Lee este texto en español de España (acento castellano peninsular) como una mujer de unos treinta años en su casa por la noche, hablando para sí misma: natural, con algo de humor, nada de locutor."
+  },
+  "nerea": {
+   "voz": "Despina",
+   "estilo": "Lee este texto en español de España (acento castellano peninsular) como una esteticista de unos treinta y cinco años, dueña del centro, alegre y cercana, leyendo la agenda por la mañana: natural, con algo de humor, nada de locutor."
+  }
+ },
+ "escenas": [
+  {
+   "quien": "narrador",
+   "voz": "Jueves, medianoche. Mañana es la cena de empresa… y mira esas uñas.",
+   "clave": "uñas.",
+   "ruta": "reels/3245db91849bb539.wav"
+  },
+  {
+   "quien": "lucia",
+   "voz": "Uf… así no voy.",
+   "clave": "voy.",
+   "tono": "fastidiada",
+   "ruta": "reels/725a9bb2fce89e76.wav"
+  },
+  {
+   "quien": "lucia",
+   "voz": "¿Le escribo a Nerea? Son las doce… mejor no.",
+   "clave": "no.",
+   "tono": "dudando, bajito",
+   "ruta": "reels/e519d3fe1371572a.wav"
+  },
+  {
+   "quien": "narrador",
+   "voz": "Y el centro, cerrado hasta mañana.",
+   "clave": "mañana.",
+   "ruta": "reels/061bc6a48e6f8e71.wav"
+  },
+  {
+   "quien": "lucia",
+   "voz": "Mañana llamo… y seguro que ya no hay hueco.",
+   "clave": "hueco.",
+   "tono": "resignada",
+   "ruta": "reels/f6d62728d709bd36.wav"
+  },
+  {
+   "quien": "narrador",
+   "voz": "Pero este centro tiene cita online.",
+   "clave": "online.",
+   "ruta": "reels/e22a8a29b972eee2.wav"
+  },
+  {
+   "quien": "lucia",
+   "voz": "Semipermanente… el viernes a las diez… ¡Hecho!",
+   "clave": "¡Hecho!",
+   "tono": "contenta al final",
+   "ruta": "reels/955b2ab72fb07eab.wav"
+  },
+  {
+   "quien": "narrador",
+   "voz": "Desde el sofá. A medianoche.",
+   "clave": "medianoche.",
+   "ruta": "reels/7ac7e2c3f78628f5.wav"
+  },
+  {
+   "quien": "nerea",
+   "voz": "Lucía, a las diez. Semipermanente, en rojo. ¡Perfecto!",
+   "clave": "¡Perfecto!",
+   "ruta": "reels/e54550efd168554d.wav"
+  },
+  {
+   "quien": "lucia",
+   "voz": "¡Me encantan!",
+   "clave": "encantan!",
+   "tono": "encantada",
+   "ruta": "reels/6df1db9f218b71ab.wav"
+  },
+  {
+   "quien": "narrador",
+   "voz": "¿Tienes un centro de estética? Comenta BRILLO y te enseño cómo quedaría el tuyo.",
+   "clave": "BRILLO",
+   "ruta": "reels/ccda783a31eda3b1.wav"
+  }
+ ]
+}

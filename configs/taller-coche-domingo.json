@@ -1,0 +1,93 @@
+{
+ "slug": "taller-coche-domingo",
+ "_nota": "Reel animado. Taller: domingo por la noche se enciende el testigo del motor; no llama a esas horas; taller cerrado hasta el lunes; cita online «Diagnosis de avería» el lunes a las 9 con nota. Demo taller-ejemplo. Palabra TALLER solo al final. Sin precios ni Oropesa.",
+ "palabra": "TALLER",
+ "musica": "suave",
+ "reparto": {
+  "narrador": {
+   "voz": "Achird",
+   "estilo": "Lee este texto en español de España (acento castellano peninsular), como un amigo que te cuenta algo que nos pasa a todos: cercano, con un punto de humor y complicidad, ritmo ágil, sin sonar a anuncio."
+  },
+  "pablo": {
+   "voz": "Iapetus",
+   "estilo": "Lee este texto en español de España (acento castellano peninsular) como un hombre de unos cuarenta años junto a su coche, hablando para sí mismo, algo preocupado: natural, con algo de humor, nada de locutor."
+  },
+  "rosa": {
+   "voz": "Kore",
+   "estilo": "Lee este texto en español de España (acento castellano peninsular) como una mecánica de unos cuarenta y cinco años, dueña del taller, resolutiva y cercana, leyendo la agenda por la mañana: natural, con algo de humor, nada de locutor."
+  }
+ },
+ "escenas": [
+  {
+   "quien": "narrador",
+   "voz": "Domingo, diez de la noche… y en el coche se enciende una luz naranja.",
+   "clave": "naranja.",
+   "ruta": "reels/3830b9518651f308.wav"
+  },
+  {
+   "quien": "pablo",
+   "voz": "¿Y esto? Mañana tengo que ir a trabajar…",
+   "clave": "trabajar…",
+   "tono": "preocupado",
+   "ruta": "reels/5673502f519dac71.wav"
+  },
+  {
+   "quien": "pablo",
+   "voz": "¿Llamo al taller? A estas horas… no me lo coge nadie.",
+   "clave": "nadie.",
+   "tono": "dudando",
+   "ruta": "reels/8d8058128e92fe1f.wav"
+  },
+  {
+   "quien": "narrador",
+   "voz": "Y el taller, cerrado hasta el lunes.",
+   "clave": "lunes.",
+   "ruta": "reels/400a76257ba3d5e0.wav"
+  },
+  {
+   "quien": "pablo",
+   "voz": "Mañana llamo a primera hora… si me acuerdo.",
+   "clave": "acuerdo.",
+   "tono": "resignado, medio dormido",
+   "ruta": "reels/097675d5e500a7e9.wav"
+  },
+  {
+   "quien": "narrador",
+   "voz": "Pero este taller tiene cita online.",
+   "clave": "online.",
+   "ruta": "reels/acdf4958efccf2aa.wav"
+  },
+  {
+   "quien": "pablo",
+   "voz": "Diagnosis… el lunes a las nueve… ¡Hecho!",
+   "clave": "¡Hecho!",
+   "tono": "aliviado al final",
+   "ruta": "reels/2d01b28bc87e6f4e.wav"
+  },
+  {
+   "quien": "narrador",
+   "voz": "Sin llamadas. Sin esperar al lunes.",
+   "clave": "lunes.",
+   "ruta": "reels/d602203216f07184.wav"
+  },
+  {
+   "quien": "rosa",
+   "voz": "Pablo, a las nueve. Luz del motor. Me lo dejó apuntado.",
+   "clave": "apuntado.",
+   "ruta": "reels/5c3b3bdcce6bc41b.wav"
+  },
+  {
+   "quien": "pablo",
+   "voz": "¡Así da gusto!",
+   "clave": "gusto!",
+   "tono": "contento",
+   "ruta": "reels/c41ef518a23c8291.wav"
+  },
+  {
+   "quien": "narrador",
+   "voz": "¿Tienes un taller? Comenta TALLER y te enseño cómo quedaría el tuyo.",
+   "clave": "TALLER",
+   "ruta": "reels/57f92fb7980120b5.wav"
+  }
+ ]
+}
