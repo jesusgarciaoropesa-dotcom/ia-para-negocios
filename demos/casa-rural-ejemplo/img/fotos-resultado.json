@@ -1,104 +1,145 @@
 [
  {
   "nombre": "ext-soria",
-  "url": "https://unsplash.com/photos/UBJOev2frg0",
-  "ok": false,
-  "error": "HTTP Error 401: Unauthorized"
- },
- {
-  "nombre": "ext-vina",
-  "url": "https://unsplash.com/photos/I2XrNatztiA",
-  "ok": false,
-  "error": "HTTP Error 401: Unauthorized"
+  "url": "https://images.unsplash.com/photo-1557393120-d3ee552f3736?w=2400&q=80&fm=jpg&fit=max",
+  "ok": true,
+  "archivo": "img/ext-soria.jpg",
+  "tamano": [
+   1800,
+   1000
+  ],
+  "kb": 413
  },
  {
   "nombre": "ext-jardin",
-  "url": "https://unsplash.com/photos/lP2tg70MWlM",
-  "ok": false,
-  "error": "HTTP Error 401: Unauthorized"
+  "url": "https://images.unsplash.com/photo-1727433837761-345c9b21b343?w=2400&q=80&fm=jpg&fit=max",
+  "ok": true,
+  "archivo": "img/ext-jardin.jpg",
+  "tamano": [
+   1800,
+   1000
+  ],
+  "kb": 322
  },
  {
   "nombre": "ext-puerta",
-  "url": "https://unsplash.com/photos/_8B4QZo5W9Y",
-  "ok": false,
-  "error": "HTTP Error 401: Unauthorized"
- },
- {
-  "nombre": "ext-asturias",
-  "url": "https://unsplash.com/photos/R0SFo4NnhgU",
-  "ok": false,
-  "error": "HTTP Error 401: Unauthorized"
+  "url": "https://images.unsplash.com/photo-1681875975232-87ec35a6889a?w=2400&q=80&fm=jpg&fit=max",
+  "ok": true,
+  "archivo": "img/ext-puerta.jpg",
+  "tamano": [
+   1800,
+   1000
+  ],
+  "kb": 383
  },
  {
   "nombre": "sal-vigas",
-  "url": "https://unsplash.com/photos/Fku4R8DiSAY",
-  "ok": false,
-  "error": "HTTP Error 401: Unauthorized"
+  "url": "https://images.unsplash.com/photo-1752942158170-38cd41c574d6?w=2400&q=80&fm=jpg&fit=max",
+  "ok": true,
+  "archivo": "img/sal-vigas.jpg",
+  "tamano": [
+   900,
+   675
+  ],
+  "kb": 107
  },
  {
   "nombre": "sal-chimenea",
-  "url": "https://unsplash.com/photos/dSEvi19rV-8",
-  "ok": false,
-  "error": "HTTP Error 401: Unauthorized"
+  "url": "https://images.unsplash.com/photo-1603283297903-81277ca7ce8f?w=2400&q=80&fm=jpg&fit=max",
+  "ok": true,
+  "archivo": "img/sal-chimenea.jpg",
+  "tamano": [
+   900,
+   675
+  ],
+  "kb": 75
  },
  {
   "nombre": "sal-fuego",
-  "url": "https://unsplash.com/photos/zkNxmzkBq_Q",
-  "ok": false,
-  "error": "HTTP Error 401: Unauthorized"
- },
- {
-  "nombre": "sal-cabana",
-  "url": "https://unsplash.com/photos/aqdQyt580zY",
-  "ok": false,
-  "error": "HTTP Error 401: Unauthorized"
+  "url": "https://images.unsplash.com/photo-1641910600937-5ea798de9fe6?w=2400&q=80&fm=jpg&fit=max",
+  "ok": true,
+  "archivo": "img/sal-fuego.jpg",
+  "tamano": [
+   900,
+   675
+  ],
+  "kb": 50
  },
  {
   "nombre": "hab-lino",
-  "url": "https://unsplash.com/photos/OZiflZqq0N0",
-  "ok": false,
-  "error": "HTTP Error 401: Unauthorized"
+  "url": "https://images.unsplash.com/photo-1552558636-f6a8f071c2b3?w=2400&q=80&fm=jpg&fit=max",
+  "ok": true,
+  "archivo": "img/hab-lino.jpg",
+  "tamano": [
+   900,
+   675
+  ],
+  "kb": 82
  },
  {
   "nombre": "hab-buhardilla",
-  "url": "https://unsplash.com/photos/XcWIBvPPJzc",
-  "ok": false,
-  "error": "HTTP Error 401: Unauthorized"
+  "url": "https://images.unsplash.com/photo-1662915358266-6c0f74197ccb?w=2400&q=80&fm=jpg&fit=max",
+  "ok": true,
+  "archivo": "img/hab-buhardilla.jpg",
+  "tamano": [
+   900,
+   675
+  ],
+  "kb": 85
  },
  {
   "nombre": "coc-luz",
-  "url": "https://unsplash.com/photos/HtQ_GyMLX3w",
-  "ok": false,
-  "error": "HTTP Error 401: Unauthorized"
+  "url": "https://images.unsplash.com/photo-1756063055150-5dbe9d5477a4?w=2400&q=80&fm=jpg&fit=max",
+  "ok": true,
+  "archivo": "img/coc-luz.jpg",
+  "tamano": [
+   900,
+   675
+  ],
+  "kb": 86
  },
  {
   "nombre": "coc-mesa",
-  "url": "https://unsplash.com/photos/JXCyBAXyQ5c",
-  "ok": false,
-  "error": "HTTP Error 401: Unauthorized"
+  "url": "https://images.unsplash.com/photo-1762186541075-c9d28c5a7507?w=2400&q=80&fm=jpg&fit=max",
+  "ok": true,
+  "archivo": "img/coc-mesa.jpg",
+  "tamano": [
+   900,
+   675
+  ],
+  "kb": 58
  },
  {
   "nombre": "coc-ventana",
-  "url": "https://unsplash.com/photos/Hpms9qP2T_g",
-  "ok": false,
-  "error": "HTTP Error 401: Unauthorized"
- },
- {
-  "nombre": "coc-fregadero",
-  "url": "https://unsplash.com/photos/LG6Q-N1cA9w",
-  "ok": false,
-  "error": "HTTP Error 401: Unauthorized"
+  "url": "https://images.unsplash.com/photo-1723478623136-7bd2353f5ce4?w=2400&q=80&fm=jpg&fit=max",
+  "ok": true,
+  "archivo": "img/coc-ventana.jpg",
+  "tamano": [
+   900,
+   675
+  ],
+  "kb": 146
  },
  {
   "nombre": "jar-porche",
-  "url": "https://unsplash.com/photos/n6eEjyOWWag",
-  "ok": false,
-  "error": "HTTP Error 401: Unauthorized"
+  "url": "https://images.unsplash.com/photo-1699558983397-c1fb75c3f1fa?w=2400&q=80&fm=jpg&fit=max",
+  "ok": true,
+  "archivo": "img/jar-porche.jpg",
+  "tamano": [
+   900,
+   675
+  ],
+  "kb": 133
  },
  {
   "nombre": "jar-chimenea",
-  "url": "https://unsplash.com/photos/jwmbfQBaOSo",
-  "ok": false,
-  "error": "HTTP Error 401: Unauthorized"
+  "url": "https://images.unsplash.com/photo-1666713838610-bbfe08cc930f?w=2400&q=80&fm=jpg&fit=max",
+  "ok": true,
+  "archivo": "img/jar-chimenea.jpg",
+  "tamano": [
+   900,
+   675
+  ],
+  "kb": 73
  }
 ]
