@@ -339,5 +339,158 @@
    "brazoS9": "cadera",
    "brazoDueS9": "cadera"
   }
+ },
+ "estetica-movil-no-para": {
+  "titulo": "«El móvil no para» (estética, contado por la esteticista, 23-12-2026)",
+  "icono": "💅",
+  "negocio": "Nerea Estética",
+  "hora_web": "18:14",
+  "ultvez": "en línea",
+  "hero": "Tus uñas,<br>como tú quieras",
+  "paso1": "1. ¿Qué te hacemos?",
+  "servicios": [
+   "Semiperm.",
+   "Gel",
+   "Cejas"
+  ],
+  "dias": [
+   "Sábado",
+   "Lunes",
+   "Martes"
+  ],
+  "horas": [
+   "10:00",
+   "*11:00",
+   "12:30"
+  ],
+  "confirmada": "Sábado · 11:00 · Manicura semipermanente",
+  "dormida": "🌙 —",
+  "agenda_dia": "Sábado",
+  "agenda_hora": "10:55",
+  "agenda": [
+   [
+    "10:00",
+    "Cejas · S. Ruiz"
+   ],
+   [
+    "11:00",
+    "Semipermanente",
+    "Lucía",
+    "Rojo, por favor",
+    "Reservada online"
+   ],
+   [
+    "12:30",
+    "Gel · M. Díaz"
+   ]
+  ],
+  "gancho": "Viernes · 17:40<br><i>y el móvil, sin parar</i>",
+  "cta": "¿Tienes un centro de estética?",
+  "C": {
+   "palabra": "BRILLO",
+   "color": "#b03a6f",
+   "nombres": {
+    "nerea": [
+     "Nerea",
+     "#ffd38f"
+    ],
+    "lucia": [
+     "Lucía",
+     "#ff9bb3"
+    ]
+   },
+   "reloj": [
+    "18:10"
+   ],
+   "unasColor": "#d6283f",
+   "calle": {
+    "nombre": "Nerea Estética",
+    "icono": "💅",
+    "cartel": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "fondo": "salon"
+  }
+ },
+ "veterinaria-lo-cuenta-toby": {
+  "titulo": "«Lo cuenta Toby» (veterinaria, narrada por el perro, 26-12-2026)",
+  "icono": "🐾",
+  "negocio": "Veterinaria Huellas",
+  "hora_web": "21:47",
+  "hero": "Cuidamos<br>de los tuyos",
+  "paso1": "1. ¿Qué necesita?",
+  "servicios": [
+   "Consulta",
+   "Vacuna",
+   "Revisión"
+  ],
+  "dias": [
+   "Lunes",
+   "Martes",
+   "Miérc."
+  ],
+  "horas": [
+   "17:00",
+   "*18:00",
+   "19:00"
+  ],
+  "confirmada": "Lunes · 18:00 · Consulta general",
+  "dormida": "🌙 —",
+  "agenda_dia": "Lunes",
+  "agenda_hora": "17:50",
+  "agenda": [
+   [
+    "17:00",
+    "Vacuna · Luna"
+   ],
+   [
+    "18:00",
+    "Consulta",
+    "Toby",
+    "Se rasca mucho",
+    "Reservada el domingo a las 21:47 · online"
+   ],
+   [
+    "19:00",
+    "Revisión · Coco"
+   ]
+  ],
+  "gancho": "Hola, soy Toby 🐾<br><i>y no paro de rascarme</i>",
+  "cta": "¿Tienes una clínica veterinaria?",
+  "C": {
+   "palabra": "MASCOTA",
+   "color": "#2f7d4a",
+   "nombres": {
+    "toby": [
+     "Toby",
+     "#ffd38f"
+    ],
+    "elena": [
+     "Elena",
+     "#ff9bb3"
+    ],
+    "javier": [
+     "Javier",
+     "#8fe0b0"
+    ]
+   },
+   "reloj": [
+    "21:40"
+   ],
+   "calle": {
+    "nombre": "Veterinaria Huellas",
+    "icono": "🐾",
+    "cartel": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "fondo": "vet",
+   "textoWA": "Hola, mi perro no para de"
+  }
  }
 }
