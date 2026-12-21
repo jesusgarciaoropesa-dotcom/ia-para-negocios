@@ -1,0 +1,94 @@
+{
+ "slug": "estetica-movil-no-para",
+ "_nota": "Reel animado (v2 estética, idea aprobada por Jesús el 21-12-2026): contado desde la esteticista. Nerea trabaja con las manos llenas de esmalte, el móvil no para de vibrar con «¿tienes hueco?», no puede contestar y la clienta se va a otro sitio; con cita online la clienta reserva sola y Nerea sigue trabajando tranquila. Demo unas-estetica-ejemplo (Manicura semipermanente). BRILLO solo al final. Sin precios ni Oropesa.",
+ "palabra": "BRILLO",
+ "musica": "suave",
+ "reparto": {
+  "narrador": {
+   "voz": "Achird",
+   "estilo": "Lee este texto en español de España (acento castellano peninsular), como un amigo que te cuenta algo que nos pasa a todos: cercano, con un punto de humor y complicidad, ritmo ágil, sin sonar a anuncio."
+  },
+  "nerea": {
+   "voz": "Despina",
+   "estilo": "Lee este texto en español de España (acento castellano peninsular) como una esteticista de unos treinta y cinco años, dueña de su centro, trabajando con una clienta, un poco agobiada pero con humor: natural, con algo de humor, nada de locutor."
+  },
+  "lucia": {
+   "voz": "Leda",
+   "estilo": "Lee este texto en español de España (acento castellano peninsular) como una mujer de unos treinta años en su casa mirando el móvil, algo impaciente: natural, con algo de humor, nada de locutor."
+  }
+ },
+ "escenas": [
+  {
+   "quien": "narrador",
+   "voz": "Viernes por la tarde. Nerea, con una clienta… y el móvil, sin parar.",
+   "clave": "parar.",
+   "ruta": "reels/3896ddeb410f3b35.wav"
+  },
+  {
+   "quien": "nerea",
+   "voz": "Ahora no puedo… tengo las manos llenas de esmalte.",
+   "clave": "esmalte.",
+   "tono": "agobiada, en voz baja",
+   "ruta": "reels/cf266e0237343343.wav"
+  },
+  {
+   "quien": "narrador",
+   "voz": "Un mensaje. Otro. Y otro más.",
+   "clave": "más.",
+   "ruta": "reels/f92200e7d94ee628.wav"
+  },
+  {
+   "quien": "lucia",
+   "voz": "¿Hola? Bueno… pues busco otro sitio.",
+   "clave": "sitio.",
+   "tono": "impaciente, resignada",
+   "ruta": "reels/f6cc6a3e7c055447.wav"
+  },
+  {
+   "quien": "nerea",
+   "voz": "Ya está. A ver… ¿veinte mensajes?",
+   "clave": "¿veinte",
+   "tono": "sorprendida",
+   "ruta": "reels/62a475f99f66b01b.wav"
+  },
+  {
+   "quien": "nerea",
+   "voz": "Y la del sábado… ya ha cogido en otro sitio.",
+   "clave": "sitio.",
+   "tono": "fastidiada",
+   "ruta": "reels/7352a1dafed9092f.wav"
+  },
+  {
+   "quien": "narrador",
+   "voz": "Con cita online, la clienta reserva sola.",
+   "clave": "sola.",
+   "ruta": "reels/2bcee90774baaf5d.wav"
+  },
+  {
+   "quien": "lucia",
+   "voz": "Semipermanente, el sábado a las once. ¡Hecho!",
+   "clave": "¡Hecho!",
+   "tono": "contenta",
+   "ruta": "reels/156d3638e623a63c.wav"
+  },
+  {
+   "quien": "narrador",
+   "voz": "Y tú sigues trabajando tranquila.",
+   "clave": "tranquila.",
+   "ruta": "reels/4decf5084eb36608.wav"
+  },
+  {
+   "quien": "nerea",
+   "voz": "Mira, otra cita más. Y sin soltar el pincel.",
+   "clave": "pincel.",
+   "tono": "contenta, tranquila",
+   "ruta": "reels/86d08363921710eb.wav"
+  },
+  {
+   "quien": "narrador",
+   "voz": "¿Tienes un centro de estética? Comenta BRILLO y te enseño cómo quedaría el tuyo.",
+   "clave": "BRILLO",
+   "ruta": "reels/ccda783a31eda3b1.wav"
+  }
+ ]
+}

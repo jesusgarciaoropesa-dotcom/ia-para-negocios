@@ -1,0 +1,96 @@
+{
+ "slug": "veterinaria-lo-cuenta-toby",
+ "_nota": "Reel animado (v2 veterinaria, idea aprobada por Jesús el 21-12-2026): lo narra el perro Toby con humor. Se rasca, su humana duda en escribir un domingo, al final pide cita online (Consulta, lunes 18:00, nota); el veterinario ya sabe qué le pasa. Demo veterinaria-ejemplo. MASCOTA solo al final (lo dice el narrador). Sin precios ni Oropesa.",
+ "palabra": "MASCOTA",
+ "musica": "suave",
+ "reparto": {
+  "narrador": {
+   "voz": "Achird",
+   "estilo": "Lee este texto en español de España (acento castellano peninsular), como un amigo que te cuenta algo que nos pasa a todos: cercano, con un punto de humor y complicidad, ritmo ágil, sin sonar a anuncio."
+  },
+  "toby": {
+   "voz": "Fenrir",
+   "estilo": "Lee este texto en español de España (acento castellano peninsular) como un perro simpático y un poco pícaro que cuenta su propia historia a cámara, con mucha gracia y complicidad, ritmo ágil: natural, con algo de humor, nada de locutor."
+  },
+  "elena": {
+   "voz": "Sulafat",
+   "estilo": "Lee este texto en español de España (acento castellano peninsular) como una mujer de unos treinta y cinco años hablando para sí misma, preocupada por su perro: natural, con algo de humor, nada de locutor."
+  },
+  "javier": {
+   "voz": "Algenib",
+   "estilo": "Lee este texto en español de España (acento castellano peninsular) como un veterinario de unos cuarenta años, tranquilo y cariñoso, hablando a un perro: natural, con algo de humor, nada de locutor."
+  }
+ },
+ "escenas": [
+  {
+   "quien": "toby",
+   "voz": "Hola, soy Toby. Y llevo toda la tarde rascándome.",
+   "clave": "rascándome.",
+   "ruta": "reels/fbc22576acd50c51.wav"
+  },
+  {
+   "quien": "toby",
+   "voz": "Mi humana me mira preocupada… y luego mira el móvil.",
+   "clave": "móvil.",
+   "ruta": "reels/267d321234edb3e2.wav"
+  },
+  {
+   "quien": "elena",
+   "voz": "¿Escribo a la clínica? Es domingo… no van a contestar.",
+   "clave": "contestar.",
+   "tono": "dudando",
+   "ruta": "reels/3037d764cb70ea5b.wav"
+  },
+  {
+   "quien": "toby",
+   "voz": "Y lo deja. Otra vez.",
+   "clave": "vez.",
+   "tono": "resignado, con humor",
+   "ruta": "reels/515c1d2963f5ed5a.wav"
+  },
+  {
+   "quien": "toby",
+   "voz": "Pero esta vez pulsó un botón distinto.",
+   "clave": "distinto.",
+   "ruta": "reels/35eb9d9d3fbae8de.wav"
+  },
+  {
+   "quien": "elena",
+   "voz": "Consulta… el lunes a las seis… ¡Hecho!",
+   "clave": "¡Hecho!",
+   "tono": "aliviada al final",
+   "ruta": "reels/b7189ebcb2b557f7.wav"
+  },
+  {
+   "quien": "toby",
+   "voz": "Y se quedó tan tranquila. Yo también, la verdad.",
+   "clave": "verdad.",
+   "ruta": "reels/0341e73cd0e09bd0.wav"
+  },
+  {
+   "quien": "toby",
+   "voz": "El lunes, el veterinario ya sabía lo que me pasaba.",
+   "clave": "pasaba.",
+   "ruta": "reels/e01701d2357c2182.wav"
+  },
+  {
+   "quien": "javier",
+   "voz": "Toby, ¿tú eres el que se rasca tanto? A ver esa oreja.",
+   "clave": "oreja.",
+   "ruta": "reels/b251740a9d54c778.wav"
+  },
+  {
+   "quien": "toby",
+   "voz": "Me dio un premio. Bueno… dos.",
+   "clave": "dos.",
+   "tono": "muy contento",
+   "ruta": "reels/7e04830268fe3981.wav"
+  },
+  {
+   "quien": "narrador",
+   "voz": "¿Tienes una clínica veterinaria? Comenta MASCOTA y te enseño cómo quedaría la tuya.",
+   "clave": "MASCOTA",
+   "ruta": "reels/b11e13ec4c315133.wav"
+  }
+ ]
+}
