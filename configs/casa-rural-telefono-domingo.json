@@ -1,0 +1,94 @@
+{
+ "slug": "casa-rural-telefono-domingo",
+ "_nota": "Reel animado (22-12-2026). Casa rural contada desde la dueña: Carmen come con la familia y el teléfono no para; libreta, calendario de pared y mensajes; ya no sabe si dio el sábado; el huésped se va a otra casa con calendario online. Con reservas online el huésped ve las noches libres y reserva (viernes y sábado, 4 personas). Demo casa-rural-ejemplo. ESCAPADA solo al final. Sin precios ni Oropesa.",
+ "palabra": "ESCAPADA",
+ "musica": "suave",
+ "reparto": {
+  "narrador": {
+   "voz": "Achird",
+   "estilo": "Lee este texto en español de España (acento castellano peninsular), como un amigo que te cuenta algo que nos pasa a todos: cercano, con un punto de humor y complicidad, ritmo ágil, sin sonar a anuncio."
+  },
+  "carmen": {
+   "voz": "Gacrux",
+   "estilo": "Lee este texto en español de España (acento castellano peninsular) como una mujer de unos cincuenta y cinco años, dueña de una casa rural en un pueblo, cariñosa y algo liada: natural, con algo de humor, nada de locutor."
+  },
+  "huesped": {
+   "voz": "Orus",
+   "estilo": "Lee este texto en español de España (acento castellano peninsular) como un hombre de unos cuarenta años que busca una casa rural para un fin de semana con amigos, simpático: natural, con algo de humor, nada de locutor."
+  }
+ },
+ "escenas": [
+  {
+   "quien": "narrador",
+   "voz": "Domingo, comiendo con la familia… y el teléfono de la casa rural, sonando.",
+   "clave": "sonando.",
+   "ruta": "reels/7bcfd8e466f67928.wav"
+  },
+  {
+   "quien": "carmen",
+   "voz": "¿Sí? ¿Para el puente? Espere, que miro la libreta…",
+   "clave": "libreta…",
+   "tono": "atareada, amable",
+   "ruta": "reels/3dc2dfdc54bccae4.wav"
+  },
+  {
+   "quien": "narrador",
+   "voz": "La libreta, el calendario de la cocina, los mensajes…",
+   "clave": "mensajes…",
+   "ruta": "reels/dd3137b012fc9b07.wav"
+  },
+  {
+   "quien": "carmen",
+   "voz": "¿El sábado lo di ya? Ay, no me acuerdo.",
+   "clave": "acuerdo.",
+   "tono": "agobiada, con humor",
+   "ruta": "reels/e07b29d1a06f7560.wav"
+  },
+  {
+   "quien": "huesped",
+   "voz": "Bueno… lo miro en otra casa, que tienen calendario.",
+   "clave": "calendario.",
+   "tono": "educado pero decidido",
+   "ruta": "reels/95c3c56faaadbcbb.wav"
+  },
+  {
+   "quien": "narrador",
+   "voz": "Con reservas online, el calendario se ve solo.",
+   "clave": "solo.",
+   "ruta": "reels/073e657417a32856.wav"
+  },
+  {
+   "quien": "huesped",
+   "voz": "Viernes y sábado… cuatro personas… ¡Hecho!",
+   "clave": "¡Hecho!",
+   "tono": "contento al final",
+   "ruta": "reels/b1a6e7cd8e05b646.wav"
+  },
+  {
+   "quien": "narrador",
+   "voz": "Sin llamadas. Y sin dar dos veces la misma noche.",
+   "clave": "noche.",
+   "ruta": "reels/f98762fec0a7128c.wav"
+  },
+  {
+   "quien": "carmen",
+   "voz": "Mira, otra reserva. Y yo comiendo tranquila.",
+   "clave": "tranquila.",
+   "tono": "contenta y tranquila",
+   "ruta": "reels/763ea950b6e5299c.wav"
+  },
+  {
+   "quien": "huesped",
+   "voz": "¡Qué maravilla de casa!",
+   "clave": "casa!",
+   "tono": "encantado",
+   "ruta": "reels/7d5f6e72357c571f.wav"
+  },
+  {
+   "quien": "narrador",
+   "voz": "¿Tienes una casa rural? Comenta ESCAPADA y te enseño cómo quedaría la tuya.",
+   "clave": "ESCAPADA",
+   "ruta": "reels/726ef4135fbf3d02.wav"
+  }
+ ]
+}

@@ -492,5 +492,79 @@
    "fondo": "vet",
    "textoWA": "Hola, mi perro no para de"
   }
+ },
+ "casa-rural-telefono-domingo": {
+  "titulo": "«El teléfono de la casa rural» (casa rural, contado desde la dueña)",
+  "icono": "🏡",
+  "negocio": "Tu Casa Rural",
+  "hora_web": "15:40",
+  "ultvez": "en línea",
+  "hero": "Escápate<br>al campo",
+  "paso1": "1.",
+  "servicios": [
+   "a",
+   "b",
+   "c"
+  ],
+  "dias": [
+   "a",
+   "b",
+   "c"
+  ],
+  "horas": [
+   "*a",
+   "b",
+   "c"
+  ],
+  "confirmada": "—",
+  "dormida": "🏡 —",
+  "agenda_dia": "—",
+  "agenda_hora": "—",
+  "agenda": [
+   [
+    "",
+    "—"
+   ],
+   [
+    "",
+    "—",
+    "—",
+    "—",
+    "—"
+   ],
+   [
+    "",
+    "—"
+   ]
+  ],
+  "gancho": "Domingo, comiendo<br><i>y el teléfono, sin parar</i>",
+  "cta": "¿Tienes una casa rural?",
+  "C": {
+   "palabra": "ESCAPADA",
+   "color": "#b45a32",
+   "nombres": {
+    "carmen": [
+     "Carmen",
+     "#ffc58f"
+    ],
+    "huesped": [
+     "Álex",
+     "#9fc4ff"
+    ]
+   },
+   "reloj": [
+    "15:30"
+   ],
+   "calle": {
+    "nombre": "Tu Casa Rural",
+    "icono": "🏡",
+    "cartel": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "fondo": "vet"
+  }
  }
 }

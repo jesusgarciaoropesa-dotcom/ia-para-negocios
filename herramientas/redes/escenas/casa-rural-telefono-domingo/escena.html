@@ -1,0 +1,118 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:I;src:url(file:///home/claude/ia-para-negocios/herramientas/redes/fuentes/inter-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:I;src:url(file:///home/claude/ia-para-negocios/herramientas/redes/fuentes/inter-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:I;src:url(file:///home/claude/ia-para-negocios/herramientas/redes/fuentes/inter-latin-400-normal.woff2);font-weight:400}
+/* «El teléfono de la casa rural» (casa rural, contado desde la dueña): generado con _plantilla-cita-noche. ESCAPADA solo al final. Sin precios. */
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;overflow:hidden;font-family:I,sans-serif;color:#fff;position:relative;background:#e9eef5}
+.capa{position:absolute;inset:0;z-index:1;display:none;transform-origin:540px 960px}
+.capa svg{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#sombra{position:absolute;left:0;right:0;top:0;height:640px;background:linear-gradient(rgba(14,20,34,.55),rgba(14,20,34,0));z-index:2}
+#cap{position:absolute;z-index:6;top:256px;left:60px;right:60px;text-align:center;font-weight:800;font-size:72px;line-height:1.12;text-shadow:0 4px 18px rgba(0,0,0,.5)}
+#cap span{display:inline-block;margin:0 9px}
+#cap .k{background:#ffd23f;color:#1f1f1f;padding:0 12px;border-radius:12px;text-shadow:none}
+#gancho{position:absolute;z-index:7;top:56px;left:0;right:0;text-align:center;font-weight:900;font-size:84px;line-height:1.08;color:#fff;text-shadow:0 6px 24px rgba(0,0,0,.55)}
+#gancho i{font-style:normal;background:#ffd23f;color:#1f1f1f;padding:0 18px;border-radius:16px}
+#flash{position:absolute;inset:0;z-index:5;background:#fff;opacity:0;pointer-events:none}
+.etqX{position:absolute;z-index:3;left:40px;font-weight:800;font-size:46px;padding:8px 26px;border-radius:22px;color:#fff;display:none}
+#etq1{top:1090px;background:#3d5a80}#etq2{top:1836px;background:#5f8a4a}
+.tel{position:absolute;z-index:4;left:190px;top:480px;width:700px;height:1300px;border-radius:80px;background:#0b0b14;border:16px solid #2b2b3d;box-shadow:0 40px 120px rgba(0,0,0,.5);overflow:hidden;display:none;color:#1f1f1f}
+.tel .scr{position:absolute;inset:0;background:#fff}
+.barra{display:flex;justify-content:space-between;padding:26px 50px 0;font-size:34px;font-weight:800;color:#111}
+#agenda .tit{font-size:64px;font-weight:800;padding:40px 44px 20px}
+#agenda .bus{margin:0 40px 10px;background:#efeff4;border-radius:24px;padding:22px 28px;font-size:44px;color:#111;display:flex;gap:18px;align-items:center}
+#agenda .bus span{color:#3b82f6}
+#agenda .fila{display:flex;align-items:center;gap:24px;padding:24px 44px;border-bottom:2px solid #eee;font-size:40px;font-weight:600}
+#agenda .fila i{width:80px;height:80px;border-radius:50%;flex:none}
+#nada{text-align:center;margin-top:110px;opacity:0}
+#nada .x{width:150px;height:150px;border-radius:50%;background:#fde3e6;color:#d6283f;font-size:96px;font-weight:900;margin:0 auto 26px;display:flex;align-items:center;justify-content:center}
+#nada b{display:block;font-size:56px;color:#d6283f}#nada small{display:block;font-size:36px;color:#777;margin-top:14px;font-weight:600}
+#wa .scr{background:#efe7dd}
+#wa .msgs{padding:30px 28px;display:flex;flex-direction:column;gap:22px}
+.bu{max-width:540px;padding:22px 26px 16px;border-radius:30px;font-size:40px;line-height:1.25;box-shadow:0 3px 6px rgba(0,0,0,.08);opacity:0}
+.bu small{display:block;text-align:right;font-size:24px;color:#777;margin-top:6px}
+.yo{align-self:flex-end;background:#d7f8c4;border-top-right-radius:8px}.el{align-self:flex-start;background:#fff;border-top-left-radius:8px}
+#escr{align-self:flex-start;background:#fff;border-radius:30px;padding:24px 30px;display:flex;gap:12px;opacity:0}#escr i{width:18px;height:18px;border-radius:50%;background:#999}
+#okCita{align-self:center;background:#1f8a4c;color:#fff;font-weight:800;font-size:40px;padding:18px 36px;border-radius:40px;opacity:0;margin-top:10px}
+#hora{position:absolute;z-index:6;left:0;right:0;margin:auto;top:420px;width:fit-content;background:#1b2340;color:#ffd23f;font-weight:900;font-size:64px;padding:4px 30px;border-radius:24px;border:5px solid #ffd23f;opacity:0}
+#cal{position:absolute;z-index:4;left:690px;top:640px;width:330px;height:360px;display:none}
+#cal .an{position:absolute;inset:0;background:#fff;border-radius:26px;box-shadow:0 20px 50px rgba(0,0,0,.3);overflow:hidden}
+#cal .an:before{content:"";position:absolute;left:0;right:0;top:0;height:90px;background:#d6283f}
+#cal .an b{position:absolute;left:12px;right:12px;top:0;bottom:0;padding-top:96px;display:flex;align-items:center;justify-content:center;text-align:center;color:#1b2340;font-size:56px;font-weight:900;line-height:1.08}
+#cal .an small{position:absolute;left:0;right:0;top:20px;text-align:center;color:#fff;font-size:38px;font-weight:800;white-space:nowrap}
+#tarjeta{position:absolute;z-index:7;left:50px;right:50px;top:90px;background:#fff;color:#1b2340;border-radius:44px;padding:34px 36px 30px;box-shadow:0 24px 70px rgba(0,0,0,.35);opacity:0;text-align:center}
+#tarjeta h3{font-size:68px;font-weight:900;line-height:1.08}#tarjeta h3 i{font-style:normal;background:#ffd23f;padding:0 14px;border-radius:14px}
+#tarjeta p{font-size:42px;font-weight:600;color:#555;margin-top:10px}
+#tarjeta .cont{display:flex;justify-content:center;gap:90px;margin-top:26px}
+#tarjeta .cont>div{position:relative;font-size:34px;font-weight:800;color:#333}
+#tarjeta .cont .av{width:124px;height:124px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:62px}
+#tarjeta .cont em{position:absolute;right:-10px;top:-8px;width:58px;height:58px;border-radius:50%;background:#1f8a4c;color:#fff;font-style:normal;font-size:38px;font-weight:900;display:flex;align-items:center;justify-content:center;opacity:0}
+.dedo{position:absolute;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.6);border:7px solid rgba(255,255,255,.95);box-shadow:0 0 0 4px rgba(0,0,0,.25);opacity:0;z-index:8}
+#web .wsec{padding:34px 40px 12px;font-size:32px;font-weight:800;color:#444}
+#web .wfila{display:flex;gap:16px;padding:0 40px}
+#web .wfila i{flex:1;font-style:normal;text-align:center;font-size:36px;font-weight:700;padding:22px 0;border-radius:22px;background:#fff;border:3px solid #e2dad2;color:#333}
+#web .wfila i.on{background:#c0392b;border-color:#c0392b;color:#fff}
+#avion{position:absolute;z-index:8;width:110px;height:110px;opacity:0;left:0;top:0}
+#cta{position:absolute;z-index:8;left:30px;right:30px;bottom:95px;border-radius:40px;background:rgba(20,26,44,.95);color:#fff;text-align:center;padding:18px 30px 26px;box-shadow:0 14px 50px rgba(0,0,0,.4);opacity:0}
+#cta .l0{font-size:42px;font-weight:800;color:#ffd23f}
+#cta .l1{font-size:76px;font-weight:800;white-space:nowrap}#cta .l1 i{font-style:normal;background:#ffd23f;color:#1a1208;padding:0 20px;border-radius:18px;margin-left:14px;display:inline-block;box-shadow:0 0 0 6px rgba(255,210,63,.35)}
+#cta .l2{font-size:36px;font-weight:600;margin-top:8px;white-space:nowrap;opacity:.9}
+#cta .caja{margin:16px auto 0;width:760px;background:#fff;border-radius:50px;padding:12px 26px;display:flex;align-items:center;gap:20px;color:#111;font-size:38px;text-align:left}
+#cta .av{width:52px;height:52px;border-radius:50%;overflow:hidden;flex:none;line-height:0}
+#marca{position:absolute;z-index:9;bottom:40px;right:60px;font-weight:600;font-size:34px;opacity:.85;text-shadow:0 3px 12px rgba(0,0,0,.7)}
+
+#web .wnota{margin:8px 40px 0;background:#fff;border:3px solid #e2dad2;border-radius:22px;padding:18px 24px;font-size:34px;color:#333;min-height:76px}
+#web .wfila i.on{background:#b45a32;border-color:#b45a32;color:#fff}
+#web .wfila i{font-size:32px}
+#agendaL{position:absolute;z-index:4;left:150px;top:450px;width:780px;background:#fff;border-radius:40px;box-shadow:0 30px 90px rgba(0,0,0,.35);color:#1b2340;display:none;overflow:hidden}
+#agendaL .h{background:#b45a32;color:#fff;padding:26px 36px;font-size:40px;font-weight:800;display:flex;justify-content:space-between}
+#agendaL .r{display:flex;gap:22px;padding:24px 36px;border-bottom:2px solid #eef1f4;font-size:38px;align-items:center}
+#agendaL .r b{width:120px;color:#b45a32}
+#agendaL .r.nu{background:#fff6d6}
+#agendaL small{display:block;font-size:30px;color:#777;font-weight:600}
+</style></head><body>
+<script src="frases.js"></script><script src="palabras.js"></script>
+<div class="capa" id="cCasa"></div>
+<div class="capa" id="cCara"></div>
+<div class="capa" id="cCalle"></div>
+<div class="capa" id="cCoche"></div>
+<div class="capa" id="cFondo"></div>
+<div class="capa" id="cClin"></div>
+<div id="sombra"></div>
+<div class="tel" id="wa"><div class="scr"><div style="background:#1f7a5a;color:#fff;padding:0 0 24px"><div class="barra" style="color:#fff"><span>15:30</span><span>🔋</span></div>
+ <div style="display:flex;align-items:center;gap:22px;padding:20px 30px 0"><i style="width:90px;height:90px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:50px">🏡</i><div><b style="display:block;font-size:42px">Tu Casa Rural</b><small style="font-size:30px;opacity:.85">en línea</small></div></div></div>
+ <div class="msgs"></div>
+ <div style="position:absolute;left:20px;right:20px;bottom:24px;display:flex;gap:16px;align-items:center"><div style="flex:1;background:#fff;border-radius:40px;padding:22px 28px;font-size:38px;color:#111;min-height:88px"><span id="waInT"></span><span id="waCur" style="color:#1f7a5a">|</span></div><div style="width:88px;height:88px;border-radius:50%;background:#1f7a5a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:40px">➤</div></div></div></div>
+<div id="reloj" style="position:absolute;z-index:6;left:0;right:0;margin:auto;top:640px;width:fit-content;background:#d6283f;color:#fff;font-weight:900;font-size:86px;padding:4px 34px;border-radius:28px;box-shadow:0 10px 40px rgba(0,0,0,.4);opacity:0">🌙 15:30</div>
+<div class="tel" id="web"><div class="scr" style="background:#f4f8f9">
+ <div class="barra"><span>15:40</span><span>🔋</span></div>
+ <div style="margin:18px 30px 0;background:#e6eef0;border-radius:22px;padding:12px 22px;font-size:28px;color:#666">🔒 Tu Casa Rural · Reservas online</div>
+ <div id="w_home" style="position:absolute;left:0;right:0;top:150px;bottom:0;background:#f4f8f9">
+  <div style="margin:30px 30px 0;height:360px;border-radius:30px;background:linear-gradient(135deg,#bfe3e8,#e9f6f7);display:flex;align-items:flex-end;padding:30px;font-size:58px;font-weight:900;color:#13545d;line-height:1.05">Escápate<br>al campo</div>
+  <div id="w_pide" style="margin:40px 40px 0;background:#b45a32;color:#fff;text-align:center;font-weight:900;font-size:50px;padding:30px 0;border-radius:34px">Ver noches libres</div>
+  <div style="margin:26px 40px 0;font-size:32px;color:#555;text-align:center">Mira las noches libres y reserva</div></div>
+ <div id="w_form">
+ <div class="wsec" style="display:flex;justify-content:space-between;align-items:center"><span>Elige tus noches</span><span style="font-size:30px;color:#888">Enero</span></div>
+ <div id="w_cal" style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:10px 30px 0"></div>
+ <div style="display:flex;gap:18px;margin:14px 34px 0;font-size:24px;color:#777"><span>▨ Ocupada</span><span style="color:#b45a32">■ Tu estancia</span></div>
+ <div class="wsec">¿Cuántos sois?</div>
+ <div style="display:flex;align-items:center;gap:26px;margin:6px 40px 0"><i id="w_menos" style="font-style:normal;width:80px;height:80px;border-radius:50%;border:3px solid #e2dad2;display:flex;align-items:center;justify-content:center;font-size:48px">−</i><b id="w_np" style="font-size:44px;min-width:200px;text-align:center">2 personas</b><i id="w_mas" style="font-style:normal;width:80px;height:80px;border-radius:50%;border:3px solid #e2dad2;display:flex;align-items:center;justify-content:center;font-size:48px">+</i></div>
+ <div id="w_res" style="margin:30px 40px 0;background:#b45a32;color:#fff;text-align:center;font-weight:900;font-size:46px;padding:24px 0;border-radius:30px;opacity:.45">Reservar</div></div>
+ <div id="w_ok" style="position:absolute;inset:0;background:rgba(244,248,249,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0">
+  <div id="w_chk" style="width:200px;height:200px;border-radius:50%;background:#1f8a4c;color:#fff;font-size:130px;font-weight:900;display:flex;align-items:center;justify-content:center">✓</div>
+  <b style="font-size:64px;color:#1b2340;margin-top:34px">¡Reserva hecha!</b><div style="font-size:40px;color:#555;margin-top:14px;font-weight:600">Vie 15 – Dom 17 · 2 noches · 4 personas</div><div style="font-size:30px;color:#888;margin-top:30px">Te mandamos un recordatorio por correo</div></div>
+</div></div>
+<div id="dormida" style="position:absolute;z-index:6;left:60px;right:60px;top:1600px;background:#1b2340;color:#fff;border-radius:34px;padding:22px 30px;font-size:40px;font-weight:800;text-align:center;opacity:0;box-shadow:0 14px 40px rgba(0,0,0,.4)">🗓️ Cada noche, reservada <span style="color:#ffd23f">una sola vez</span></div>
+<div id="agendaL"><div class="h"><span>Agenda · —</span><span>—</span></div>
+ <div class="r"><b></b><div>—</div></div>
+ <div class="r nu" id="agM"><b></b><div>— · <b style="width:auto;color:#1b2340">—</b><small>📝 «—»</small><small style="color:#b45a32">—</small></div></div>
+ <div class="r"><b></b><div>—</div></div></div>
+<div id="toast" style="position:absolute;z-index:7;left:90px;right:90px;top:480px;background:#fff;border-radius:34px;padding:22px 28px;display:flex;gap:22px;align-items:center;box-shadow:0 16px 50px rgba(0,0,0,.35);opacity:0;color:#1b2340"><div style="width:84px;height:84px;border-radius:22px;background:#b45a32;color:#fff;font-size:48px;display:flex;align-items:center;justify-content:center">🏡</div><div><div style="font-size:28px;color:#888">Reservas online · ahora</div><b style="font-size:40px">Nueva reserva</b><div style="font-size:34px">Vie y sáb · 4 personas</div></div></div>
+<div class="dedo" id="dedo"></div>
+<div id="cap"></div>
+<div id="gancho">Domingo, comiendo<br><i>y el teléfono, sin parar</i></div>
+<div id="cta"><div class="l0">¿Tienes una casa rural?</div><div class="l1">Comenta<i id="yoT">ESCAPADA</i></div><div class="l2">y te mando la demo para probarla en tu móvil</div>
+ <div class="caja"><div class="av"><svg viewBox="0 0 52 52" width="52" height="52"><circle cx="26" cy="26" r="26" fill="#dbdbdb"/><circle cx="26" cy="20" r="9" fill="#fff"/><path d="M9 44 q3 -14 17 -14 q14 0 17 14 a26 26 0 0 1 -34 0z" fill="#fff"/></svg></div><span id="teclea"></span><b style="margin-left:auto;color:#3b82f6;font-size:34px">Publicar</b></div></div>
+<div id="flash"></div>
+<div id="marca">iando.xyz</div>
+<script src="conf.js"></script><script src="logica.js"></script></body></html>
