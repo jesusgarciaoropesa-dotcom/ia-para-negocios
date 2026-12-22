@@ -31,6 +31,7 @@ function brazo(s,tipo,ropa,piel,id){
  if(tipo==="mejilla"||tipo==="hielo")return `<g id="${id||""}"><path d="M${X(78)} 186 q${X(60)} -16 ${X(10)} -84" stroke="${ropa}" stroke-width="34" fill="none" stroke-linecap="round"/>${tipo==="hielo"?`<rect x="${X(86)-30}" y="70" width="60" height="56" rx="16" fill="#9fd8f5" stroke="#5fb0dc" stroke-width="5"/><path d="M${X(86)-14} 84 l10 10 M${X(86)+4} 80 l10 10" stroke="#fff" stroke-width="5"/>`:""}<circle cx="${X(84)}" cy="${tipo==="hielo"?128:104}" r="21" fill="${piel}"/></g>`;
  if(tipo==="tablet")return `<g id="${id||""}"><path d="M${X(78)} 186 q${X(40)} 60 ${X(-30)} 100" stroke="${ropa}" stroke-width="34" fill="none" stroke-linecap="round"/><g transform="translate(${X(10)} 250) rotate(${s*-8})"><rect x="-70" y="-50" width="140" height="100" rx="12" fill="#17162b"/><rect x="-60" y="-40" width="120" height="80" rx="6" fill="#bfe3e8"/><rect x="-48" y="-28" width="70" height="10" rx="4" fill="#1e7f8c"/><rect x="-48" y="-8" width="90" height="8" rx="4" fill="#ffd23f"/><rect x="-48" y="10" width="60" height="8" rx="4" fill="#8fb5bb"/></g><circle cx="${X(48)}" cy="286" r="19" fill="${piel}"/></g>`;
  if(tipo==="unas")return `<g id="${id||""}"><path d="M${X(78)} 186 q${X(70)} 40 ${X(70)} -10" stroke="${ropa}" stroke-width="34" fill="none" stroke-linecap="round"/><g transform="translate(${X(150)} 160)"><circle r="22" fill="${piel}"/>${[-14,-5,4,13].map((x,i)=>`<rect x="${x-3}" y="-40" width="8" height="22" rx="4" fill="${piel}"/><rect x="${x-3}" y="-42" width="8" height="9" rx="4" fill="${C.unasPelo||"#d6283f"}"/>`).join("")}</g></g>`;
+ if(tipo==="oreja")return `<g id="${id||""}"><path d="M${X(78)} 186 q${X(50)} -40 ${X(-2)} -96" stroke="${ropa}" stroke-width="34" fill="none" stroke-linecap="round"/><g transform="translate(${X(64)} 70) rotate(${s*12})"><rect x="-14" y="-34" width="28" height="60" rx="7" fill="#17162b"/></g><circle cx="${X(72)}" cy="92" r="19" fill="${piel}"/></g>`;
  if(tipo==="toca")return `<g id="${id||""}"><path d="M${X(78)} 186 q${X(70)} 20 ${X(110)} -20" stroke="${ropa}" stroke-width="34" fill="none" stroke-linecap="round"/><circle cx="${X(190)}" cy="164" r="19" fill="${piel}"/></g>`;
  if(tipo==="llave")return `<g id="${id||""}"><path d="M${X(78)} 186 q${X(70)} 20 ${X(110)} -20" stroke="${ropa}" stroke-width="34" fill="none" stroke-linecap="round"/><circle cx="${X(190)}" cy="164" r="19" fill="${piel}"/><g transform="translate(${X(214)} 150) rotate(${s*20})"><circle r="12" fill="none" stroke="#c9a227" stroke-width="6"/><path d="M10 0 h30 M30 0 v10 M38 0 v8" stroke="#c9a227" stroke-width="6"/></g></g>`;
  if(tipo==="pincel")return `<g id="${id||""}"><path d="M${X(78)} 186 q${X(60)} 30 ${X(96)} 10" stroke="${ropa}" stroke-width="34" fill="none" stroke-linecap="round"/><g id="${id}pin"><circle cx="${X(176)}" cy="196" r="19" fill="${piel}"/><path d="M${X(176)} 196 L${X(232)} 150" stroke="#2b2b3d" stroke-width="9" stroke-linecap="round"/><circle cx="${X(236)}" cy="146" r="7" fill="${C.unasColor||"#d6283f"}"/></g></g>`;
@@ -227,7 +228,7 @@ const CLIN_B=`<svg viewBox="0 0 1080 1920">${fondoNegocio(true)}<g transform="tr
  <g transform="translate(190 900) scale(1.3)">${persona("cl",conJ(ELENA,{pie:true,der:"cadera",izq:"cadera"}))}</g>
  <g transform="translate(470 900) scale(1.3)">${persona("ld",conJ(JAVIER,{pie:true,der:"toca",izq:"regazo"}))}</g></svg>`;
 const PREMIO=`<svg viewBox="0 0 1080 1920"><rect width="1080" height="1920" fill="#e3f2ea"/><rect y="1350" width="1080" height="570" fill="#c6d9cd"/>
- <g transform="translate(680 1180) scale(3)">${perro("pz",{})}</g>${hueso(250,1520,1.6,"h1")}${hueso(250,1680,1.6,"h2")}</svg>`;
+ <g transform="translate(680 1180) scale(3)">${perro("pz",{})}</g>${hueso(230,1180,2.8,"h1")}${hueso(300,1400,2.8,"h2")}</svg>`;
 // ---------- planos ----------
 const CORTES=[0,fr(1),fr(2),fr(3),fr(4),fr(5),fr(6),fr(7),fr(8),fr(9),fr(10)];
 const TAP=["consulta","lunes","seis","hecho"].map(k=>TW(k,F[5][0]));
@@ -247,7 +248,7 @@ window.render=function(t){
  let pz=1;PUNCH.forEach(p=>{if(p&&t>p-.05&&t<p+.6)pz+=.12*Math.exp(-(t-p)*5)*cl((t-p+.05)/.05)});
  const larga=(t1-t0)>3.6, sub=larga&&u>.5;
  const zoomBase=({0:1.06,1:1,3:1,6:1.08,7:1.02,8:1.02,9:1,10:1.04}[S]||1)*(sub&&[0,1,6,8,9,10].includes(S)?1.2:1);
- const desp=sub?({0:"translate(40px,-120px)",6:"translate(-40px,-40px)",8:"translate(80px,-40px)",9:"translate(-60px,-80px)",1:"translate(0,-60px)"}[S]||""):"";
+ const desp=sub?({0:"translate(40px,-120px)",6:"translate(-40px,-40px)",8:"translate(80px,-40px)",9:"translate(60px,-20px)",1:"translate(0,-60px)"}[S]||""):"";
  $(capa).style.transform=`scale(${pz*(zoomBase+.04*u)}) ${desp}`;
  ["wa","web"].forEach(id=>$(id).style.transform=`scale(${pz})`);$("dedo").style.opacity=0;
  let fl=0;if(larga&&u>=.5&&u<.5+.14/(t1-t0))fl=.25;CORTES.slice(1).forEach(c=>{if(t>=c&&t<c+.14)fl=.35*(1-(t-c)/.14)});$("flash").style.opacity=fl;
@@ -272,7 +273,7 @@ window.render=function(t){
   rasca("np",t,false);at("npcab","transform",`translate(-110 -50) rotate(${t>=tOreja?-10+Math.sin(t*8)*3:Math.sin(t*2)*3})`);bocaPerro("np",t,"toby");}
  if(S===9){bocaPerro("pz",t,"toby");at("pzcola","transform",`rotate(${Math.sin(t*16)*18} 70 -10)`);
   const h1=t>=tPremio-.1?sal((t-tPremio+.1)/.3):0, h2=t>=tDos-.1?sal((t-tDos+.1)/.3):0;
-  at("h1","transform",`translate(250 1520) scale(${1.6*Math.max(0,h1)}) rotate(-10)`);at("h2","transform",`translate(320 1680) scale(${1.6*Math.max(0,h2)}) rotate(12)`);}
+  at("h1","transform",`translate(230 1180) scale(${2.8*Math.max(0,h1)}) rotate(-10)`);at("h2","transform",`translate(300 1400) scale(${2.8*Math.max(0,h2)}) rotate(12)`);}
  if(S===10){boca("sf",t,"elena",BOCA_FELIZ);at("sfcab","transform",`rotate(${Math.sin(t*2)*3} 0 60)`);at("fpcola","transform",`rotate(${Math.sin(t*14)*16} 70 -10)`);}
  ctaFin(t,tC);
 };
