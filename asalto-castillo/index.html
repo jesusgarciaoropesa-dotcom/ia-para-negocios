@@ -109,7 +109,7 @@ function encaja(){var w=innerWidth,h=innerHeight,b=document.body,t=document.getE
 .hoja header{display:flex;justify-content:space-between;align-items:center;gap:8px}.hoja h2{font-size:34px}.hoja .cer{min-height:44px;padding:0 16px;background:var(--tinta);color:#fff;font-weight:700}
 #lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#lista button{min-height:62px;background:#fff8e8;text-align:left;padding:7px 10px;display:grid;line-height:1.15}#lista b{font-size:19px;font-weight:700}#lista small{font-size:15px;font-weight:500}#lista .ya{background:#cfe3bd}#lista :disabled{opacity:.45}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:4px 6px;text-align:right;font-weight:600}td:first-child,th:first-child{text-align:left}tr.e0 td:first-child{border-left:6px solid var(--rojo)}tr.e1 td:first-child{border-left:6px solid var(--azul)}tr.yo{background:#ffd35c99}
-.hoja h2{flex:1}.hoja .seg{background:var(--rojo)}.hoja .sal{background:#cdbb94;color:var(--tinta)}.ayu{font-size:16px;font-weight:500}
+.hoja h2{flex:1}.hoja .seg{background:var(--rojo)}.hoja .sal{background:#cdbb94;color:var(--tinta)}.ayu{font-size:16px;font-weight:500}#diag{font-size:13px;overflow-wrap:anywhere}
 .ap .hoja{left:50%;right:auto;transform:translateX(-50%);width:min(680px,94%);max-height:98%}.ap #lista{grid-template-columns:repeat(4,minmax(0,1fr))}.ap #ajustes{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}#pausa table{font-size:16px}.bajo #pausa td,.bajo #pausa th{padding:1px 6px}
 </style>
 <section id="tienda" class="hoja" hidden aria-label="Comprar"><header><h2 id="t-din"></h2><button class="cer" id="t-rap">Compra rápida</button><button class="cer" id="t-cer">Listo</button></header><div id="lista"></div></section>
@@ -117,8 +117,9 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,t
  <div id="ajustes"><div class="fila"><span>Sensibilidad</span><div class="pasos" role="group" aria-label="Sensibilidad"><button id="sen0" aria-label="Menos">−</button><span id="sen"></span><button id="sen1" aria-label="Más">+</button></div></div>
  <div class="fila"><span>Ayuda</span><div class="gr" role="group" aria-label="Ayuda al apuntar"><button data-op="ayu" data-v="0">No</button><button data-op="ayu" data-v="1">Normal</button><button data-op="ayu" data-v="2">Alta</button></div></div>
  <div class="fila"><span>Disparo</span><div class="gr" role="group" aria-label="Disparo automático"><button data-op="auto" data-v="false">Con el botón</button><button data-op="auto" data-v="true">Automático</button></div></div>
- <div class="fila"><span>Sonido</span><div class="gr" role="group" aria-label="Sonido"><button data-op="son" data-v="true">Sí</button><button data-op="son" data-v="false">No</button></div></div></div>
- <p class="ayu" id="ayu"></p></section>
+ <div class="fila"><span>Sonido</span><div class="gr" role="group" aria-label="Sonido"><button data-op="son" data-v="true">Sí</button><button data-op="son" data-v="false">No</button></div></div>
+ <div class="fila"><span>Gráficos</span><div class="gr" role="group" aria-label="Gráficos"><button data-op="lig" data-v="false">Normales</button><button data-op="lig" data-v="true">Ligeros</button></div></div></div>
+ <p class="ayu" id="ayu"></p><p class="ayu" id="diag"></p></section>
 
 </div>
 <style>
@@ -134,7 +135,7 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,t
 <button class="sec" id="r-fuera">Volver al menú</button></div></div>
 <script>window.onerror=m=>{const c=document.querySelector('#carga span');if(c)c.textContent='No se ha podido arrancar el 3D en este navegador. Prueba con Chrome o Safari actualizados.'}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>if(navigator.deviceMemory<4)window.TEX_CHICA=1</script>
-<script src="datos.js?v=20261223b"></script><script src="texturas.js?v=20261223b"></script><script src="mapa.js?v=20261223b"></script><script src="negocios.js?v=20261223b"></script><script src="fachadas.js?v=20261223b"></script><script src="mundo.js?v=20261223b"></script><script src="pueblo.js?v=20261223b"></script><script src="vehiculos.js?v=20261223b"></script><script src="figuras.js?v=20261223b"></script><script src="soldados.js?v=20261223b"></script><script src="red.js?v=20261223b"></script>
-<script>requestAnimationFrame(()=>setTimeout(()=>{const s=document.createElement('script');s.src='juego.js?v=20261223b';document.body.append(s)},30))</script>
+<script>try{if(navigator.deviceMemory<4||JSON.parse(localStorage.getItem('asalto-op')||'{}').lig)window.TEX_CHICA=1}catch(e){}</script>
+<script src="datos.js?v=20261223c"></script><script src="texturas.js?v=20261223c"></script><script src="mapa.js?v=20261223c"></script><script src="negocios.js?v=20261223c"></script><script src="fachadas.js?v=20261223c"></script><script src="mundo.js?v=20261223c"></script><script src="pueblo.js?v=20261223c"></script><script src="vehiculos.js?v=20261223c"></script><script src="figuras.js?v=20261223c"></script><script src="soldados.js?v=20261223c"></script><script src="red.js?v=20261223c"></script>
+<script>requestAnimationFrame(()=>setTimeout(()=>{const s=document.createElement('script');s.src='juego.js?v=20261223c';document.body.append(s)},30))</script>
 </body></html>

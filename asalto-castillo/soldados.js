@@ -16,7 +16,7 @@ const CARAS = ['corta', 'barba', 'braga'].map(tipo => { const t = lienzo(512, 25
   if (tipo == 'braga') { const q = g.createLinearGradient(0, 146, 0, 256); q.addColorStop(0, '#3a3732'); q.addColorStop(1, '#23211e'); g.fillStyle = q; g.beginPath(); g.moveTo(0, 150); g.quadraticCurveTo(X, 134, w, 150); g.lineTo(w, h); g.lineTo(0, h); g.fill(); g.strokeStyle = '#0006'; g.lineWidth = 3; for (let i = 0; i < 6; i++) { g.beginPath(); g.moveTo(60, 168+i*14); g.quadraticCurveTo(X, 152+i*17, 452, 168+i*14); g.stroke(); } }
   g.fillStyle = '#241710'; g.globalAlpha = .85; g.fillRect(0, 60, 150, 70); g.fillRect(362, 60, 150, 70); g.globalAlpha = 1; }); t.encoding = THREE.sRGBEncoding; return t; });
 const mats = piel => ({ tela: new THREE.MeshPhongMaterial({ vertexColors: true, map: tCamo, normalMap: nPliegue, normalScale: new THREE.Vector2(.75, .75), specular: 0x0a0a09, shininess: 8, skinning: piel }), equipo: new THREE.MeshPhongMaterial({ vertexColors: true, normalMap: nNailon, normalScale: new THREE.Vector2(.4, .4), specular: 0x121211, shininess: 12, skinning: piel }), caras: piel ? CARAS.map(map => new THREE.MeshPhongMaterial({ vertexColors: true, map, specular: 0x15100d, shininess: 14, skinning: true })) : [] });
-const MP = mats(true), MV = mats(false);
+const MP = mats(true), MV = mats(false); if (window.TEX_CHICA) for (const m of [MP.tela, MP.equipo, MV.tela, MV.equipo]) m.normalMap = null;
 
 /* ---- modelador ---- */
 const H = { raiz: 0, torso: 1, pecho: 2, cabeza: 3, homD: 4, codD: 5, manD: 6, homI: 7, codI: 8, manI: 9, musD: 10, rodD: 11, pieD: 12, musI: 13, rodI: 14, pieI: 15 };
