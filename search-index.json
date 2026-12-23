@@ -844,5 +844,11 @@
 "desc": "Cómo un taller mecánico pequeño puede usar la IA y la cita online para dar citas, preparar presupuestos y avisar al cliente sin vivir pegado al teléfono.",
 "cat": "Por Sector",
 "url": "articulos/ia-talleres-mecanicos.html"
+},
+{
+"title": "IA para casas rurales: reservas directas, mensajes a huéspedes y el registro de viajeros",
+"desc": "Cómo una casa rural pequeña puede usar la IA y una web con reservas para recibir reservas directas, atender a huéspedes y cumplir con el registro de viajeros.",
+"cat": "Por Sector",
+"url": "articulos/ia-casas-rurales.html"
 }
 ]
