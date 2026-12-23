@@ -34,7 +34,7 @@ function encaja(){var w=innerWidth,h=innerHeight,b=document.body,t=document.getE
 
 <style>
 #menu{display:none;position:absolute;inset:0;flex-direction:column;justify-content:space-between;pointer-events:none}[data-est=menu] #menu{display:flex}#menu>*{pointer-events:auto}
-#menu header{padding:calc(16px + var(--sa)) calc(18px + var(--sr)) 0 calc(18px + var(--sl))}#menu h1{font-size:clamp(62px,calc(var(--W)*.105),120px);line-height:.82;max-width:5ch;text-shadow:0 2px 14px #0009}#menu header p{margin-top:10px;font-size:19px;text-shadow:0 1px 6px #000c;max-width:min(30ch,calc(var(--W)*.42))}body:not(.ap) #menu header p{max-width:none}
+#menu header{padding:calc(16px + var(--sa)) calc(18px + var(--sr)) 0 calc(18px + var(--sl))}#menu h1{font-size:clamp(62px,calc(var(--W)*.105),120px);line-height:.82;max-width:5ch;text-shadow:0 2px 14px #0009}#menu #num{font-size:16px}#menu header p{margin-top:10px;font-size:19px;text-shadow:0 1px 6px #000c;max-width:min(30ch,calc(var(--W)*.42))}body:not(.ap) #menu header p{max-width:none}
 .panel{background:var(--piedra);color:var(--tinta);padding:14px calc(16px + var(--sr)) calc(14px + var(--sb)) calc(16px + var(--sl));display:grid;gap:9px}
 .fila{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;gap:8px}.fila>span{font-weight:700}
 .gr{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px;background:#d3c3a0}.gr button{min-height:44px;font-weight:700;padding:0 4px}.gr [aria-pressed=true]{background:var(--tinta);color:#fff}
@@ -44,7 +44,7 @@ function encaja(){var w=innerWidth,h=innerHeight,b=document.body,t=document.getE
 .ap #menu .panel{position:absolute;right:0;top:0;bottom:0;width:min(410px,51%);align-content:center;padding-top:calc(8px + var(--sa));overflow:auto}
 .bajo .panel{gap:5px}.bajo .gr button{min-height:35px;font-size:16px;padding:0 1px}.bajo .fila{grid-template-columns:92px minmax(0,1fr)}.bajo .ir{min-height:46px;font-size:28px}.bajo .panel{gap:4px}.bajo #menu h1{font-size:74px}.bajo .osm{font-size:12px}
 </style>
-<section id="menu"><header><h1>Asalto al Castillo</h1><p id="lema"></p></header>
+<section id="menu"><header><h1>Asalto al Castillo</h1><p id="lema"></p><p id="num"></p></header>
  <div class="panel">
   <div class="fila"><span>Mapa</span><div class="gr" role="group" aria-label="Mapa"><button data-op="mapa" data-v="castillo">Castillo</button><button data-op="mapa" data-v="navarro">Navarro</button><button data-op="mapa" data-v="ferial">Ferial</button><button data-op="mapa" data-v="plaza">Plaza</button></div></div>
   <div class="fila"><span>Modo</span><div class="gr" role="group" aria-label="Modo"><button data-op="modo" data-v="rondas">Rondas</button><button data-op="modo" data-v="refriega">Refriega</button><button data-op="modo" data-v="escalada">Escalada</button></div></div>
@@ -80,9 +80,11 @@ function encaja(){var w=innerWidth,h=innerHeight,b=document.body,t=document.getE
 #t-mir{right:calc(134px + var(--sr));bottom:calc(96px + var(--sb));width:66px;height:66px}#t-sal{right:calc(18px + var(--sr));bottom:calc(182px + var(--sb))}#t-rec{right:calc(98px + var(--sr));bottom:calc(178px + var(--sb));width:54px;height:54px}#t-aga{right:calc(112px + var(--sr));bottom:calc(20px + var(--sb))}#t-gra{right:calc(172px + var(--sr));bottom:calc(176px + var(--sb));width:54px;height:54px}#t-gra em{position:absolute;right:-3px;top:-4px;background:#fff;color:#1d1712;width:20px;border-radius:9px;font:700 14px/18px "Saira Condensed"}
 #palo{position:absolute;width:128px;height:128px;border-radius:50%;border:2px solid #fff6;background:#1d171238;left:calc(48px + var(--sl));bottom:calc(30px + var(--sb));pointer-events:none}#palo::before{content:"";position:absolute;left:50%;top:-15px;margin-left:-10px;border:10px solid #0000;border-top:0;border-bottom:9px solid #fff8}#palo.co{border-color:var(--oro)}#palo.co::before{border-bottom-color:var(--oro)}#palo i{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:#fff9}
 #usar{position:absolute;left:50%;bottom:calc(104px + var(--sb));transform:translateX(-50%);min-height:46px;padding:0 18px;background:var(--oro);color:var(--tinta);font-weight:800;font-size:19px;white-space:nowrap;touch-action:none}
-#b-com{position:absolute;left:calc(124px + var(--sl));top:calc(66px + var(--sa));min-height:44px;padding:0 14px;background:#2f7a3d;font-weight:800;font-size:18px}
+#b-com{position:absolute;left:calc(124px + var(--sl));top:calc(84px + var(--sa));min-height:44px;padding:0 14px;background:#2f7a3d;font-weight:800;font-size:18px}
 #armas{display:none}.tactil #armas{position:absolute;left:50%;bottom:calc(50px + var(--sb));transform:translateX(-50%);display:flex;gap:3px;pointer-events:auto}#armas button{min-height:44px;padding:0 11px;background:#1d171280;font-size:15px;font-weight:700;white-space:nowrap;touch-action:none}#armas [aria-pressed=true]{background:#fffc;color:var(--tinta);text-shadow:none}
 .tactil #vida{left:auto;right:calc(50% + 4px)}.tactil #bal{right:auto;left:calc(50% + 1px)}
+#racha{position:absolute;left:calc(124px + var(--sl));top:calc(60px + var(--sa));font-size:15px}#premios{position:absolute;right:calc(64px + var(--sr));top:calc(8px + var(--sa));display:flex;flex-direction:row-reverse;gap:4px;pointer-events:auto}#premios button{min-height:44px;padding:0 6px;background:var(--oro);color:var(--tinta);font-weight:800;font-size:15px;text-shadow:none;touch-action:none;animation:late .5s 3 alternate}@keyframes late{to{background:#fff}}
+#eleg{position:absolute;left:50%;bottom:calc(100px + var(--sb));transform:translateX(-50%);display:flex;gap:3px;align-items:center;pointer-events:auto;white-space:nowrap}#eleg span{background:#1d1712b8;padding:0 9px;line-height:44px}#eleg button{min-height:44px;padding:0 11px;background:#1d1712b8;font-weight:700;touch-action:none}#eleg [aria-pressed=true]{background:#fff;color:var(--tinta);text-shadow:none}
 #cifra{position:absolute;left:calc(50% + 24px);top:calc(50% - 38px);font:800 24px/1 "Saira Extra Condensed",sans-serif;color:var(--oro);opacity:0}
 #abate{position:absolute;left:0;right:0;top:63%;text-align:center;font-size:19px;opacity:0}#abate b{color:var(--oro);font-weight:800}
 #marcas b{position:absolute;left:0;top:0;width:28px;height:28px;margin:-14px;background:#1d1712a8;color:var(--oro);text-align:center;font:800 19px/28px "Saira Condensed",sans-serif;transform-origin:50% 50%}#marcas b.c{background:var(--oro);color:var(--tinta);text-shadow:none}#marcas small{position:absolute;left:-20px;right:-20px;top:28px;font:600 14px/16px "Saira Condensed",sans-serif;color:#fff;text-shadow:0 1px 3px #000}
@@ -91,7 +93,7 @@ function encaja(){var w=innerWidth,h=innerHeight,b=document.body,t=document.getE
 <div id="hud"><div id="visor" hidden></div><div id="dano"></div><div id="de"></div>
  <canvas id="mapa" width="208" height="208" aria-hidden="true"></canvas><div id="pesas"></div><div id="mic"></div>
  <div id="marca"><b id="m0">0</b><span id="reloj">1:45</span><b id="m1">0</b></div><div id="vivos"><span></span><span></span></div><div id="bajas"></div>
- <div id="mira"><i></i><i></i><i></i><i></i></div><div id="toque"></div><div id="marcas"></div><div id="abate"></div><div id="cifra"></div><div id="armas"></div>
+ <div id="mira"><i></i><i></i><i></i><i></i></div><div id="toque"></div><div id="marcas"></div><div id="abate"></div><div id="cifra"></div><div id="racha"></div><div id="premios"></div><div id="eleg" hidden></div><div id="armas"></div>
  <div id="aviso" role="status"></div><div id="prog" hidden><span></span><i><b></b></i></div>
  <div id="vida"><b>100</b><small></small></div><button id="bal" aria-label="Cambiar de arma"><small></small><b></b></button><button id="pausar" aria-label="Pausa"></button><div id="blanco"></div></div>
 <div id="tac"><div id="palo"><i></i></div>
@@ -136,6 +138,6 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,t
 <script>window.onerror=m=>{const c=document.querySelector('#carga span');if(c)c.textContent='No se ha podido arrancar el 3D en este navegador. Prueba con Chrome o Safari actualizados.'}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>try{if(navigator.deviceMemory<4||JSON.parse(localStorage.getItem('asalto-op')||'{}').lig)window.TEX_CHICA=1}catch(e){}</script>
-<script src="datos.js?v=20261223d"></script><script src="texturas.js?v=20261223d"></script><script src="mapa.js?v=20261223d"></script><script src="negocios.js?v=20261223d"></script><script src="fachadas.js?v=20261223d"></script><script src="mundo.js?v=20261223d"></script><script src="pueblo.js?v=20261223d"></script><script src="vehiculos.js?v=20261223d"></script><script src="figuras.js?v=20261223d"></script><script src="soldados.js?v=20261223d"></script><script src="red.js?v=20261223d"></script>
-<script>requestAnimationFrame(()=>setTimeout(()=>{const s=document.createElement('script');s.src='juego.js?v=20261223d';document.body.append(s)},30))</script>
+<script src="datos.js?v=20261223e"></script><script src="texturas.js?v=20261223e"></script><script src="mapa.js?v=20261223e"></script><script src="negocios.js?v=20261223e"></script><script src="fachadas.js?v=20261223e"></script><script src="mundo.js?v=20261223e"></script><script src="pueblo.js?v=20261223e"></script><script src="vehiculos.js?v=20261223e"></script><script src="figuras.js?v=20261223e"></script><script src="soldados.js?v=20261223e"></script><script src="red.js?v=20261223e"></script>
+<script>requestAnimationFrame(()=>setTimeout(()=>{const s=document.createElement('script');s.src='juego.js?v=20261223e';document.body.append(s)},30))</script>
 </body></html>
