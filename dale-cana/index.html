@@ -126,21 +126,21 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;background:rad
 <div class="capa" id="red" hidden><div class="cenefa"><h2>Jugar con amigos</h2><p id="r-txt" role="status"></p><div class="vsel" role="group" aria-label="Tu vehículo"><button data-vs="-1" aria-label="Vehículo anterior">‹</button><span><b></b><small></small></span><button data-vs="1" aria-label="Vehículo siguiente">›</button><button class="vcol" aria-label="Cambiar color"><i></i></button></div>
 <form id="r-form" class="v-pide" autocomplete="off"><label>Tu nombre<input id="r-mote" maxlength="12" autocapitalize="words" spellcheck="false" enterkeyhint="next"></label><button type="button" class="ir solo" id="r-crea">Crear una sala</button><button type="button" class="sec solo" id="r-vuelve" hidden></button><label class="cf">Código de la sala<input id="r-cod" maxlength="5" autocapitalize="characters" spellcheck="false" autocorrect="off" enterkeyhint="go"></label><button class="sec" id="r-entra">Entrar en la sala</button></form>
 <div class="v-lista"><p>Tu sala está abierta. Este es el código:</p><p class="cod grande"></p><ul class="gentes"></ul><button class="sec manda">Mandar enlace</button><button class="ir" id="r-ya">¡A pasear!</button><button class="ir az" id="r-aCarrera">Echar una carrera</button><p class="nota">Cabéis hasta 8. Manda el enlace y vuelve aquí: si te quedas en WhatsApp, tus amigos no pueden entrar.</p></div>
-<div class="v-carrera"><div class="vsel csel" id="r-cir" role="group" aria-label="Circuito"><button data-cd="-1" aria-label="Circuito anterior">‹</button><canvas width="104" height="104" aria-hidden="true"></canvas><span aria-live="polite"><b></b><small></small></span><button data-cd="1" aria-label="Circuito siguiente">›</button></div><div class="gr" role="group" aria-label="Vueltas"><button data-c="v" data-v="1">1 vuelta</button><button data-c="v" data-v="2">2</button><button data-c="v" data-v="3">3</button><button data-c="v" data-v="5">5</button></div><div class="gr" role="group" aria-label="Rivales"><button data-c="ia" data-v="1">Con rivales</button><button data-c="ia" data-v="0">Solo amigos</button></div><button class="ir" id="r-corre">¡A correr!</button><button class="sec" id="r-atras">Volver</button></div>
+<div class="v-carrera"><div class="vsel csel" id="r-cir" role="group" aria-label="Circuito"><button data-cd="-1" aria-label="Circuito anterior">‹</button><canvas width="104" height="104" aria-hidden="true"></canvas><span aria-live="polite"><b></b><small></small></span><button data-cd="1" aria-label="Circuito siguiente">›</button></div><div class="gr" role="group" aria-label="Vueltas" style="grid-auto-columns:auto"><button data-c="v" data-v="1">1 vuelta</button><button data-c="v" data-v="2">2</button><button data-c="v" data-v="3">3</button><button data-c="v" data-v="5">5</button><button data-c="v" data-v="0">Último</button></div><div class="gr" role="group" aria-label="Rivales"><button data-c="ia" data-v="1">Con rivales</button><button data-c="ia" data-v="0">Solo amigos</button></div><button class="ir" id="r-corre">¡A correr!</button><button class="sec" id="r-atras">Volver</button></div>
 <a class="nota" id="r-prueba" href="conexion.html">¿No conecta? Prueba tu conexión</a><button class="sec" id="r-fuera">Volver al menú</button></div></div>
 <div class="capa" id="fin" hidden><div class="cenefa"><h2></h2><ol id="lista"></ol><p id="mv"></p><div class="vsel" role="group" aria-label="Tu vehículo"><button data-vs="-1" aria-label="Vehículo anterior">‹</button><span><b></b><small></small></span><button data-vs="1" aria-label="Vehículo siguiente">›</button><button class="vcol" aria-label="Cambiar color"><i></i></button></div><div class="vsel csel" id="f-cir" role="group" aria-label="Circuito"><button data-cd="-1" aria-label="Circuito anterior">‹</button><canvas width="104" height="104" aria-hidden="true"></canvas><span aria-live="polite"><b></b><small></small></span><button data-cd="1" aria-label="Circuito siguiente">›</button></div><button class="ir" id="otra">Otra carrera</button><div class="dos" id="f-jefe" hidden><button class="sec" id="f-otra">Cambiar carrera</button><button class="sec" id="f-paseo">Ir de paseo</button></div><button class="sec" id="menu2">Menú</button></div></div>
 
 <script>window.onerror=m=>{const c=document.querySelector('#carga span');if(c)c.textContent='No se ha podido arrancar el 3D en este navegador. Prueba con Chrome o Safari actualizados.'}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>try{(function(L,k){var v=+L.getItem(k+'vivo')||0,prueba=/prueba/.test(location.search);if(!prueba&&(L.getItem(k+'carga')=='1'||(v&&Date.now()-v<25000))){L.setItem(k+'ligero','true');window.CAIDO=1}if(!prueba){L.setItem(k+'vivo','0');L.setItem(k+'carga','1');addEventListener('pagehide',function(){L.setItem(k+'carga','0');L.setItem(k+'vivo','0')})}if(L.getItem(k+'ligero')=='true'||navigator.deviceMemory<4)window.TEX_CHICA=1})(localStorage,'dalecana-')}catch(e){}</script>
-<script src="datos.js?v=20261223o"></script>
-<script src="texturas.js?v=20261223o"></script>
-<script src="mapa.js?v=20261223o"></script>
-<script src="negocios.js?v=20261223o"></script>
-<script src="fachadas.js?v=20261223o"></script>
-<script src="pueblo.js?v=20261223o"></script>
-<script src="vehiculos.js?v=20261223o"></script>
-<script src="visto.js?v=20261223o"></script>
-<script src="red.js?v=20261223o"></script>
-<script>requestAnimationFrame(()=>setTimeout(()=>{const s=document.createElement('script');s.src='juego.js?v=20261223o';document.body.append(s)},30))</script>
+<script src="datos.js?v=20261223p"></script>
+<script src="texturas.js?v=20261223p"></script>
+<script src="mapa.js?v=20261223p"></script>
+<script src="negocios.js?v=20261223p"></script>
+<script src="fachadas.js?v=20261223p"></script>
+<script src="pueblo.js?v=20261223p"></script>
+<script src="vehiculos.js?v=20261223p"></script>
+<script src="visto.js?v=20261223p"></script>
+<script src="red.js?v=20261223p"></script>
+<script>requestAnimationFrame(()=>setTimeout(()=>{const s=document.createElement('script');s.src='juego.js?v=20261223p';document.body.append(s)},30))</script>
 </body></html>
