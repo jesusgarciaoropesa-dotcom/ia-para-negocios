@@ -850,5 +850,11 @@
 "desc": "Cómo una casa rural pequeña puede usar la IA y una web con reservas para recibir reservas directas, atender a huéspedes y cumplir con el registro de viajeros.",
 "cat": "Por Sector",
 "url": "articulos/ia-casas-rurales.html"
+},
+{
+"title": "Recordatorios de cita por WhatsApp: cómo reducir las ausencias sin llamar a nadie",
+"desc": "Cómo montar recordatorios de cita por WhatsApp, SMS o email para que tus clientes confirmen o cambien la cita: opciones, coste por mensaje y plantilla.",
+"cat": "Automatización",
+"url": "articulos/recordatorios-citas-whatsapp.html"
 }
 ]
