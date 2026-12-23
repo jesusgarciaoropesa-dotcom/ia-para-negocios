@@ -115,5 +115,5 @@ class Forja { constructor() { this.G = new Cuerpo(); }
   tubo(x, y, z, r1, r2, h, n, c) { this.geo(new THREE.CylinderGeometry(r2, r1, h, Math.max(16, n)), c, x, y+h/2, z); } }
 FIGURAS.forja = f => { const o = new Forja(); f(o); const g = o.G.geometria(false); g.clearGroups(); g.computeBoundingSphere(); return g; };
 { const t = lienzo(256, 256, (g, w, h) => { g.fillStyle = '#e4e4e4'; g.fillRect(0, 0, w, h); for (let i = 0; i < 2600; i++) { g.fillStyle = az() < .5 ? 'rgba(0,0,0,.09)' : 'rgba(255,255,255,.13)'; g.fillRect(az(w), az(h), az(3, .6), az(3, .6)); } g.lineCap = 'round'; for (let i = 0; i < 46; i++) { const x = az(w), y = az(h); g.strokeStyle = `rgba(255,255,255,${az(.34, .08)})`; g.lineWidth = az(1.3, .4); g.beginPath(); g.moveTo(x, y); g.lineTo(x+az(26, -26), y+az(9, -9)); g.stroke(); } }, true); t.encoding = THREE.sRGBEncoding; FIGURAS.mL.map = t; }
-Object.assign(FIGURAS, { soldado, anima, vista, MP, cuerpo });
+Object.assign(FIGURAS, { soldado, anima, vista, MP, cuerpo, taller: { Cuerpo, H, POS, PADRE, lienzo, mancha, nPliegue, V, lim, mez, suave } });
 }

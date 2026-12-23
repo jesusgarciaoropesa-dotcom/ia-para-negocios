@@ -23,7 +23,7 @@ const VIA = (() => {
   return { sala, entra, mide, SITIOS, n: SITIOS.length };
 })();
 const hazRed = (conf = {}) => {
-  const VER = 4, MAX = 8, PRE = 'asalto-oropesa-', ABC = 'ABCDEFGHJKLMNPRSTUVWXYZ', azar = (n, a) => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => a[b % a.length]).join('');
+  const VER = 5, MAX = 8, PRE = 'asalto-oropesa-', ABC = 'ABCDEFGHJKLMNPRSTUVWXYZ', azar = (n, a) => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => a[b % a.length]).join('');
   const lee = k => { try { return JSON.parse(localStorage.getItem('asalto-' + k)); } catch (e) { return null; } }, pon = (k, v) => { if (!conf.prueba) try { localStorage.setItem('asalto-' + k, JSON.stringify(v)); } catch (e) {} };
   let clave = lee('clave'); if (typeof clave != 'string' || clave.length != 12) pon('clave', clave = azar(12, ABC)); if (conf.prueba) clave = azar(12, ABC);
   const S = { al: {}, estado: 'fuera', codigo: '', jefe: false, id: 0, js: new Map(), bots: new Map(), modo: '', amb: 'dia' };
@@ -72,7 +72,7 @@ const hazRed = (conf = {}) => {
         if (m.t == 'no') return salir(FALLO[m.r] ? m.r : 'red');
         if (m.t == 'sala') { if (S.estado == 'dentro') return; clearTimeout(plazo); if (con != c) { const v = con; con = c; if (v) try { v.close(); } catch (e) {} if (peer) { const q = peer; peer = null; try { q.destroy(); } catch (e) {} } } else if (con2) con2.close(); con2 = null; S.srv = !!c.srv; S.id = m.id; S.amb = String(m.amb); S.modo = String(m.modo || ''); const antes = S.js; S.js = new Map(); (Array.isArray(m.js) ? m.js : []).slice(0, MAX).forEach(o => { const id = num(o.id, 99); S.js.set(id, { id, ...limpia(o), e: null, t: Date.now() }); }); const v = S.estado == 'volviendo'; S.estado = 'dentro'; apunta(); arranca(); antes.forEach(j => di('menos', j, true)); return di('dentro', v); }
         if (S.estado != 'dentro') return;
-        if (m.t == 'E' && Array.isArray(m.e)) m.e.slice(0, 20).forEach(q => { const j = Array.isArray(q) && (S.js.get(q[0]) || S.bots.get(q[0])); if (j) { j.t = Date.now(); pone(j, q[1]); } });
+        if (m.t == 'E' && Array.isArray(m.e)) m.e.slice(0, 44).forEach(q => { const j = Array.isArray(q) && (S.js.get(q[0]) || S.bots.get(q[0])); if (j) { j.t = Date.now(); pone(j, q[1]); } });
         else if (m.t == 'mas' && m.j) { const id = num(m.j.id, 99); if (id != S.id && S.js.size < MAX) { const j = { id, ...limpia(m.j), e: null, t: Date.now() }; S.js.set(id, j); di('mas', j); } }
         else if (m.t == 'menos') { const j = S.js.get(m.id); if (j) { S.js.delete(m.id); di('menos', j); } }
         else if (m.t == 'p') { const j = S.js.get(m.id); if (j) di('pita', j); } else if (m.t == 'x' && m.o && typeof m.o == 'object') { const j = S.js.get(m.id); if (j && m.o.k == 'veh') { const q = limpia({ ...j, veh: m.o.veh, col: m.o.col }); j.veh = q.veh; j.col = q.col; } di('x', m.o, num(m.id, 999)); }
