@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Dale Caña</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Dale Caña">
+<meta property="og:description" content="Tractores, quads y motos por las calles del pueblo. Carreras y paseo libre, sin instalar nada.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://iando.xyz/dale-cana/">
+<meta property="og:image" content="https://iando.xyz/dale-cana/portada.jpg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dale Caña">
+<meta name="theme-color" content="#c2003f">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Archivo:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--rojo:#c2003f;--rojo2:#8f002f;--azul:#1f7ec2;--cal:#fffaf0;--tinta:#2a1320;--sol:#f7bf3a;--sa:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#9cc9e8;color:var(--tinta);font:500 16px/1.4 Archivo,system-ui,sans-serif;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--sol);outline-offset:2px}
+[hidden]{display:none!important}
+h1,h2,.slab{font-family:"Alfa Slab One",Rockwell,serif;font-weight:400;line-height:1.02}
+#lienzo{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#carga{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:var(--rojo);color:var(--cal);z-index:9;gap:8px;padding:24px}
+#carga b{font:400 44px/1 "Alfa Slab One",Rockwell,serif}
+</style></head><body data-est="menu">
+<canvas id="lienzo" aria-label="Carrera por Oropesa"></canvas>
+<div id="carga"><b>Dale Caña</b><span>Levantando Oropesa piedra a piedra…</span></div>
+
+<style>
+#menu{display:none;position:fixed;inset:0;pointer-events:none;padding:calc(14px + var(--sa)) calc(16px + var(--sr)) 0 calc(16px + var(--sl));flex-direction:column;justify-content:space-between}
+[data-est=menu] #menu{display:flex}
+#menu>*{pointer-events:auto}
+#menu header{display:flex;justify-content:space-between;align-items:flex-start}
+#menu h1{font-size:clamp(46px,13vw,84px);color:var(--cal);text-shadow:0 3px 0 var(--rojo),0 6px 0 var(--rojo2),0 9px 18px #0005}
+#menu header p{color:#fff;font-weight:800;font-size:17px;margin-top:12px;text-shadow:0 1px 5px #000a}
+.red{width:46px;height:46px;border-radius:50%;background:#2a1320cc;color:#fff;display:grid;place-items:center;flex:none}
+.red svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.son[aria-pressed=false] .on{display:none}.son[aria-pressed=true] .off{display:none}
+#panel{background:var(--cal);margin:0 calc(-16px - var(--sr)) 0 calc(-16px - var(--sl));padding:14px calc(16px + var(--sr)) calc(14px + var(--sb)) calc(16px + var(--sl));display:grid;gap:11px;position:relative}
+#panel::before,.cenefa::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px;background:conic-gradient(var(--azul) 25%,#fff 0 50%,var(--azul) 0 75%,#fff 0) 0 0/12px 12px}
+#veh{display:grid;grid-template-columns:46px 1fr 46px;align-items:center;gap:8px;text-align:center}
+#veh h2{font-size:25px;color:var(--rojo)}#veh p{font-size:14px}
+.fl{width:46px;height:46px;border-radius:10px;background:var(--rojo);color:#fff;display:grid;place-items:center}.fl svg{width:22px;fill:currentColor}
+#cols{display:flex;justify-content:center;gap:2px;margin:2px 0 -4px}#cols button{width:38px;height:32px;display:grid;place-items:center}#cols i{width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px #0003}#cols [aria-pressed=true] i{box-shadow:0 0 0 2.5px var(--tinta)}
+#est{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;font-size:13px;font-weight:700}
+#est i{display:block;height:7px;background:#e6dcc8;border-radius:4px;overflow:hidden;margin-top:3px}#est b{display:block;height:100%;background:var(--azul);transform-origin:0 0;transition:transform .25s}
+.gr{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;background:#eadfc9;border-radius:11px;padding:3px}
+.gr button{min-height:40px;border-radius:8px;font-weight:700;font-size:15px;padding:0 4px}.gr [aria-pressed=true]{background:var(--tinta);color:#fff}
+#sub{font-size:13px;text-align:center;margin-top:-5px;font-variant-numeric:tabular-nums}
+.ir{font:400 25px/1 "Alfa Slab One",Rockwell,serif;background:var(--rojo);color:#fff;min-height:58px;border-radius:12px;box-shadow:0 5px 0 var(--rojo2);width:100%}.ir:active{transform:translateY(4px);box-shadow:0 1px 0 var(--rojo2)}
+.pas{min-height:40px;border-radius:11px;background:#eadfc9;font-weight:700;font-size:15px;margin-top:-6px}.pas[aria-pressed=true]{background:var(--azul);color:#fff}
+.osm{font-size:12px;line-height:1.25;text-align:center;opacity:.8}.osm a{color:inherit}
+@media(min-aspect-ratio:1/1){#menu{padding-bottom:0}#panel{position:absolute;right:calc(18px + var(--sr));bottom:calc(14px + var(--sb));width:min(390px,47vw);margin:0;padding:14px;border-radius:0 0 14px 14px;gap:9px}#menu h1{font-size:clamp(40px,8vw,96px);max-width:5ch}#menu header .son{order:-1;margin-right:14px}#menu header{justify-content:flex-start}}
+@media(min-aspect-ratio:1/1) and (max-height:480px){#panel{gap:6px;padding:9px 12px;bottom:calc(6px + var(--sb))}#veh p,.osm{display:none}.gr button{min-height:32px;font-size:14px}.pas{min-height:31px;margin-top:-3px;font-size:14px}.ir{min-height:44px;font-size:21px}.fl{height:40px}#sub{font-size:13px;margin:0}#menu h1{font-size:46px}}
+</style>
+<section id="menu">
+  <header><div><h1>Dale Caña</h1><p>Gran Premio de Oropesa</p></div>
+    <button class="red son" aria-pressed="true" aria-label="Quitar sonido"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16.5 8.5a5 5 0 010 7M19 6a9 9 0 010 12"/><path class="off" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button></header>
+  <div id="panel">
+    <div id="veh"><button class="fl" id="ant" aria-label="Vehículo anterior"><svg viewBox="0 0 24 24"><path d="M16 4v16L5 12z"/></svg></button><div aria-live="polite"><h2 id="vn"></h2><p id="vt"></p><div id="cols" role="group" aria-label="Color"></div></div><button class="fl" id="sig" aria-label="Vehículo siguiente"><svg viewBox="0 0 24 24"><path d="M8 4v16l11-8z"/></svg></button></div>
+    <div id="est"><span>Punta<i><b id="s-vel"></b></i></span><span>Arranque<i><b id="s-ace"></b></i></span><span>Giro<i><b id="s-man"></b></i></span><span>Fuerza<i><b id="s-fue"></b></i></span></div>
+    <div class="gr" role="group" aria-label="Circuito"><button data-op="cir" data-v="0">La Vuelta</button><button data-op="cir" data-v="1">La Ronda</button><button data-op="cir" data-v="2">Al revés</button><button id="b-copa">Copa</button></div>
+    <button id="b-paseo" class="pas" aria-pressed="false">Paseo libre por el pueblo</button>
+    <p id="sub"></p>
+    <div class="gr" role="group" aria-label="Momento del día"><button data-op="amb" data-v="dia">Mañana</button><button data-op="amb" data-v="tarde">Atardecer</button><button data-op="amb" data-v="noche">Fiestas</button></div>
+    <div class="gr" id="dif" role="group" aria-label="Rivales"><button data-m="0">Suave</button><button data-m="1">Normal</button><button data-m="2">Caña</button><button data-m="crono">Crono</button></div>
+    <button class="ir" id="correr">¡A correr!</button>
+    <p class="osm">Datos: © <a href="https://www.ign.es">IGN</a> (CC BY 4.0) (plano y CartoCiudad) y Catastro. Altitud: Copernicus. Referencias: Wikimedia Commons</p>
+  </div>
+</section>
+
+<style>
+body::after{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,#0000 58%,#1a0c1455 100%)}
+#menu,#hud,.capa{z-index:2}
+#hud{display:none;position:fixed;inset:calc(10px + var(--sa)) calc(12px + var(--sr)) calc(14px + var(--sb)) calc(12px + var(--sl));pointer-events:none;color:#fff}
+[data-est=juego] #hud{display:block}
+#hud .slab{text-shadow:0 2px 0 var(--tinta),0 0 9px #0007}
+#izq{position:absolute;left:0;top:0;display:grid;gap:3px;justify-items:start}
+#posicion{font-size:56px}#izq span{background:#2a1320c4;padding:3px 10px;border-radius:7px;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
+#der{position:absolute;right:0;top:0;display:grid;justify-items:end;gap:8px}#mapa{width:clamp(104px,29vw,156px);aspect-ratio:1;background:#2a1320a8;border-radius:14px}#b-pausa{pointer-events:auto}
+#recado,#tiempo{display:none}[data-modo=paseo] #recado,[data-modo=paseo] #tiempo:not([hidden]){display:block;max-width:min(250px,56vw);line-height:1.25}#izq #tiempo{background:var(--sol);color:var(--tinta);font-size:19px;font-weight:800}#izq #tiempo.prisa{background:var(--rojo);color:#fff}
+#calle{position:absolute;left:50%;top:196px;transform:translateX(-50%);background:#fff;color:#164f8a;border:4px double #1f7ec2;outline:3px solid #fff;border-radius:3px;padding:6px 14px;font:400 18px/1.15 "Alfa Slab One",Rockwell,serif;text-align:center;opacity:0;width:max-content;max-width:min(300px,80vw)}
+#calle.ver{animation:placa 2.8s both}@keyframes placa{0%{opacity:0;margin-top:-12px}10%,80%{opacity:1;margin-top:0}100%{opacity:0}}
+#pista{position:absolute;left:50%;top:254px;transform:translate(-50%,-8px);width:max-content;max-width:min(320px,86vw);background:var(--cal);color:var(--tinta);font-weight:700;font-size:16px;line-height:1.25;text-align:center;padding:10px 16px;border-radius:12px;box-shadow:0 4px 14px #0006;opacity:0;transition:.25s}#pista.ver{opacity:1;transform:translate(-50%,0)}
+#aviso{position:absolute;left:0;right:0;top:39%;text-align:center;font:400 34px/1.05 "Alfa Slab One",Rockwell,serif;text-shadow:0 3px 0 var(--rojo),0 5px 14px #0009;opacity:0;transform:scale(.8);transition:.16s}#aviso.ver{opacity:1;transform:none}#aviso.grande{font-size:clamp(52px,15vw,104px)}
+#vel{position:absolute;left:50%;bottom:0;transform:translateX(-50%);text-align:center;width:150px}#kmh{font-size:42px}#vel small{font-weight:800;font-size:14px;text-shadow:0 1px 4px #000}#barra{height:13px;border-radius:7px;background:#2a1320c4;overflow:hidden;border:2px solid #fff}#barra i{display:block;height:100%;background:var(--sol);transform-origin:0 0}
+#b2{height:7px;margin-top:3px;border-radius:4px;overflow:hidden}#b2 i{display:block;height:100%;transform-origin:0 0;background:#6fc4ff}[data-n="2"]+#b2 i{background:#ffb02e}[data-n="3"]+#b2 i{background:#ff4fa0}#tom{font-weight:800;text-shadow:0 1px 4px #000}.tactil #tom{display:none}
+#posicion.sube{animation:sube .5s}#posicion.baja{animation:baja .5s}@keyframes sube{30%{transform:scale(1.5);color:var(--sol)}}@keyframes baja{30%{transform:translateY(10px);color:#ff8b7a}}#posicion{transform-origin:0 50%}
+#rayas,#manchas{position:fixed;inset:0;pointer-events:none;z-index:1}#rayas{opacity:0;transition:opacity .18s;background:repeating-conic-gradient(from 0deg at 50% 46%,#fff0 0 2.6deg,#ffffff70 3deg,#fff0 3.5deg 7.3deg,#ffffff50 7.6deg,#fff0 8deg 11deg);-webkit-mask:radial-gradient(ellipse at 50% 46%,#0000 46%,#000 100%);mask:radial-gradient(ellipse at 50% 46%,#0000 46%,#000 100%)}[data-est=menu] #rayas{display:none}
+#manchas{opacity:0;transition:opacity .7s}#manchas.ver{opacity:1;transition:none}#manchas i{position:absolute;width:var(--t);height:var(--t);margin:-50px;transform:rotate(var(--g));background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%23c4261a'%3E%3Cpath d='M50 18c8-1 9-15 14-14s0 17 6 20 16-9 20-5-9 13-8 20 15 5 15 11-14 3-17 9 9 15 5 20-14-5-20-1 1 17-6 18-6-14-13-15-11 13-17 10 4-14 0-20-17 1-19-6 13-7 14-14-13-12-9-18 14 5 19 1 7-15 16-16z'/%3E%3Ccircle cx='12' cy='18' r='4'/%3E%3Ccircle cx='92' cy='84' r='5'/%3E%3Ccircle cx='18' cy='90' r='3'/%3E%3C/g%3E%3Cg fill='%23ec6a4c'%3E%3Cellipse cx='42' cy='40' rx='11' ry='7'/%3E%3Ccircle cx='62' cy='54' r='4'/%3E%3C/g%3E%3Cg fill='%23f6d98a'%3E%3Cellipse cx='54' cy='42' rx='2' ry='3'/%3E%3Cellipse cx='46' cy='58' rx='2' ry='3'/%3E%3Cellipse cx='66' cy='66' rx='2' ry='3'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;opacity:.92}
+.tc{position:absolute;bottom:0;display:none;gap:10px}.tactil .tc{display:flex}.tc button{pointer-events:auto;touch-action:none;width:76px;height:76px;border-radius:18px;background:#fffaf02e;border:2.5px solid #fffc;display:grid;place-items:center;font-weight:800;font-size:15px;text-shadow:0 1px 4px #000;color:#fff}.tc svg{width:36px;fill:#fff;filter:drop-shadow(0 1px 3px #0009)}.tc .on{background:#fffaf08c}
+#tl{left:0}#tr{right:0}.tactil #tr{display:grid;grid-template-columns:auto auto}#b-fr{grid-column:2;line-height:1.1;font-size:14px}#b-gas,.pa{display:none}[data-modo=paseo] #b-gas{display:grid;background:#2f7d3fcc;border-color:#d8ffd8}[data-modo=paseo] #b-gas.on{background:#46b45c}[data-modo=paseo] .pa{display:inline}[data-modo=paseo] p.pa{display:block}[data-modo=paseo] .ca,[data-modo=paseo] #b-turbo,[data-modo=paseo] #i-tom,[data-modo=paseo] #n-tom,[data-modo=paseo] #barra,[data-modo=paseo] #b2,[data-modo=paseo] #crono,[data-modo=paseo] #mejor,[data-modo=paseo] #tom{display:none!important}[data-modo=paseo] #b-tom{opacity:1}[data-modo=paseo] #b-tom::after{content:"Pita";font-size:15px}[data-modo=paseo] #posicion{font-size:40px}[data-modo=paseo] #mapa{pointer-events:auto;border:3px solid #fffaf0;border-radius:16px}#mapa.grande{width:min(92vw,78vh)}
+#b-tom{opacity:.35}#b-tom.listo{opacity:1;border-color:#ff6a55;background:#c2262e66}#b-tom b{font-size:28px;line-height:1}#b-tom span{font-size:15px;line-height:1}#b-turbo.listo{background:var(--rojo);border-color:var(--sol)}#b-turbo.listo.on{background:#ff2a63}
+@media(max-aspect-ratio:1/1){#vel{bottom:182px}.tc button{width:min(80px,21vw);height:80px}#tl{bottom:6px}#tr{bottom:6px}}
+@media(max-height:480px){#calle{top:8px}#pista{top:62px}#mapa{width:112px}#posicion{font-size:44px}.tactil #vel{bottom:-6px}#der{grid-auto-flow:column;align-items:start}#der #mapa{order:2}}
+.capa{position:fixed;inset:0;background:#2a1320a6;display:grid;place-items:center;padding:20px;overflow:auto;z-index:5!important}.capa>div{background:var(--cal);width:min(430px,100%);padding:24px 18px 18px;display:grid;gap:12px;position:relative;border-radius:0 0 14px 14px}.capa h2{color:var(--rojo);font-size:33px;text-align:center}
+#fin{background:linear-gradient(#2a132000 34%,#2a1320b0);place-items:end center;padding-bottom:calc(16px + var(--sb))}#fin h2{font-size:28px}#fin>div{gap:9px;padding:18px 14px 14px}#fin #lista li{padding:5px 8px}@media(min-aspect-ratio:1/1){#fin{place-items:center end;padding:10px;background:none}#fin>div{width:min(400px,50vw);gap:6px;padding:14px 12px 10px}#fin h2{font-size:24px}#fin #lista li{padding:3px 8px;font-size:14px}#fin .ir{min-height:46px;font-size:20px}#fin .sec{min-height:38px}}
+.sec{min-height:48px;border-radius:12px;font-weight:800;background:#eadfc9}.dos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#lista{list-style:none;padding:0;font-variant-numeric:tabular-nums}#lista li{display:grid;grid-template-columns:32px 1fr 1fr auto;gap:6px;padding:7px 8px;font-size:15px;border-bottom:1px solid #eadfc9}#lista .yo{background:var(--rojo);color:#fff;font-weight:800;border-radius:7px}#mv{text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+</style>
+<div id="rayas"></div><div id="manchas"></div>
+<section id="hud">
+  <div id="izq"><div id="posicion" class="slab"><b id="puesto" style="font-weight:400">1º</b></div><span id="vuelta"></span><span id="crono"></span><span id="mejor"></span><span id="recado"></span><span id="tiempo" hidden></span></div>
+  <div id="der"><canvas id="mapa" width="300" height="300" aria-label="Mapa"></canvas><button class="red" id="b-pausa" aria-label="Pausa"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></div>
+  <div id="calle"></div><div id="pista" role="status"></div><div id="aviso" role="status"></div>
+  <div id="vel"><b id="kmh" class="slab" style="font-weight:400">0</b> <small>km/h</small><div id="barra"><i></i></div><div id="b2"><i id="carga2"></i></div><span id="tom" hidden></span></div>
+  <div class="tc" id="tl"><button data-t="i" aria-label="Izquierda"><svg viewBox="0 0 24 24"><path d="M16 4v16L5 12z"/></svg></button><button data-t="d" aria-label="Derecha"><svg viewBox="0 0 24 24"><path d="M8 4v16l11-8z"/></svg></button></div>
+  <div class="tc" id="tr"><button data-t="l" id="b-tom" aria-label="Usar objeto"><b id="i-tom">🍅</b><span id="n-tom">0</span></button><button data-t="t" id="b-turbo">Turbo</button><button data-t="g" id="b-gas">Gas</button><button data-t="f" id="b-fr"><span class="ca">Freno<br>derrape</span><span class="pa">Freno<br>atrás</span></button></div>
+</section>
+<div class="capa" id="pausa" hidden><div class="cenefa"><h2>En pausa</h2><p class="ca">Gira y mantén el freno para derrapar: al soltarlo sales con un acelerón, mayor cuanto más aguantes. Las cajas dan tomates para el de delante, aceite para el de detrás o la campana, que aturde a todos los que tengas cerca. Los botijos llenan el turbo, los saltos dan impulso y pegarte a otro te da rebufo.</p><p class="pa">Ve a tu aire o haz recados: para junto a la luz azul de un negocio y sigue las flechas amarillas. Cuantos más seguidos, más pagan.</p><p>Teclado: flechas, espacio para el turbo y E para el objeto. En el paseo, E es la bocina y M abre el mapa.</p><button class="ir" id="seguir">Seguir</button><div class="dos"><button class="sec" id="reini">Reiniciar</button><button class="sec" id="salir">Menú</button></div><div class="dos"><button class="sec" id="mus"></button><button class="sec" id="ligero"></button></div></div></div>
+<div class="capa" id="fin" hidden><div class="cenefa"><h2></h2><ol id="lista"></ol><p id="mv"></p><button class="ir" id="otra">Otra carrera</button><button class="sec" id="menu2">Menú</button></div></div>
+
+<script>window.onerror=m=>{const c=document.querySelector('#carga span');if(c)c.textContent='No se ha podido arrancar el 3D en este navegador. Prueba con Chrome o Safari actualizados.'}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>try{(function(L,k){var v=+L.getItem(k+'vivo')||0,prueba=/prueba/.test(location.search);if(!prueba&&(L.getItem(k+'carga')=='1'||(v&&Date.now()-v<25000))){L.setItem(k+'ligero','true');window.CAIDO=1}if(!prueba){L.setItem(k+'vivo','0');L.setItem(k+'carga','1');addEventListener('pagehide',function(){L.setItem(k+'carga','0');L.setItem(k+'vivo','0')})}if(L.getItem(k+'ligero')=='true'||navigator.deviceMemory<4)window.TEX_CHICA=1})(localStorage,'dalecana-')}catch(e){}</script>
+<script src="datos.js?v=20261223a"></script>
+<script src="texturas.js?v=20261223a"></script>
+<script src="mapa.js?v=20261223a"></script>
+<script src="negocios.js?v=20261223a"></script>
+<script src="fachadas.js?v=20261223a"></script>
+<script src="pueblo.js?v=20261223a"></script>
+<script src="vehiculos.js?v=20261223a"></script>
+<script src="visto.js?v=20261223a"></script>
+<script>requestAnimationFrame(()=>setTimeout(()=>{const s=document.createElement('script');s.src='juego.js?v=20261223a';document.body.append(s)},30))</script>
+</body></html>
