@@ -832,5 +832,11 @@
 "desc": "Un informe halló 12.830 webs hechas con ChatGPT Sites abiertas sin iniciar sesión, algunas con datos de clientes. Cómo revisar la tuya en 5 minutos.",
 "cat": "Legal",
 "url": "articulos/web-chatgpt-sites-datos-expuestos.html"
+},
+{
+"title": "IA para clínicas dentales: citas, recordatorios y comunicación con pacientes sin descuidar sus datos de salud",
+"desc": "Cómo usar la IA en una clínica dental pequeña: cita online, recordatorios, mensajes a pacientes y qué cuidar con los datos de salud según el RGPD y la AEPD.",
+"cat": "Por Sector",
+"url": "articulos/ia-clinicas-dentales.html"
 }
 ]
