@@ -1,0 +1,122 @@
+{
+ "slug": "verifactu-convalidado-2028",
+ "_nota": "Post urgente del Vigía (23-12-2026). Convalidación del RDL 43/2026 por la Diputación Permanente el 22-12-2026 (eldiariodemadrid.es 22-12 y e-autonomos.es 23-12). Fechas anteriores de Verifactu: BOE 25-11-2026 vía factura365.es.",
+ "palabra": "FACTURA",
+ "historia": {
+  "texto": "Verifactu se retrasa a octubre de 2028. Ya es oficial.",
+  "pregunta": "¿Tu programa de facturas ya está adaptado?",
+  "opciones": [
+   "Sí, ya está",
+   "Todavía no",
+   "¿Qué es Verifactu?"
+  ]
+ },
+ "slides": [
+  {
+   "tipo": "portada",
+   "kicker": "Congreso · 22 de diciembre",
+   "titulo": "Verifactu no llega en enero: se retrasa a octubre de 2028",
+   "destacado": "octubre de 2028",
+   "subtitulo": "El Congreso lo confirmó ayer. Qué cambia para tu negocio."
+  },
+  {
+   "tipo": "tabla",
+   "titulo": "Las fechas, antes y ahora",
+   "destacado": "antes y ahora",
+   "archivo": "verifactu-fechas.txt",
+   "columnas": [
+    "Quién",
+    "Antes",
+    "Ahora"
+   ],
+   "filas": [
+    [
+     "Sociedades (S.L., S.A.)",
+     {
+      "t": "1 de enero de 2027",
+      "mal": true
+     },
+     {
+      "t": "Octubre de 2028",
+      "bien": true
+     }
+    ],
+    [
+     "Autónomos",
+     {
+      "t": "1 de julio de 2027",
+      "mal": true
+     },
+     {
+      "t": "Octubre de 2028",
+      "bien": true
+     }
+    ]
+   ],
+   "globo": "Lo aprobó ayer la Diputación Permanente: **36 votos a favor y 6 en contra**."
+  },
+  {
+   "tipo": "cifra",
+   "titulo": "Y en la renta: más gastos deducibles",
+   "destacado": "más gastos",
+   "cifra": "10",
+   "unidad": "%",
+   "texto": "Deducción por gastos de difícil justificación (estimación directa simplificada), con efectos desde 2026.",
+   "compara": {
+    "antes_titulo": "Antes",
+    "antes": "5 % y tope de 2.000 €",
+    "despues_titulo": "Ahora",
+    "despues": "10 % y tope de 3.000 €"
+   }
+  },
+  {
+   "tipo": "tarjetas",
+   "titulo": "Otras medidas para autónomos",
+   "destacado": "autónomos",
+   "texto": "Van en el mismo decreto convalidado.",
+   "tarjetas": [
+    {
+     "icono": "calendar",
+     "titulo": "IVA anual voluntario",
+     "texto": "Si facturas 85.000 € o menos: una declaración al año, desde 2027."
+    },
+    {
+     "icono": "percent",
+     "titulo": "Pagos a cuenta al 19 %",
+     "texto": "Baja del 20 % si facturas menos de 250.000 €."
+    },
+    {
+     "icono": "calculator",
+     "titulo": "Módulos",
+     "texto": "La reducción del rendimiento neto sube al 10 % en 2026."
+    }
+   ]
+  },
+  {
+   "tipo": "pasos",
+   "titulo": "Qué te conviene hacer ahora",
+   "destacado": "ahora",
+   "pasos": [
+    {
+     "titulo": "No compres con prisas",
+     "texto": "Ya no hay que cambiar de programa en enero."
+    },
+    {
+     "titulo": "Si ya estás adaptado, tranquilo",
+     "texto": "Puedes seguir usándolo: la obligación solo se retrasa."
+    },
+    {
+     "titulo": "Habla con tu gestoría",
+     "texto": "Pregunta si te compensa el IVA anual."
+    }
+   ]
+  },
+  {
+   "tipo": "cierre",
+   "titulo": "¿Aprovechas el margen para ordenar tus facturas?",
+   "destacado": "ordenar tus facturas",
+   "texto": "Te paso la guía para automatizar la facturación con IA.",
+   "palabra": "FACTURA"
+  }
+ ]
+}
