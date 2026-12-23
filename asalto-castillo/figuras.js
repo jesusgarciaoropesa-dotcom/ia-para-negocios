@@ -1,6 +1,6 @@
 // Armas y combatientes, hechos con la misma «Obra» que levanta el pueblo. Las armas son inventadas; miran hacia +z.
 const ARMAS = {
-  cuchillo: { n: 'Navaja', dano: 45, cad: .55, corto: 2.5, carg: 1, vel: 1.12, disp: 0, sub: 0 },
+  cuchillo: { n: 'Navaja', dano: 45, cad: .55, corto: 2.5, carg: 1, vel: 1.12, disp: 0, sub: 0, mov: 0, zoom: 1, rec: 0, res: 0 },
   pistola: { n: 'Pistola', dano: 27, cad: .17, carg: 12, res: 48, rec: 1.7, vel: 1.06, disp: .012, mov: .03, sub: .016, aut: 0, alc: 45, caida: .7, precio: 0, son: [900, .16, .5], zoom: 1.2 },
   pistolon: { n: 'Pistolón', dano: 52, cad: .34, carg: 7, res: 28, rec: 2, vel: 1.04, disp: .011, mov: .045, sub: .042, aut: 0, alc: 60, caida: .8, precio: 700, son: [520, .26, .75], zoom: 1.25 },
   subfusil: { n: 'Subfusil', dano: 21, cad: .078, carg: 30, res: 120, rec: 2.1, vel: 1.02, disp: .018, mov: .02, sub: .011, aut: 1, alc: 40, caida: .6, precio: 1200, son: [1100, .13, .5], zoom: 1.25 },
