@@ -27,7 +27,7 @@ const CIRCUITOS = [
   { id: 'ronda2', nombre: 'La Ronda', sub: 'Muralla, iglesia y Museo', d: 1, vueltas: 3 },
   { id: 'reves2', nombre: 'Al revés', sub: 'La Vuelta en sentido contrario', d: 0, rev: true, vueltas: 2 },
   { id: 'grande', nombre: 'La Grande', sub: 'Corredera, San Alonso y Ferial', d: 2, vueltas: 1 },
-  { id: 'carretera', nombre: 'La Carretera', sub: 'Carretera y Don Eduardo Martín', d: 3, vueltas: 3 },
+  { id: 'carretera', nombre: 'Las Monjas', sub: 'Las Monjas y Don Eduardo Martín', d: 3, vueltas: 3 },
   { id: 'agueda', nombre: 'El Águeda', sub: 'Rodrigo de Ordóñez, Parra y callejón', d: 4, vueltas: 2 },
   { id: 'ferial', nombre: 'El Ferial', sub: 'Ferial, Torralba y San Sebastián', d: 5, vueltas: 4 }
 ];

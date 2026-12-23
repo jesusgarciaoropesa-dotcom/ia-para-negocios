@@ -34,7 +34,7 @@ function encaja(){var w=innerWidth,h=innerHeight,b=document.body,t=document.getE
 
 <style>
 #menu{display:none;position:absolute;inset:0;flex-direction:column;justify-content:space-between;pointer-events:none}[data-est=menu] #menu{display:flex}#menu>*{pointer-events:auto}
-#menu header{padding:calc(16px + var(--sa)) calc(18px + var(--sr)) 0 calc(18px + var(--sl))}#menu h1{font-size:clamp(62px,calc(var(--W)*.105),120px);line-height:.82;max-width:5ch;text-shadow:0 2px 14px #0009}#menu #num{font-size:16px}#menu header p{margin-top:10px;font-size:19px;text-shadow:0 1px 6px #000c;max-width:min(30ch,calc(var(--W)*.42))}body:not(.ap) #menu header p{max-width:none}
+#menu header{padding:calc(16px + var(--sa)) calc(18px + var(--sr)) 0 calc(18px + var(--sl))}#menu h1{font-size:clamp(62px,calc(var(--W)*.105),120px);line-height:.82;max-width:5ch;text-shadow:0 2px 14px #0009}#menu #num{font-size:16px}#aca{margin-top:8px;min-height:40px;padding:0 14px;background:#1d1712c8;color:#fff;font-weight:700;font-size:16px}#menu header p{margin-top:10px;font-size:19px;text-shadow:0 1px 6px #000c;max-width:min(30ch,calc(var(--W)*.42))}body:not(.ap) #menu header p{max-width:none}
 .panel{background:var(--piedra);color:var(--tinta);padding:14px calc(16px + var(--sr)) calc(14px + var(--sb)) calc(16px + var(--sl));display:grid;gap:9px}
 .fila{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;gap:8px}.fila>span{font-weight:700}
 .gr{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px;background:#d3c3a0}.gr button{min-height:44px;font-weight:700;padding:0 4px}.gr [aria-pressed=true]{background:var(--tinta);color:#fff}
@@ -44,7 +44,7 @@ function encaja(){var w=innerWidth,h=innerHeight,b=document.body,t=document.getE
 .ap #menu .panel{position:absolute;right:0;top:0;bottom:0;width:min(410px,51%);align-content:center;padding-top:calc(8px + var(--sa));overflow:auto}
 .bajo .panel{gap:5px}.bajo .gr button{min-height:35px;font-size:16px;padding:0 1px}.bajo .fila{grid-template-columns:92px minmax(0,1fr)}.bajo .ir{min-height:46px;font-size:28px}.bajo .panel{gap:4px}.bajo #menu h1{font-size:74px}.bajo .osm{font-size:12px}
 </style>
-<section id="menu"><header><h1>Asalto al Castillo</h1><p id="lema"></p><p id="num"></p></header>
+<section id="menu"><header><h1>Asalto al Castillo</h1><p id="lema"></p><p id="num"></p><button id="aca"></button></header>
  <div class="panel">
   <div class="fila"><span>Mapa</span><div class="gr" role="group" aria-label="Mapa"><button data-op="mapa" data-v="castillo">Castillo</button><button data-op="mapa" data-v="navarro">Navarro</button><button data-op="mapa" data-v="ferial">Ferial</button><button data-op="mapa" data-v="plaza">Plaza</button></div></div>
   <div class="fila"><span>Modo</span><div class="gr" role="group" aria-label="Modo"><button data-op="modo" data-v="rondas">Rondas</button><button data-op="modo" data-v="refriega">Refriega</button><button data-op="modo" data-v="escalada">Escalada</button><button data-op="modo" data-v="zombis">Zombis</button></div></div>
@@ -52,7 +52,8 @@ function encaja(){var w=innerWidth,h=innerHeight,b=document.body,t=document.getE
   <div class="fila sz"><span>Bots contigo</span><div class="gr" role="group" aria-label="Bots que te acompañan"><button data-op="zb" data-v="0">Ninguno</button><button data-op="zb" data-v="1">1</button><button data-op="zb" data-v="2">2</button><button data-op="zb" data-v="3">3</button></div></div>
   <div class="fila nz"><span>Jugadores</span><div class="gr" role="group" aria-label="Jugadores por equipo"><button data-op="n" data-v="3">3 c 3</button><button data-op="n" data-v="4">4 c 4</button><button data-op="n" data-v="5">5 c 5</button></div></div>
   <div class="fila"><span class="nz">Bots</span><span class="sz">Dificultad</span><div class="gr" role="group" aria-label="Nivel de los bots"><button data-op="niv" data-v="0">Fácil</button><button data-op="niv" data-v="1">Normal</button><button data-op="niv" data-v="2">Difícil</button></div></div>
-  <div class="fila nz"><span>Hora</span><div class="gr" role="group" aria-label="Momento del día"><button data-op="amb" data-v="dia">Mañana</button><button data-op="amb" data-v="tarde">Atardecer</button><button data-op="amb" data-v="noche">Noche</button></div></div>
+  <div class="fila nz"><span>Hora</span><div class="gr" role="group" aria-label="Momento del día"><button data-op="amb" data-v="dia">Mañana</button><button data-op="amb" data-v="tarde">Atardecer</button><button data-op="amb" data-v="noche">Noche</button><button data-op="amb" data-v="navidad">Navidad</button></div></div>
+  <div class="fila sz"><span>Noche</span><div class="gr" role="group" aria-label="Tipo de noche"><button data-op="amb" data-v="noche">Con niebla</button><button data-op="amb" data-v="navidad">Navidad</button></div></div>
   <div class="dosb"><button class="ir" id="jugar">Jugar</button><button class="ir az" id="b-amigos" hidden>Con amigos</button></div>
   <p class="osm">Plano: © <a href="https://www.ign.es">IGN</a> (CC BY 4.0) y Catastro. Altitud: Copernicus. Partida y personajes inventados.</p>
  </div></section>
@@ -118,7 +119,7 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,t
 .ap .hoja{left:50%;right:auto;transform:translateX(-50%);width:min(680px,94%);max-height:98%}.ap #lista{grid-template-columns:repeat(4,minmax(0,1fr))}.ap #ajustes{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}#pausa table{font-size:16px}.bajo #pausa td,.bajo #pausa th{padding:1px 6px}
 </style>
 <section id="tienda" class="hoja" hidden aria-label="Comprar"><header><h2 id="t-din"></h2><button class="cer" id="t-rap">Compra rápida</button><button class="cer" id="t-cer">Listo</button></header><div id="lista"></div></section>
-<section id="pausa" class="hoja" hidden aria-label="Pausa"><header><h2 id="p-tit">Pausa</h2><button class="cer sal" id="salir">Salir</button><button class="cer seg" id="seguir">Seguir</button></header><table id="tabla"></table>
+<section id="pausa" class="hoja" hidden aria-label="Pausa"><header><h2 id="p-tit">Pausa</h2><button class="cer sal" id="salir">Salir</button><button class="cer seg" id="seguir">Seguir</button></header><p class="ayu" id="p-niv" hidden></p><table id="tabla"></table>
  <div id="ajustes"><div class="fila"><span>Sensibilidad</span><div class="pasos" role="group" aria-label="Sensibilidad"><button id="sen0" aria-label="Menos">−</button><span id="sen"></span><button id="sen1" aria-label="Más">+</button></div></div>
  <div class="fila"><span>Ayuda</span><div class="gr" role="group" aria-label="Ayuda al apuntar"><button data-op="ayu" data-v="0">No</button><button data-op="ayu" data-v="1">Normal</button><button data-op="ayu" data-v="2">Alta</button></div></div>
  <div class="fila"><span>Disparo</span><div class="gr" role="group" aria-label="Disparo automático"><button data-op="auto" data-v="false">Con el botón</button><button data-op="auto" data-v="true">Automático</button></div></div>
@@ -141,6 +142,6 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,t
 <script>window.onerror=m=>{const c=document.querySelector('#carga span');if(c)c.textContent='No se ha podido arrancar el 3D en este navegador. Prueba con Chrome o Safari actualizados.'}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>try{if(navigator.deviceMemory<4||JSON.parse(localStorage.getItem('asalto-op')||'{}').lig)window.TEX_CHICA=1}catch(e){}</script>
-<script src="datos.js?v=20261224b"></script><script src="texturas.js?v=20261224b"></script><script src="mapa.js?v=20261224b"></script><script src="negocios.js?v=20261224b"></script><script src="fachadas.js?v=20261224b"></script><script src="mundo.js?v=20261224b"></script><script src="pueblo.js?v=20261224b"></script><script src="vehiculos.js?v=20261224b"></script><script src="figuras.js?v=20261224b"></script><script src="soldados.js?v=20261224b"></script><script src="zombis.js?v=20261224b"></script><script src="red.js?v=20261224b"></script>
-<script>requestAnimationFrame(()=>setTimeout(()=>{const s=document.createElement('script');s.src='juego.js?v=20261224b';document.body.append(s)},30))</script>
+<script src="datos.js?v=20261224c"></script><script src="texturas.js?v=20261224c"></script><script src="mapa.js?v=20261224c"></script><script src="negocios.js?v=20261224c"></script><script src="fachadas.js?v=20261224c"></script><script src="mundo.js?v=20261224c"></script><script src="pueblo.js?v=20261224c"></script><script src="luces.js?v=20261224c"></script><script src="vehiculos.js?v=20261224c"></script><script src="figuras.js?v=20261224c"></script><script src="soldados.js?v=20261224c"></script><script src="zombis.js?v=20261224c"></script><script src="red.js?v=20261224c"></script>
+<script>requestAnimationFrame(()=>setTimeout(()=>{const s=document.createElement('script');s.src='juego.js?v=20261224c';document.body.append(s)},30))</script>
 </body></html>

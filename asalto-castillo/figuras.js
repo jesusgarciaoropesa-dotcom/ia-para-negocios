@@ -11,7 +11,7 @@ const ARMAS = {
   ametralladora: { n: 'Ametralladora', dano: 30, cad: .072, carg: 100, res: 300, rec: 4.2, vel: .86, disp: .022, mov: .05, sub: .009, aut: 1, alc: 70, caida: .8, precio: 9999, son: [620, .2, .8], zoom: 1.25 }
 };
 const FIGURAS = (() => {
-  const mL = new THREE.MeshPhongMaterial({ vertexColors: true, specular: 0x34363a, shininess: 34 }), mT = new THREE.MeshLambertMaterial({ vertexColors: true });
+  const mL = window.TEX_CHICA ? new THREE.MeshPhongMaterial({ vertexColors: true, specular: 0x34363a, shininess: 34 }) : new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .43, metalness: .42, envMapIntensity: .8 }), mT = new THREE.MeshLambertMaterial({ vertexColors: true });
   const malla = (f, mat = mT) => { const o = new Obra(); f(o); const L = o.mallas(mat), m = L[0]; m.matrixAutoUpdate = true; m.castShadow = m.receiveShadow = false; return m; };
   const G = '#3a3d41', G2 = '#25272a', G3 = '#54585d', M = '#8a5a34', M2 = '#6d4526', V = '#5b604a';
   const canon = (o, y, z0, z1, r, c = G2) => o.geo(new THREE.CylinderGeometry(r, r, z1-z0, 10), c, 0, y, (z0+z1)/2, Math.PI/2);

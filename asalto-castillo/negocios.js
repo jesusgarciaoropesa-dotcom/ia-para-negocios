@@ -2,7 +2,7 @@
 const NEGOCIOS = [
   { n: 'FERRETERÍA|PELAYO', la: 39.91655909, lo: -5.17416873, t: 'ferre', c: '#1f5c3a', f: '#1f5c3a', x: '#ffe9a8', w: 5.4, sub: 'DESDE 1902' },
   { n: 'FARMACIA', la: 39.91783954, lo: -5.17456512, t: 'farma', c: '#e3e8e2', f: '#12733a', x: '#ffffff', w: 5 },
-  { n: 'CHURRERÍA|SERRANO', la: 39.91764804, lo: -5.17393848, t: 'bar', c: '#7a3b1c', f: '#7a3b1c', x: '#ffe7bf', w: 5, tol: ['#c8782c','#fff4df'] },
+  { n: 'CHURRERÍA|SERRANO', la: 39.917632, lo: -5.174079, t: 'bar', c: '#7a3b1c', f: '#7a3b1c', x: '#ffe7bf', w: 5, tol: ['#c8782c','#fff4df'] },
   { n: 'EL INFANTE', la: 39.91903495, lo: -5.172456, t: 'bar', c: '#5b1622', f: '#5b1622', x: '#f3dba4', w: 5.4, tol: ['#7c1f2e','#7c1f2e'] },
   { n: 'LOS ARCOS', la: 39.91887, lo: -5.1719375, t: 'bar', c: '#2f4a34', f: '#2f4a34', x: '#f6ecd0', w: 5.2, tol: ['#2f5a3c','#f3efe0'] },
   { n: 'BURGER|EL RELOJ', la: 39.91635028, lo: -5.17441638, t: 'bar', c: '#23262b', f: '#23262b', x: '#ffc64a', w: 4.6, tol: ['#c2262e','#ffffff'] },
