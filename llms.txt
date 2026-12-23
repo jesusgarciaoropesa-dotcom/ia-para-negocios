@@ -90,6 +90,7 @@
 - [RGPD e inteligencia artificial en empresas: guía de cumplimiento 2026](https://iando.xyz/articulos/rgpd-ia-empresa.html): Guía sobre RGPD e IA para empresas españolas: bases legales para usar datos con IA, derechos de los usuarios, evaluaciones de impacto y cumplimiento.
 - [Reglamento Europeo de IA: qué deben saber las empresas españolas](https://iando.xyz/articulos/ia-reglamento-europeo-ia.html): Guía del Reglamento Europeo de IA (AI Act) para empresas: clasificación de riesgos, obligaciones según categoría, plazos y cómo prepararse.
 - [Responsabilidad legal por sistemas de IA en empresas](https://iando.xyz/articulos/responsabilidad-ia-empresas.html): Guía sobre responsabilidad legal por el uso de IA: quién responde por sus errores, la retirada de la Directiva de Responsabilidad de la UE y cómo protegerte.
+- [¿Hiciste una web o una app con ChatGPT? Comprueba que no esté abierta a cualquiera](https://iando.xyz/articulos/web-chatgpt-sites-datos-expuestos.html): Un informe halló 12.830 webs hechas con ChatGPT Sites abiertas sin iniciar sesión, algunas con datos de clientes. Cómo revisar la tuya en 5 minutos.
 
 ## Marketing
 

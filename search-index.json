@@ -826,5 +826,11 @@
 "desc": "Cómo usar ChatGPT para responder las reseñas de Google de tu negocio sin sonar a robot, qué prohíbe Google y qué dice la ley española sobre reseñas falsas.",
 "cat": "Marketing",
 "url": "articulos/responder-resenas-google-ia.html"
+},
+{
+"title": "¿Hiciste una web o una app con ChatGPT? Comprueba que no esté abierta a cualquiera",
+"desc": "Un informe halló 12.830 webs hechas con ChatGPT Sites abiertas sin iniciar sesión, algunas con datos de clientes. Cómo revisar la tuya en 5 minutos.",
+"cat": "Legal",
+"url": "articulos/web-chatgpt-sites-datos-expuestos.html"
 }
 ]
