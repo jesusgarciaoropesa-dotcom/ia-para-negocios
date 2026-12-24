@@ -53,5 +53,6 @@ const ZOMBIS = (() => {
     // brazos por delante; el corredor bracea y el verdugo levanta el hacha
     const sube = lim(o.cerca ? 1 : cor ? .25 : .72+g.alt*.35, 0, 1.1); for (const [i, l] of [[h.homD, 1], [h.homI, -1]]) { const w = Math.sin(F+(l > 0 ? Math.PI : 0)); let x = -(1.28*sube)-res*.06*l+w*(cor ? .75 : .1)*A*(1-sube*.5), cx = -(cor ? .85 : .28+g.alt*.3)-at*.5; if (t == 3 && l > 0) { x = -.35-at*2.35+w*.2*A; cx = -.55+at*.35; } else x -= at*.45; if (o.grita) { x = -2.5; cx = -.5+res*.1; } if (o.emer) { x = mez(x, -2.7, o.emer); cx = mez(cx, -.4, o.emer); } B[i].rotation.set(x-inc*.6, 0, -l*(.12-(t == 3 ? -.12 : 0)+(o.cerca ? .05 : 0))); B[i+1].rotation.set(cx, 0, l*.12); B[i+2].rotation.set(t == 3 && l > 0 ? .1 : -.35+res*.12, 0, 0); }
     g.cuerpo.position.y = -(o.emer || 0)*1.75; }
-  return Object.assign(Z0, { TIPOS, zombi, anima, mZ, mC, gorro: false });
+  const fr = m => { const c = m.clone(); c.color.set('#8fd4ff'); c.normalScale && c.normalScale.copy(m.normalScale); if (!m.emissiveMap) c.emissive.set('#123c58'); return c; }; let mF = null; const fC = [], nC = [], normal = t => nC[t] || (nC[t] = [mZ, mZ, mC[t]]), helado = t => { mF = mF || fr(mZ); return fC[t] || (fC[t] = [mF, mF, fr(mC[t])]); };
+  return Object.assign(Z0, { normal, helado, TIPOS, zombi, anima, mZ, mC, gorro: false });
 })();
