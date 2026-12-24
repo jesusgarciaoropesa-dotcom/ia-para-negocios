@@ -29,9 +29,11 @@ const CIRCUITOS = [
   { id: 'grande', nombre: 'La Grande', sub: 'Corredera, San Alonso y Ferial', d: 2, vueltas: 1 },
   { id: 'carretera', nombre: 'Las Monjas', sub: 'Las Monjas y Don Eduardo Martín', d: 3, vueltas: 3 },
   { id: 'agueda', nombre: 'El Águeda', sub: 'Rodrigo de Ordóñez, Parra y callejón', d: 4, vueltas: 2 },
-  { id: 'ferial', nombre: 'El Ferial', sub: 'Ferial, Torralba y San Sebastián', d: 5, vueltas: 4 }
+  { id: 'ferial', nombre: 'El Ferial', sub: 'Ferial, Torralba y San Sebastián', d: 5, vueltas: 4 },
+  { id: 'miragredos', nombre: 'Miragredos', sub: 'Corredera, Conejal y Aguirre', d: 6, vueltas: 3 },
+  { id: 'rio', nombre: 'Los Ríos', sub: 'Río Tiétar, Peñitas y Río Tajo', d: 7, vueltas: 3 }
 ];
-const COPAS = { 1: { nombre: 'Copa del Centro', sub: '3 carreras, con puntos', c: [0, 1, 2] }, 2: { nombre: 'Copa de los Barrios', sub: '4 carreras, con puntos', c: [6, 4, 5, 3] } };
+const COPAS = { 1: { nombre: 'Copa del Centro', sub: '3 carreras, con puntos', c: [0, 1, 2] }, 2: { nombre: 'Copa de los Barrios', sub: '4 carreras, con puntos', c: [6, 4, 5, 3] }, 3: { nombre: 'Copa del Sur', sub: '3 carreras, con puntos', c: [8, 7, 5] } };
 
 // Campo de distancias del pueblo: positivo en la calle (metros de juego hasta el obstáculo más cercano), negativo dentro de lo macizo.
 const campoLibre = topes => { const W = MUNDO.W, H = MUNDO.H, X0 = MUNDO.x0, Z0 = MUNDO.z0, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d', { willReadFrequently: true }); g.translate(-X0, -Z0); const traza = a => { for (let i = 0; i < a.length; i += 2) i ? g.lineTo(a[i]/10, a[i+1]/10) : g.moveTo(a[i]/10, a[i+1]/10); g.closePath(); };

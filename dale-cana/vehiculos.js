@@ -32,7 +32,7 @@ const VEHICULOS = (() => {
   }
 
   const mat = new THREE.MeshStandardMaterial({ vertexColors: true, envMapIntensity: .8 });
-  mat.onBeforeCompile = s => { s.vertexShader = 'attribute vec2 pbr;varying vec2 vPbr;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvPbr=pbr;'); s.fragmentShader = 'varying vec2 vPbr;\n' + s.fragmentShader.replace('#include <roughnessmap_fragment>', 'float roughnessFactor=vPbr.x;').replace('#include <metalnessmap_fragment>', 'float metalnessFactor=vPbr.y;'); };
+  mat.onBeforeCompile = s => { Object.assign(s.uniforms, LUZ); s.vertexShader = 'attribute vec2 pbr;varying vec2 vPbr;varying vec3 vMf;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvPbr=pbr;vMf=(modelMatrix*vec4(position,1.)).xyz;'); s.fragmentShader = FAROL.glsl + 'varying vec2 vPbr;varying vec3 vMf;\n' + s.fragmentShader.replace('#include <tonemapping_fragment>', 'if(uNo>0.){float l=texture2D(uLa,(vMf.xz-uLr.xy)/uLr.zw).r;gl_FragColor.rgb+=diffuseColor.rgb*vec3(1.,.6,.27)*l*uNo*1.1;}\n#include <tonemapping_fragment>').replace('#include <roughnessmap_fragment>', 'float roughnessFactor=vPbr.x;').replace('#include <metalnessmap_fragment>', 'float metalnessFactor=vPbr.y;'); };
 
   // copia translúcida, para el vehículo que se pone delante de la cámara
   const claro = mat.clone(); claro.onBeforeCompile = mat.onBeforeCompile; claro.transparent = true; claro.opacity = .24;

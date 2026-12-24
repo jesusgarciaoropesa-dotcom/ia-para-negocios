@@ -2,7 +2,7 @@
 <style>body{font:600 18px/1.4 system-ui,sans-serif;margin:0;padding:24px 18px;background:#fffaf0;color:#2a1320;max-width:560px}h1{color:#c2003f;font-size:26px;line-height:1.15;margin:0 0 8px}p{font-weight:500}li{margin:10px 0}ul{padding:0;list-style:none}b{float:right}.si{color:#2f7d3f}.no{color:#c2003f}#fin{background:#fff;border:2px solid #cdbf9f;border-radius:10px;padding:14px}a{color:#164f8a}</style></head><body>
 <h1>Prueba de conexión</h1><p>Tarda unos 20 segundos. Haz una captura del resultado.</p><ul id="l"></ul><p id="fin" role="status">Probando…</p><p><a href="./">Volver al juego</a></p>
 <script src="peerjs.min.js?v=1"></script>
-<script src="red.js?v=20261224a"></script>
+<script src="red.js?v=20261224b"></script>
 <script>
 const L=document.querySelector('#l'),R={},fila=(k,t)=>{const li=document.createElement('li'),b=document.createElement('b');li.append(t,b);b.textContent='…';L.append(li);return(ok,x='')=>{R[k]=ok;b.textContent=(ok?'Sí':'No')+(x?' · '+x:'');b.className=ok?'si':'no'}};
 const ICE=(window.peerjs&&peerjs.util.defaultConfig||{iceServers:[]}).iceServers,plazo=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))]);
