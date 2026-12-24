@@ -1,10 +1,14 @@
 // Luces baratas para todos los materiales: linterna, fogonazo y hasta cuatro luces cercanas (farolas, fuego, explosiones), y materiales de cajas, sacos y paja.
 // Se calculan en el sombreador con la posición vista desde la cámara: no añaden luces de Three.js ni pases de dibujo.
-const FOCOS = { uFo: { value: new THREE.Vector4(0, 0, 0, 0) }, uPl: { value: [0, 1, 2, 3].map(() => new THREE.Vector4()) }, uPc: { value: [0, 1, 2, 3].map(() => new THREE.Vector3()) } };
+const FOCOS = { uFo: { value: new THREE.Vector4(0, 0, 0, 0) }, uPl: { value: [0, 1, 2, 3].map(() => new THREE.Vector4()) }, uPc: { value: [0, 1, 2, 3].map(() => new THREE.Vector3()) }, uAo: { value: null }, uAoR: { value: new THREE.Vector4(0, 0, 1, 1) }, uAoH: { value: new THREE.Vector3(0, 1, 0) }, uCw: { value: new THREE.Matrix4() } };
 let sinLuces = false; try { sinLuces = !!JSON.parse(localStorage.getItem('asalto-llano') || '0'); } catch (e) {} // algún móvil no pudo con los efectos: se queda con los de antes
 if (sinLuces) DETALLE.relieve = false; else { const C = THREE.ShaderChunk, fin = c => '\n#ifdef USE_FOG\n'+c+'\n#endif\n';
-  C.fog_pars_vertex += fin('varying vec3 vVp;'); C.fog_vertex += fin('vVp=mvPosition.xyz;'); C.fog_pars_fragment += fin('varying vec3 vVp;uniform vec4 uFo;uniform vec4 uPl[4];uniform vec3 uPc[4];');
-  C.tonemapping_fragment = fin(`if(uFo.w>.5){float lr=length(vVp);vec3 lv=vVp/max(lr,.001);
+  C.fog_pars_vertex += fin('varying vec3 vVp;'); C.fog_vertex += fin('vVp=mvPosition.xyz;'); C.fog_pars_fragment += fin('varying vec3 vVp;uniform vec4 uFo;uniform vec4 uPl[4];uniform vec3 uPc[4];\n#ifndef SINAO\nuniform sampler2D uAo;uniform vec4 uAoR;uniform vec3 uAoH;uniform mat4 uCw;\n#endif');
+  // sombra de contacto: al pie de muros, coches y cajas entra menos luz del cielo. Sale de un plano de distancias que se calcula al montar el mapa
+  C.tonemapping_fragment = fin(`#ifndef SINAO
+if(uAoH.z>0.){vec4 aw=uCw*vec4(vVp,1.);vec2 au=(aw.xz-uAoR.xy)*uAoR.zw;if(au.x>0.&&au.y>0.&&au.x<1.&&au.y<1.){vec2 at=texture2D(uAo,au).rg;float ah=max(0.,abs(aw.y-uAoH.x-at.g*uAoH.y)-.12);gl_FragColor.rgb*=1.-uAoH.z*(.6*exp(-at.r*2.2-ah*.75)+.4*exp(-at.r*9.-ah*3.));}}
+#endif
+if(uFo.w>.5){float lr=length(vVp);vec3 lv=vVp/max(lr,.001);
 #if defined(PHONG)||defined(STANDARD)
 vec3 ln=normal;
 #elif __VERSION__>=300
@@ -15,7 +19,7 @@ vec3 ln=-lv;
 float cs=max(dot(ln,-lv),0.);float co=-lv.z;vec3 lz=vec3(1.,.94,.8)*uFo.x*(smoothstep(.875,.975,co)+.5*smoothstep(.72,.9,co))*(.3+.7*cs)/(1.+lr*lr*.008);lz+=vec3(1.,.74,.42)*uFo.y*(.35+.65*cs)/(1.+lr*lr*.09);
 for(int i=0;i<4;i++){vec3 d=uPl[i].xyz-vVp;float q=dot(d,d);lz+=uPc[i]*(.25+.75*max(dot(ln,d*inversesqrt(q+.01)),0.))*max(0.,1.-q*uPl[i].w)/(1.+q*.05);}
 gl_FragColor.rgb+=diffuseColor.rgb*lz;}`)+C.tonemapping_fragment;
-  if (typeof LUZ != 'undefined') Object.assign(LUZ, FOCOS); THREE.Material.prototype.onBeforeCompile = function (s) { Object.assign(s.uniforms, FOCOS); }; }
+  if (typeof LUZ != 'undefined') Object.assign(LUZ, FOCOS); THREE.Material.prototype.onBeforeCompile = function (s) { Object.assign(s.uniforms, FOCOS); if (!this.isMeshPhongMaterial && !this.isMeshLambertMaterial && !this.isMeshStandardMaterial) s.fragmentShader = '#define SINAO\n'+s.fragmentShader; }; }
 const LUCES = (() => { const V = new THREE.Vector3(), fijas = [], breves = []; let linterna = 0, fog = 0;
   return { fijas, breves, pon: v => { linterna = v; }, fogonazo: v => { fog = Math.max(fog, v); }, breve: (x, y, z, r, c, k, t) => { breves.push({ x, y, z, r, c, k, t, T: t }); if (breves.length > 12) breves.shift(); },
     paso(cam, dt, farolas, noche) { fog *= Math.exp(-dt*26); for (let i = breves.length; i--;) if ((breves[i].t -= dt) <= 0) breves.splice(i, 1); const P = cam.position, L = []; const mete = (o, m) => { const d = Math.hypot(o.x-P.x, o.z-P.z), k = o.k*m*Math.max(0, Math.min(1, (46+o.r-d)/14)); if (k > .01) L.push([k*o.r/(4+d), o, k]); };

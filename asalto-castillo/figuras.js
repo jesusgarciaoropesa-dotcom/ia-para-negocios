@@ -33,8 +33,8 @@ const FIGURAS = (() => {
     carga: { pm: [0, 0, .1], pi: [-.12, -.02, .02], f: carga }
   };
   function carga(o) { for (let i = 0; i < 6; i++) o.geo(new THREE.CylinderGeometry(.042, .042, .34, 10), i % 2 ? '#a8322a' : '#b53a30', (i % 3-1)*.085, .045+Math.floor(i/3)*.08, 0, Math.PI/2); for (const z of [-.1, .1]) o.caja(0, 0, z, .27, .17, .03, '#d8cdb4'); o.bisel(0, .165, 0, .17, .05, .14, G2, .01); o.caja(0, .216, .02, .11, .004, .05, '#7fd36a'); for (const x of [-.05, .05]) o.caja(x, .16, .1, .01, .03, .1, x > 0 ? '#d9b13a' : '#3a76c9'); }
-  const forja = f => FIGURAS.forja ? FIGURAS.forja(f) : malla(f, mL).geometry;
-  const memo = {}; function arma(k) { const q = memo[k] || (memo[k] = { a: forja(PLANOS[k].f), c: PLANOS[k].c && forja(PLANOS[k].c) }), g = new THREE.Group(); g.add(new THREE.Mesh(q.a, mL)); if (q.c) { g.cg = new THREE.Mesh(q.c, mL); g.add(g.cg); } g.pm = PLANOS[k].pm; g.pi = PLANOS[k].pi; return g; }
+  const forja = (f, fina) => FIGURAS.forja ? FIGURAS.forja(f, fina) : malla(f, mL).geometry;
+  const memo = {}; function arma(k, fina) { const q = memo[k+(fina ? 1 : 0)] || (memo[k+(fina ? 1 : 0)] = { a: forja(PLANOS[k].f, fina ? 1 : 0), c: PLANOS[k].c && forja(PLANOS[k].c, fina ? 1 : 0) }), g = new THREE.Group(); g.add(new THREE.Mesh(q.a, mL)); if (q.c) { g.cg = new THREE.Mesh(q.c, mL); g.add(g.cg); } g.pm = PLANOS[k].pm; g.pi = PLANOS[k].pi; return g; }
 
   const EQUIPO = [{ ropa: '#4c453d', ropa2: '#38332d', chaleco: '#7d261d', casco: '#6d2119', banda: '#a8392a' }, { ropa: '#474c52', ropa2: '#34383d', chaleco: '#1f4a7c', casco: '#1b3f69', banda: '#3a78b8' }];
   const PIEL = ['#e0b090', '#c98f6a', '#a06a48', '#efc6a6'], piezas = {};
@@ -59,5 +59,5 @@ const FIGURAS = (() => {
   // vista en primera persona: arma con las dos manos
   const vistas = {}; function vista(k, eq) { const id = k+eq; if (vistas[id]) return vistas[id]; const g = new THREE.Group(), a = arma(k), P = PLANOS[k], C = EQUIPO[eq]; g.add(a); const mano = (x, y, z, ox, oy, oz) => malla(o => { miembro(o, [ox, oy, oz], [x, y-.03, z-.05], .062, .044, C.ropa); miembro(o, [x+(ox-x)*.16, y-.03+(oy-y)*.16, z-.05+(oz-z)*.16], [x, y-.03, z-.04], .05, .047, C.ropa2); o.geo(new THREE.SphereGeometry(.05, 10, 8).scale(.92, 1, 1.25), '#2b2724', x, y-.02, z); for (let i = 0; i < 4; i++) o.geo(new THREE.CylinderGeometry(.014, .012, .075, 6), '#35302c', x+(ox < 0 ? .03 : -.03), y+.012-i*.021, z+.02, 0, 0, Math.PI/2); }, mT);
     g.add(mano(0, -.03, -.03, -.16, -.3, -.55)); if (P.pi) { g.mi = mano(P.pi[0], P.pi[1], P.pi[2], .3, -.36, P.pi[2]-.5); g.add(g.mi); } g.arma = a; g.pm = P.pm; return vistas[id] = g; }
-  return { mL, arma, soldado, anima, vista, malla, carga: () => malla(carga, mL), EQUIPO, mT };
+  return { PLANOS, mL, arma, soldado, anima, vista, malla, carga: () => malla(carga, mL), EQUIPO, mT };
 })();
