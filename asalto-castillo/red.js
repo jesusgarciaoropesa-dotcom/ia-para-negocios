@@ -23,14 +23,14 @@ const VIA = (() => {
   return { sala, entra, mide, SITIOS, n: SITIOS.length };
 })();
 const hazRed = (conf = {}) => {
-  const VER = 8, MAX = 8, PRE = 'asalto-oropesa-', ABC = 'ABCDEFGHJKLMNPRSTUVWXYZ', azar = (n, a) => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => a[b % a.length]).join('');
+  const VER = 9, MAX = 8, PRE = 'asalto-oropesa-', ABC = 'ABCDEFGHJKLMNPRSTUVWXYZ', azar = (n, a) => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => a[b % a.length]).join('');
   const lee = k => { try { return JSON.parse(localStorage.getItem('asalto-' + k)); } catch (e) { return null; } }, pon = (k, v) => { if (!conf.prueba) try { localStorage.setItem('asalto-' + k, JSON.stringify(v)); } catch (e) {} };
   let clave = lee('clave'); if (typeof clave != 'string' || clave.length != 12) pon('clave', clave = azar(12, ABC)); if (conf.prueba) clave = azar(12, ABC);
   const S = { al: {}, estado: 'fuera', codigo: '', jefe: false, id: 0, js: new Map(), bots: new Map(), modo: '', amb: 'dia' };
   let peer = null, con = null, cons = new Map(), yo = null, ult = 0, ficha = '', lib = null, turno = 0, visto = 0, plazo = 0, oculto = 0, seq = 0, mio = null, tic = 0, puente = null, con2 = null, rit = 0, dato = '';
   const di = (k, ...a) => S.al[k] && S.al[k](...a);
   const num = (v, m) => { v = +v; return isFinite(v) ? Math.max(-m, Math.min(m, v)) : 0; };
-  const limpia = j => ({ n: String(j && j.n || 'Anónimo').replace(/[^\p{L}\p{N} ._-]/gu, '').trim().slice(0, 12) || 'Anónimo', veh: num(j && j.veh, 1) > .5 ? 1 : 0, col: Math.round(num(j && j.col, 9)) & 3 });
+  const limpia = j => ({ n: String(j && j.n || 'Anónimo').replace(/[^\p{L}\p{N} ._-]/gu, '').trim().slice(0, 12) || 'Anónimo', veh: num(j && j.veh, 1) > .5 ? 1 : 0, col: Math.round(num(j && j.col, 9)) & 3, rp: [0, 1, 2].map(i => Math.abs(Math.round(num(j && Array.isArray(j.rp) ? j.rp[i] : 0, 15)))) });
   // [tiempo, x, y, z, rumbo, altura de la vista, vx, vz, señales, arma, disparos hechos, vida número]
   const TOPES = [1e12, 1e3, 1e3, 1e3, 10, 1.6, 40, 40, 255, 20, 1000, 1e6], estadoDe = e => Array.isArray(e) && e.length >= 12 ? TOPES.map((t, i) => num(e[i], t)) : null;
   const envia = (c, m) => { try { if (c && c.open && !(m.t.toLowerCase() == 'e' && (c.srv ? c.cola : c.dataChannel && c.dataChannel.bufferedAmount) > 6000)) c.send(m); } catch (e) {} };
@@ -55,11 +55,11 @@ const hazRed = (conf = {}) => {
       p.on('connection', c => recibe(c, mi)); p.on('disconnected', () => { if (mi == turno && peer == p && !document.hidden) setTimeout(revive, 1500); });
       p.on('error', e => { if (mi != turno || peer != p) return; if (e.type == 'browser-incompatible') return salir('viejo'); if (e.type == 'unavailable-id' && S.estado == 'abriendo' && intentos++ < 4) { try { p.destroy(); } catch (x) {} if (!vuelta) return crear(perfil, amb); return setTimeout(() => mi == turno && abre(), vuelta ? 3000 : 50); } }); }; abre();
   }
-  const hola = (c, id) => envia(c, { t: 'sala', id, amb: S.amb, modo: di('modo') || '', js: [{ id: 1, ...yo }, ...[...S.js.values()].filter(o => o.id != id).map(o => ({ id: o.id, n: o.n, veh: o.veh, col: o.col }))] });
+  const hola = (c, id) => envia(c, { t: 'sala', id, amb: S.amb, modo: di('modo') || '', js: [{ id: 1, ...yo }, ...[...S.js.values()].filter(o => o.id != id).map(o => ({ id: o.id, n: o.n, veh: o.veh, col: o.col, rp: o.rp }))] });
   function recibe(c, mi) { let id = 0; const cierra = () => { if (mi == turno && id && cons.get(id) == c) baja(id); };
     c.on('data', m => { if (mi != turno || !m || typeof m != 'object') return;
-      if (m.t == 'hola') { if (id) { if (c.srv && S.js.get(id)) hola(c, id); return; } const adios = r => { envia(c, { t: 'no', r }); setTimeout(() => { try { c.close(); } catch (e) {} }, 800); }; if (m.v != VER) return adios('version'); const cl = String(m.k || '').slice(0, 12); for (const [i, j] of S.js) if (cl && j.k == cl) baja(i); if (S.js.size >= MAX - 1) return adios('llena'); id = 2; while (S.js.has(id)) id++; const j = { id, k: cl, ...limpia(m), e: null, t: Date.now() }; S.js.set(id, j); cons.set(id, c); hola(c, id); todos({ t: 'mas', j: { id, n: j.n, veh: j.veh, col: j.col } }, id); return di('mas', j); }
-      const j = id && S.js.get(id); if (!j) return; j.t = Date.now(); if (m.t == 'e') pone(j, m.s); else if (m.t == 'p') { todos({ t: 'p', id }, id); di('pita', j); } else if (m.t == 'x' && m.o && typeof m.o == 'object') { if (m.o.k == 'veh' || m.o.k == 'g') todos({ t: 'x', id, o: m.o }, id); if (m.o.k == 'veh') { const q = limpia({ ...j, veh: m.o.veh, col: m.o.col }); j.veh = q.veh; j.col = q.col; } di('x', m.o, id); } else if (m.t == 'adios') baja(id); });
+      if (m.t == 'hola') { if (id) { if (c.srv && S.js.get(id)) hola(c, id); return; } const adios = r => { envia(c, { t: 'no', r }); setTimeout(() => { try { c.close(); } catch (e) {} }, 800); }; if (m.v != VER) return adios('version'); const cl = String(m.k || '').slice(0, 12); for (const [i, j] of S.js) if (cl && j.k == cl) baja(i); if (S.js.size >= MAX - 1) return adios('llena'); id = 2; while (S.js.has(id)) id++; const j = { id, k: cl, ...limpia(m), e: null, t: Date.now() }; S.js.set(id, j); cons.set(id, c); hola(c, id); todos({ t: 'mas', j: { id, n: j.n, veh: j.veh, col: j.col, rp: j.rp } }, id); return di('mas', j); }
+      const j = id && S.js.get(id); if (!j) return; j.t = Date.now(); if (m.t == 'e') pone(j, m.s); else if (m.t == 'p') { todos({ t: 'p', id }, id); di('pita', j); } else if (m.t == 'x' && m.o && typeof m.o == 'object') { if (m.o.k == 'veh' || m.o.k == 'g') todos({ t: 'x', id, o: m.o }, id); if (m.o.k == 'veh') { const q = limpia({ ...j, veh: m.o.veh, col: m.o.col, rp: m.o.rp || j.rp }); j.veh = q.veh; j.col = q.col; j.rp = q.rp; } di('x', m.o, id); } else if (m.t == 'adios') baja(id); });
     c.on('close', cierra); c.on('error', cierra); }
 
   /* ---------- quien entra ---------- */
@@ -75,7 +75,7 @@ const hazRed = (conf = {}) => {
         if (m.t == 'E' && Array.isArray(m.e)) m.e.slice(0, 44).forEach(q => { const j = Array.isArray(q) && (S.js.get(q[0]) || S.bots.get(q[0])); if (j) { j.t = Date.now(); pone(j, q[1]); } });
         else if (m.t == 'mas' && m.j) { const id = num(m.j.id, 99); if (id != S.id && S.js.size < MAX) { const j = { id, ...limpia(m.j), e: null, t: Date.now() }; S.js.set(id, j); di('mas', j); } }
         else if (m.t == 'menos') { const j = S.js.get(m.id); if (j) { S.js.delete(m.id); di('menos', j); } }
-        else if (m.t == 'p') { const j = S.js.get(m.id); if (j) di('pita', j); } else if (m.t == 'x' && m.o && typeof m.o == 'object') { const j = S.js.get(m.id); if (j && m.o.k == 'veh') { const q = limpia({ ...j, veh: m.o.veh, col: m.o.col }); j.veh = q.veh; j.col = q.col; } di('x', m.o, num(m.id, 999)); }
+        else if (m.t == 'p') { const j = S.js.get(m.id); if (j) di('pita', j); } else if (m.t == 'x' && m.o && typeof m.o == 'object') { const j = S.js.get(m.id); if (j && m.o.k == 'veh') { const q = limpia({ ...j, veh: m.o.veh, col: m.o.col, rp: m.o.rp || j.rp }); j.veh = q.veh; j.col = q.col; j.rp = q.rp; } di('x', m.o, num(m.id, 999)); }
         else if (m.t == 'fin') salir('cerrada'); });
     if (conf.via != 'directa') setTimeout(reserva, conf.via == 'servidor' ? 0 : 1800); if (conf.via == 'servidor') { plazo = setTimeout(() => mi == turno && S.estado != 'dentro' && salir('nadie'), 40000); return; }
     let sinLib = 0; const conLib = async () => { try { await carga(); return 1; } catch (e) { if (mi != turno || S.estado == 'dentro') return 0; if (sinLib++ > 8) { salir('red'); return 0; } await new Promise(r => setTimeout(r, 4000)); return mi == turno ? conLib() : 0; } }; if (!await conLib() || mi != turno || S.estado == 'dentro') return;
