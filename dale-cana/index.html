@@ -56,6 +56,13 @@ h1,h2,.slab{font-family:"Alfa Slab One",Rockwell,serif;font-weight:400;line-heig
 .osm{font-size:12px;line-height:1.25;text-align:center;opacity:.8}.osm a{color:inherit}
 @media(min-aspect-ratio:1/1){#menu{padding-bottom:0}#panel{position:absolute;right:calc(18px + var(--sr));bottom:calc(14px + var(--sb));width:min(390px,47vw);margin:0;padding:14px;border-radius:0 0 14px 14px;gap:9px}#menu h1{font-size:clamp(40px,8vw,96px);max-width:5ch}#menu header .son{order:-1;margin-right:14px}#menu header{justify-content:flex-start}}
 @media(min-aspect-ratio:1/1) and (max-height:480px){#panel{gap:6px;padding:9px 12px;bottom:calc(6px + var(--sb))}#veh p,.osm{display:none}.gr button{min-height:32px;font-size:14px}.pas{min-height:31px;margin-top:-3px;font-size:14px}.ir{min-height:44px;font-size:21px}.fl{height:40px}#sub{font-size:13px;margin:0}#menu h1{font-size:46px}}
+#b-mas{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:40px;border-radius:11px;background:#eadfc9;padding:0 14px;font-size:15px;font-weight:700;text-align:left}#b-mas b{color:var(--rojo)}#mas{display:grid;gap:8px}
+#panel.mas #est,#panel.mas #m-cir,#panel.mas .pasd,#panel.mas #sub{display:none}
+@media(max-aspect-ratio:1/1){#panel{gap:9px;padding-top:12px}.ir{min-height:54px}}
+@media(max-aspect-ratio:1/1) and (max-height:740px){#menu header p{display:none}#menu h1{font-size:44px}}
+@media(max-aspect-ratio:1/1) and (max-height:600px){#panel{gap:7px}#veh p{display:none}.ir{min-height:48px}}
+@media(min-aspect-ratio:1/1) and (max-height:480px){#b-mas{min-height:32px;font-size:14px;margin-top:0}#m-cir button{height:38px}#m-cir canvas{width:44px;height:44px}#mas{gap:6px}#mas .osm{display:block}#panel .pasd{margin-top:0}#menu h1{font-size:34px;max-width:none;white-space:nowrap;line-height:46px}#menu header p{display:none}}
+@media(min-aspect-ratio:1/1) and (max-height:330px){#panel #est,#panel #sub,#mas .osm{display:none!important}}
 </style>
 <section id="menu">
   <header><div><h1>Dale Caña</h1><p>Gran Premio de Oropesa</p></div>
@@ -66,10 +73,13 @@ h1,h2,.slab{font-family:"Alfa Slab One",Rockwell,serif;font-weight:400;line-heig
     <div class="vsel csel" id="m-cir" role="group" aria-label="Circuito"><button data-cd="-1" aria-label="Circuito anterior">‹</button><canvas width="104" height="104" aria-hidden="true"></canvas><span aria-live="polite"><b></b><small></small></span><button data-cd="1" aria-label="Circuito siguiente">›</button></div>
     <div class="pasd"><button id="b-paseo" class="pas" aria-pressed="false">Paseo libre</button><button id="b-amigos" class="pas" hidden>Con amigos</button></div>
     <p id="sub"></p>
+    <button id="b-mas" aria-expanded="false" aria-controls="mas"><span id="resu"></span><b>Cambiar</b></button>
+    <div id="mas" hidden>
     <div class="gr" role="group" aria-label="Momento del día"><button data-op="amb" data-v="dia">Mañana</button><button data-op="amb" data-v="tarde">Tarde</button><button data-op="amb" data-v="lluvia">Lluvia</button><button data-op="amb" data-v="noche">Fiestas</button><button data-op="amb" data-v="navidad">Navidad</button></div>
     <div class="gr" id="dif" role="group" aria-label="Rivales"><button data-m="0">Suave</button><button data-m="1">Normal</button><button data-m="2">Caña</button><button data-m="crono">Crono</button><button data-m="ultimo">Último</button></div>
-    <button class="ir" id="correr">¡A correr!</button>
     <p class="osm">Datos: © <a href="https://www.ign.es">IGN</a> (CC BY 4.0) (plano y CartoCiudad) y Catastro. Altitud: Copernicus. Referencias: Wikimedia Commons y fotos de calle de multimodaal en <a href="https://www.mapillary.com">Mapillary</a> (CC BY-SA 4.0)</p>
+    </div>
+    <button class="ir" id="correr">¡A correr!</button>
   </div>
 </section>
 
@@ -135,14 +145,14 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;background:rad
 <script>window.onerror=m=>{const c=document.querySelector('#carga span');if(c)c.textContent='No se ha podido arrancar el 3D en este navegador. Prueba con Chrome o Safari actualizados.'}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>try{(function(L,k){var v=+L.getItem(k+'vivo')||0,prueba=/prueba/.test(location.search);if(!prueba&&(L.getItem(k+'carga')=='1'||(v&&Date.now()-v<25000))){L.setItem(k+'ligero','true');window.CAIDO=1}if(!prueba){L.setItem(k+'vivo','0');L.setItem(k+'carga','1');addEventListener('pagehide',function(){L.setItem(k+'carga','0');L.setItem(k+'vivo','0')})}if(L.getItem(k+'ligero')=='true'||navigator.deviceMemory<4)window.TEX_CHICA=1})(localStorage,'dalecana-')}catch(e){}</script>
-<script src="datos.js?v=20261224r"></script>
-<script src="texturas.js?v=20261224r"></script>
-<script src="mapa.js?v=20261224r"></script>
-<script src="negocios.js?v=20261224r"></script>
-<script src="fachadas.js?v=20261224r"></script>
-<script src="pueblo.js?v=20261224r"></script>
-<script src="vehiculos.js?v=20261224r"></script>
-<script src="visto.js?v=20261224r"></script>
-<script src="red.js?v=20261224r"></script>
-<script>requestAnimationFrame(()=>setTimeout(()=>{const s=document.createElement('script');s.src='juego.js?v=20261224r';document.body.append(s)},30))</script>
+<script src="datos.js?v=20261225a"></script>
+<script src="texturas.js?v=20261225a"></script>
+<script src="mapa.js?v=20261225a"></script>
+<script src="negocios.js?v=20261225a"></script>
+<script src="fachadas.js?v=20261225a"></script>
+<script src="pueblo.js?v=20261225a"></script>
+<script src="vehiculos.js?v=20261225a"></script>
+<script src="visto.js?v=20261225a"></script>
+<script src="red.js?v=20261225a"></script>
+<script>requestAnimationFrame(()=>setTimeout(()=>{const s=document.createElement('script');s.src='juego.js?v=20261225a';document.body.append(s)},30))</script>
 </body></html>
