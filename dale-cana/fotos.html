@@ -26,7 +26,7 @@ footer button{flex:1;height:46px;border:0;border-radius:10px;font:600 16px syste
 <footer><button id="a">Atrás</button><button id="b">Siguiente</button></footer></div>
 <div id="z"><img alt=""><b></b></div>
 <script>
-const REFS=["4410335UK1241S", "4204924UK1240N"],POR=6,CL='dalecana-fotos-'+REFS.length+REFS[0];
+const REFS=[],POR=6,CL='dalecana-fotos-'+REFS.length+REFS[0];
 const URLF=r=>'https://ovc.catastro.meh.es/OVCServWeb/OVCWcfLibres/OVCFotoFachada.svc/RecuperarFotoFachadaGet?ReferenciaCatastral='+r;
 const $=s=>document.getElementById(s);
 let E={i:0,pag:0,L:[]}; // i: siguiente referencia por probar; L: láminas {f:[refs],m:[sin foto]}
@@ -63,7 +63,7 @@ function pinta(){
     b.textContent=r?r.slice(0,7):' ';c.append(d,b);g.append(c)}
   const lista=llena(l)||(agotada()&&l.f.every(r=>img[r]));
   $('n').textContent='Lámina '+(E.pag+1)+' de '+Math.max(Math.ceil(REFS.length/POR),E.pag+1)+' aprox.';
-  $('e').textContent=parado?'El Catastro no responde':lista?'Lista: haz la captura':'Espera…';$('e').className=parado?'mal':lista?'ok':'';
+  $('e').textContent=parado?'El Catastro no responde':lista?(l.f.length?'Lista: haz la captura':'No quedan más fotos'):'Espera…';$('e').className=parado?'mal':lista?'ok':'';
   $('s').textContent=l.m.length?'Sin foto: '+l.m.map(r=>r.slice(0,7)).join(' '):'';
   $('a').disabled=!E.pag;$('b').textContent=parado?'Reintentar':'Siguiente';
   $('b').disabled=!parado&&(!lista||(agotada()&&!E.L[E.pag+1]))}
