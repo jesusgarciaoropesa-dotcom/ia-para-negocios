@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">
+<title>Fotos para Dale Caña</title>
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#1d1b19;color:#f3efe8;font:15px/1.25 -apple-system,system-ui,sans-serif;overflow:hidden}
+#t{height:100vh;height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header{display:flex;justify-content:space-between;gap:10px;padding:7px 10px;font-weight:600}
+#e.ok{color:#8fe08f}#e.mal{color:#ffb37a}
+#g{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:3px;padding:0 3px}
+@media (orientation:landscape){#g{grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr}}
+.c{min-width:0;min-height:0;display:flex;flex-direction:column;background:#000;border:0;padding:0;color:inherit;font:inherit}
+.c div{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;color:#a8a096;font-size:13px}
+.c img{width:100%;height:100%;object-fit:contain;display:block}
+.c b{font:600 14px ui-monospace,Menlo,monospace;padding:2px;text-align:center;background:#f3efe8;color:#111}
+#s{font-size:11px;color:#a8a096;padding:3px 10px;min-height:20px;overflow-wrap:anywhere}
+footer{display:flex;gap:8px;padding:2px 10px 8px}
+footer button{flex:1;height:46px;border:0;border-radius:10px;font:600 16px system-ui;background:#4a4540;color:#fff}
+#b{flex:2.2;background:#c2003f}button:disabled{opacity:.4}
+#z{position:fixed;inset:0;background:#000;display:none;align-items:center;justify-content:center;flex-direction:column}
+#z img{width:100%;max-height:88%;object-fit:contain}#z b{padding:10px;font:600 18px ui-monospace,Menlo,monospace}
+</style></head><body>
+<div id="t"><header><span id="n"></span><span id="e"></span></header><div id="g"></div><div id="s"></div>
+<footer><button id="a">Atrás</button><button id="b">Siguiente</button></footer></div>
+<div id="z"><img alt=""><b></b></div>
+<script>
+const REFS=["4306103UK1240N", "4309007UK1240N", "4309009UK1240N", "4306102UK1240N", "4814505UK1241S", "4407205UK1240N", "4814506UK1241S", "4407224UK1240N", "4306329UK1240N", "4211102UK1241S", "4510811UK1241S", "4510208UK1241S", "4012009UK1241S", "4111706UK1241S", "4011311UK1241S", "4507007UK1240N", "4409823UK1240N", "4011006UK1241S", "4011302UK1241S", "4111711UK1241S", "4411103UK1241S", "4209302UK1240N", "4511502UK1241S", "4008924UK1240N", "4411102UK1241S", "4110502UK1241S", "4611109UK1241S", "4306352UK1240N", "3812904UK1241S", "4010209UK1241S", "4209805UK1240N", "4615305UK1241S", "4509709UK1240N", "4211706UK1241S", "3911405UK1241S", "4306344UK1240N", "4210120UK1241S", "4508874UK1240N", "4714702UK1241S", "4508885UK1240N", "4508884UK1240N", "4409803UK1240N", "4508011UK1240N", "4306368UK1240N", "4611111UK1241S", "4010103UK1241S", "4509205UK1240N", "4110508UK1241S", "4306364UK1240N", "4306345UK1240N", "4306342UK1240N", "4010602UK1241S", "4112603UK1241S", "4306324UK1240N", "4112502UK1241S", "4506104UK1240N", "4713603UK1241S", "3912603UK1241S", "3812903UK1241S", "4612402UK1241S", "4509702UK1240N", "4507006UK1240N", "4409806UK1240N", "4209804UK1240N", "4008903UK1240N", "4714704UK1241S", "4409007UK1240N", "4611123UK1241S", "4410326UK1241S", "4306350UK1240N", "4206408UK1240N", "3911404UK1241S", "4112503UK1241S", "4109103UK1240N", "4011304UK1241S", "4508875UK1240N", "4508009UK1240N", "4306372UK1240N", "4612442UK1241S", "4612437UK1241S", "4511504UK1241S", "4509707UK1240N", "4407208UK1240N", "4306366UK1240N", "4306365UK1240N", "4008902UK1240N", "4612722UK1241S", "4509708UK1240N", "4206406UK1240N", "4111306UK1241S", "4109102UK1240N", "4011007UK1241S", "4010102UK1241S", "4611106UK1241S", "4509706UK1240N", "4509209UK1240N", "4509207UK1240N", "4508886UK1240N", "4507005UK1240N", "4407207UK1240N", "4306357UK1240N", "4111707UK1241S", "4110525UK1241S", "4011309UK1241S", "4010204UK1241S", "4008908UK1240N", "4008905UK1240N", "4714811UK1241S", "4508850UK1240N", "4409009UK1240N", "4407209UK1240N", "4407206UK1240N", "4306106UK1240N", "4204904UK1240N", "4010604UK1241S", "4612427UK1241S", "4612102UK1241S", "4509703UK1240N", "4411108UK1241S", "4411104UK1241S", "4410322UK1241S", "4409805UK1240N", "4206404UK1240N", "4111305UK1241S", "4109105UK1240N", "4010107UK1241S", "3912605UK1241S", "3911402UK1241S", "4612702UK1241S", "4612433UK1241S", "4509208UK1240N", "4509206UK1240N", "4112606UK1241S", "4012605UK1241S", "4010703UK1241S", "4010109UK1241S", "4010108UK1241S", "4010105UK1241S", "3912629UK1241S", "4714804UK1241S", "4714802UK1241S", "4615303UK1241S", "4615302UK1241S", "4613009UK1241S", "4612420UK1241S", "4508820UK1240N", "4508008UK1240N", "4411144UK1241S", "4410340UK1241S", "4409804UK1240N", "4307704UK1240N", "4204908UK1240N", "4109104UK1240N", "4012609UK1241S", "4012603UK1241S", "4011303UK1241S", "3911403UK1241S", "4714806UK1241S", "4712711UK1241S", "4712704UK1241S", "4712703UK1241S", "4712702UK1241S", "4612426UK1241S", "4612407UK1241S", "4511503UK1241S", "4507003UK1240N", "4506103UK1240N", "4413507UK1241S", "4411107UK1241S", "4409008UK1240N", "4306347UK1240N", "4306108UK1240N", "4209806UK1240N", "4112602UK1241S", "4010111UK1241S", "4010106UK1241S", "4008925UK1240N", "3912604UK1241S", "4714808UK1241S", "4613011UK1241S", "4611103UK1241S", "4413509UK1241S", "4410308UK1241S", "4409838UK1240N", "4409005UK1240N", "4409004UK1240N", "4409003UK1240N", "4611126UK1241S", "4611104UK1241S", "4611102UK1241S", "4409006UK1240N", "4409002UK1240N", "4306359UK1240N", "4306349UK1240N", "4012604UK1241S", "4010702UK1241S", "4008922UK1240N", "3912625UK1241S", "4713602UK1241S", "4612405UK1241S", "4611108UK1241S", "4410336UK1241S", "4305702UK1240N", "4206407UK1240N", "4010220UK1241S", "4411109UK1241S", "4306363UK1240N", "4714805UK1241S", "4612406UK1241S", "4508828UK1240N", "4508827UK1240N", "4508804UK1240N", "4508802UK1240N", "4306322UK1240N", "4204907UK1240N", "4612435UK1241S", "4611527UK1241S", "4611526UK1241S", "4508070UK1240N", "4411105UK1241S", "4206411UK1240N", "4111311UK1241S", "4010208UK1241S", "4410335UK1241S", "4204924UK1240N"],POR=6,CL='dalecana-fotos-'+REFS.length+REFS[0];
+const URLF=r=>'https://ovc.catastro.meh.es/OVCServWeb/OVCWcfLibres/OVCFotoFachada.svc/RecuperarFotoFachadaGet?ReferenciaCatastral='+r;
+const $=s=>document.getElementById(s);
+let E={i:0,pag:0,L:[]}; // i: siguiente referencia por probar; L: láminas {f:[refs],m:[sin foto]}
+try{const g=JSON.parse(localStorage.getItem(CL));if(g&&g.L)E=g}catch(e){}
+let P=[];const huerfanas=()=>{const v=new Set(E.L.flatMap(l=>l.f.concat(l.m)));P=REFS.slice(0,E.i).filter(r=>!v.has(r)&&!enVuelo.has(r))}; // probadas a medias
+const quedan=()=>P.length||E.i<REFS.length,otra=()=>P.length?P.shift():REFS[E.i++];
+const guarda=()=>{try{localStorage.setItem(CL,JSON.stringify(E))}catch(e){}};
+const img={};let vivas=0,racha=[],fallos=0,parado=false; // imágenes ya cargadas
+const llena=l=>l&&l.f.length>=POR&&l.f.every(r=>img[r]);
+const agotada=()=>!quedan()&&!vivas;
+const enVuelo=new Map(); // ref -> lámina
+function carga(r,k){
+  vivas++;enVuelo.set(r,k);const im=new Image();im.referrerPolicy='no-referrer';im.alt=r;let hecho=false;
+  const fin=bien=>{if(hecho)return;hecho=true;clearTimeout(t);vivas--;enVuelo.delete(r);const l=E.L[k];
+    if(bien){fallos=0;racha=[];img[r]=im;if(!l.f.includes(r))l.f.push(r)}
+    else{im.onload=im.onerror=null;im.src='';l.f=l.f.filter(x=>x!==r);if(!l.m.includes(r))l.m.push(r);racha.push(r);if(++fallos>=6)parado=true}
+    guarda();pinta();sigue()};
+  const t=setTimeout(()=>fin(false),25000);
+  im.onload=()=>fin(im.naturalWidth>40);im.onerror=()=>fin(false);im.src=URLF(r)}
+function sigue(){ // carga la lámina a la vista y adelanta la siguiente, de dos en dos
+  if(parado)return;
+  for(const k of [E.pag,E.pag+1]){
+    const l=E.L[k]||(quedan()?(E.L[k]={f:[],m:[]}):null);if(!l)return;
+    for(const r of l.f)if(vivas<2&&!img[r]&&!enVuelo.has(r))carga(r,k);
+    const suyas=()=>[...enVuelo].filter(([r,q])=>q===k&&!l.f.includes(r)).length;
+    while(vivas<2&&l.f.length+suyas()<POR&&quedan())carga(otra(),k);
+    if(vivas>=2)break}
+  pinta()}
+function pinta(){
+  const l=E.L[E.pag]||{f:[],m:[]},g=$('g');g.replaceChildren();
+  for(let j=0;j<POR;j++){const r=l.f[j],c=document.createElement('button'),d=document.createElement('div'),b=document.createElement('b');c.className='c';
+    if(r&&img[r]){d.append(img[r]);c.onclick=()=>{$('z').firstElementChild.src=img[r].src;$('z').lastElementChild.textContent=r.slice(0,7);$('z').style.display='flex'}}
+    else d.textContent=!r&&agotada()?'':parado?'—':'Cargando…';
+    b.textContent=r?r.slice(0,7):' ';c.append(d,b);g.append(c)}
+  const lista=llena(l)||(agotada()&&l.f.every(r=>img[r]));
+  $('n').textContent='Lámina '+(E.pag+1)+' de '+Math.max(Math.ceil(REFS.length/POR),E.pag+1)+' aprox.';
+  $('e').textContent=parado?'El Catastro no responde':lista?'Lista: haz la captura':'Espera…';$('e').className=parado?'mal':lista?'ok':'';
+  $('s').textContent=l.m.length?'Sin foto: '+l.m.map(r=>r.slice(0,7)).join(' '):'';
+  $('a').disabled=!E.pag;$('b').textContent=parado?'Reintentar':'Siguiente';
+  $('b').disabled=!parado&&(!lista||(agotada()&&!E.L[E.pag+1]))}
+$('b').onclick=()=>{
+  if(parado){parado=false;fallos=0;for(const l of E.L)l.m=l.m.filter(r=>!racha.includes(r));racha=[];huerfanas();guarda();pinta();sigue();return}
+  E.pag++;guarda();pinta();sigue()};
+$('a').onclick=()=>{if(E.pag){E.pag--;guarda();pinta();sigue()}};
+$('z').onclick=()=>$('z').style.display='none';
+huerfanas();pinta();sigue();
+</script></body></html>
