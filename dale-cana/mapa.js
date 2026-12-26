@@ -4,12 +4,16 @@ const ESC = .3 * 1.15;
 const PX = (x, y) => [(x - 1300) * ESC, (y - 1350) * ESC]; // píxel de la hoja del IGN -> mundo
 
 const MUNDO = { x0: -897, z0: -776.25, W: 1794, H: 1863 }; // límites del plano
-const alto = (() => { // altitud real suavizada (malla de 80 m, interpolación cúbica), con las pendientes a escala
+const altoB = (() => { // altitud real suavizada (malla de 80 m, interpolación cúbica), con las pendientes a escala
   const A = OROPESA.alt, V = A.v, N = A.n, M = A.m, g = (i, j) => V[Math.max(0, Math.min(M-1, j))*N + Math.max(0, Math.min(N-1, i))];
   const c = (a, b, d, e, t) => .5*(2*b + (d-a)*t + (2*a-5*b+4*d-e)*t*t + (3*b-a-3*d+e)*t*t*t);
   return (x, z) => { const u = Math.max(0, Math.min(N-1.001, (x-A.x0)/A.paso)), v = Math.max(0, Math.min(M-1.001, (z-A.z0)/A.paso)), i = Math.floor(u), j = Math.floor(v), f = u-i, h = v-j;
     const q = k => c(g(i-1,j+k), g(i,j+k), g(i+1,j+k), g(i+2,j+k), f); return (c(q(-1), q(0), q(1), q(2), h) - 416) * 1.5; };
 })();
+// Ronda Adentro: la calle de arriba, detrás de la muralla de la Calzada Real
+const alzado = (() => { const m = OROPESA.muralla || [], P = []; for (let i = 0; i < m.length; i += 2) P.push([m[i], m[i+1]]); const L = [0]; for (let i = 1; i < P.length; i++) L.push(L[i-1]+Math.hypot(P[i][0]-P[i-1][0], P[i][1]-P[i-1][1])); const T = L[L.length-1], x0 = Math.min(...P.map(p => p[0]))-1, x1 = Math.max(...P.map(p => p[0]))+1, z0 = Math.min(...P.map(p => p[1]))-10, z1 = Math.max(...P.map(p => p[1]))+1, su = t => { t = Math.max(0, Math.min(1, t)); return t*t*(3-2*t); };
+  return (x, z) => { if (!P.length || x < x0 || x > x1 || z < z0 || z > z1) return 0; let b = null; for (let i = 1; i < P.length; i++) { const [ax, az] = P[i-1], dx = P[i][0]-ax, dz = P[i][1]-az, l = L[i]-L[i-1], t = Math.max(0, Math.min(1, ((x-ax)*dx+(z-az)*dz)/l/l)), px = x-ax-dx*t, pz = z-az-dz*t, d = Math.hypot(px, pz); if (!b || d < b[0]) b = [d, L[i-1]+l*t, (px*dz-pz*dx)/l]; } if (b[2] < 0 || b[0] > 8.8) return 0; return 1.25*su((b[1]-3)/17)*su((T-1-b[1])/15); }; })();
+const alto = (x, z) => altoB(x, z)+alzado(x, z);
 
 function hacerPista(d, rev) {
   const n = d.w.length, T = [];
