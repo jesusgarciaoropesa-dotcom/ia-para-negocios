@@ -72,5 +72,6 @@ $('b').onclick=()=>{
   E.pag++;guarda();pinta();sigue()};
 $('a').onclick=()=>{if(E.pag){E.pag--;guarda();pinta();sigue()}};
 $('z').onclick=()=>$('z').style.display='none';
+for(const l of E.L.slice(E.pag))if(l&&l.m.length>=8)l.m=[]; // fallos en cadena: fue un corte del Catastro, no fotos que falten
 huerfanas();pinta();sigue();
 </script></body></html>
