@@ -42,12 +42,21 @@ function carga(r,k){
   vivas++;enVuelo.set(r,k);const im=new Image();im.referrerPolicy='no-referrer';im.alt=r;let hecho=false,tarde=false;
   const fin=bien=>{if(hecho)return;hecho=true;clearTimeout(t);vivas--;enVuelo.delete(r);const l=E.L[k];
     if(bien){fallos=0;racha=[];img[r]=im;if(!l.f.includes(r))l.f.push(r)}
-    else{im.onload=im.onerror=null;im.src='';l.f=l.f.filter(x=>x!==r);if(!l.m.includes(r))l.m.push(r);racha.push(r);fallos+=tarde?12:1;if(fallos>=60)parado=true}
+    else{im.onload=im.onerror=null;im.src='';l.f=l.f.filter(x=>x!==r);if(!l.m.includes(r))l.m.push(r);racha.push(r);fallos+=tarde?12:1;if(fallos>=60&&!probando)prueba()}
     guarda();pinta();sigue()};
   const t=setTimeout(()=>{tarde=true;fin(false)},25000);
   im.onload=()=>fin(im.naturalWidth>40);im.onerror=()=>fin(false);im.src=URLF(r)}
+const usadas=new Set();let probando=false; // muchos fallos seguidos: se pide una foto que sí existe para saber si es un corte o es que no hay fotos
+function prueba(){
+  const v=E.L.flatMap(l=>l.f),w=v.filter(r=>!img[r]&&!usadas.has(r)),u=w.length?w:v,q=u[Math.random()*u.length|0];if(!q){parado=true;return}usadas.add(q);
+  probando=true;const im=new Image();im.referrerPolicy='no-referrer';let ya=false;
+  const fin=vivo=>{if(ya)return;ya=true;clearTimeout(t);probando=false;fallos=0;
+    if(!vivo){parado=true;for(const l of E.L)l.m=l.m.filter(r=>!racha.includes(r));racha=[];huerfanas()}
+    else racha=[];
+    guarda();pinta();sigue()};
+  const t=setTimeout(()=>fin(false),25000);im.onload=()=>fin(im.naturalWidth>40);im.onerror=()=>fin(false);im.src=URLF(q)+(w.length?'':'&_='+Date.now())}
 function sigue(){ // carga la lámina a la vista y adelanta la siguiente, de dos en dos
-  if(parado)return;
+  if(parado||probando)return;
   for(const k of [E.pag,E.pag+1]){
     const l=E.L[k]||(quedan()?(E.L[k]={f:[],m:[]}):null);if(!l)return;
     for(const r of l.f)if(vivas<3&&!img[r]&&!enVuelo.has(r))carga(r,k);
@@ -72,6 +81,5 @@ $('b').onclick=()=>{
   E.pag++;guarda();pinta();sigue()};
 $('a').onclick=()=>{if(E.pag){E.pag--;guarda();pinta();sigue()}};
 $('z').onclick=()=>$('z').style.display='none';
-for(const l of E.L.slice(E.pag))if(l&&l.m.length>=8)l.m=[]; // fallos en cadena: fue un corte del Catastro, no fotos que falten
 huerfanas();pinta();sigue();
 </script></body></html>
