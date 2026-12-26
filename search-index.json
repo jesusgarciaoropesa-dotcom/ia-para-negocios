@@ -892,5 +892,11 @@
 "desc": "Cómo un centro de fisioterapia pequeño puede usar la IA y la cita online: agenda, recordatorios, hojas de ejercicios y qué cuidar con los datos de salud.",
 "cat": "Por Sector",
 "url": "articulos/ia-centros-fisioterapia.html"
+},
+{
+"title": "IA para gestorías y asesorías: correos, recordatorios y documentación de clientes con cabeza",
+"desc": "IA en una gestoría pequeña: correos, recordatorios y circulares sin exponer datos de clientes, y las fechas actuales de Verifactu.",
+"cat": "Por Sector",
+"url": "articulos/ia-gestorias-asesorias.html"
 }
 ]
