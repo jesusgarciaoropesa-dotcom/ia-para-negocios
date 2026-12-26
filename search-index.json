@@ -880,5 +880,11 @@
 "desc": "Ideas prácticas para que una tienda de barrio use la IA: ficha de Google completa, QR de reseñas, respuestas por WhatsApp, carteles y publicaciones.",
 "cat": "Por Sector",
 "url": "articulos/ia-tiendas-de-barrio.html"
+},
+{
+"title": "IA para academias y profesores particulares: horarios, avisos a las familias y material de repaso",
+"desc": "Cómo una academia o un profesor particular puede usar la IA: reservas de clases, avisos a las familias, fichas de repaso y datos de alumnos menores.",
+"cat": "Por Sector",
+"url": "articulos/ia-academias-clases-particulares.html"
 }
 ]
