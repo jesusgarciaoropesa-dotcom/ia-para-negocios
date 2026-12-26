@@ -122,7 +122,7 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;background:rad
 #posicion.sube{animation:sube .5s}#posicion.baja{animation:baja .5s}@keyframes sube{30%{transform:scale(1.5);color:var(--sol)}}@keyframes baja{30%{transform:translateY(10px);color:#ff8b7a}}#posicion{transform-origin:0 50%}
 #rayas,#manchas{position:fixed;inset:0;pointer-events:none;z-index:1}#rayas{opacity:0;transition:opacity .18s;background:repeating-conic-gradient(from 0deg at 50% 46%,#fff0 0 2.6deg,#ffffff70 3deg,#fff0 3.5deg 7.3deg,#ffffff50 7.6deg,#fff0 8deg 11deg);-webkit-mask:radial-gradient(ellipse at 50% 46%,#0000 46%,#000 100%);mask:radial-gradient(ellipse at 50% 46%,#0000 46%,#000 100%)}[data-est=menu] #rayas{display:none}
 #manchas{opacity:0;transition:opacity .7s}#manchas.ver{opacity:1;transition:none}#manchas i{position:absolute;width:var(--t);height:var(--t);margin:-50px;transform:rotate(var(--g));background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%23c4261a'%3E%3Cpath d='M50 18c8-1 9-15 14-14s0 17 6 20 16-9 20-5-9 13-8 20 15 5 15 11-14 3-17 9 9 15 5 20-14-5-20-1 1 17-6 18-6-14-13-15-11 13-17 10 4-14 0-20-17 1-19-6 13-7 14-14-13-12-9-18 14 5 19 1 7-15 16-16z'/%3E%3Ccircle cx='12' cy='18' r='4'/%3E%3Ccircle cx='92' cy='84' r='5'/%3E%3Ccircle cx='18' cy='90' r='3'/%3E%3C/g%3E%3Cg fill='%23ec6a4c'%3E%3Cellipse cx='42' cy='40' rx='11' ry='7'/%3E%3Ccircle cx='62' cy='54' r='4'/%3E%3C/g%3E%3Cg fill='%23f6d98a'%3E%3Cellipse cx='54' cy='42' rx='2' ry='3'/%3E%3Cellipse cx='46' cy='58' rx='2' ry='3'/%3E%3Cellipse cx='66' cy='66' rx='2' ry='3'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;opacity:.92}
-.iph .tc{bottom:18px!important}#pausa.capa #p-ios:not([hidden]){display:block;grid-column:1/-1;order:9;font-size:14px;line-height:1.35}#p-ios summary{padding:9px 0;cursor:pointer}.tc{position:absolute;bottom:0;display:none;gap:10px}.tactil .tc{display:flex}.tc button{pointer-events:auto;touch-action:none;width:76px;height:76px;border-radius:18px;background:#fffaf02e;border:2.5px solid #fffc;display:grid;place-items:center;font-weight:800;font-size:15px;text-shadow:0 1px 4px #000;color:#fff}.tc svg{width:36px;fill:#fff;filter:drop-shadow(0 1px 3px #0009)}.tc .on{background:#fffaf08c}
+.iph .tc{bottom:18px!important}#pausa.capa #p-ios:not([hidden]){display:block;grid-column:1/-1;order:9;font-size:14px;line-height:1.35}#p-ios summary{padding:9px 0;cursor:pointer}.tc{position:absolute;bottom:0;display:none;gap:10px}.tactil .tc{display:flex}.tactil .tc{pointer-events:auto;touch-action:none}.tactil .tc::before{content:"";position:absolute;inset:-14px;touch-action:none}.tc>*{position:relative}.tc button{pointer-events:auto;touch-action:none;width:76px;height:76px;border-radius:18px;background:#fffaf02e;border:2.5px solid #fffc;display:grid;place-items:center;font-weight:800;font-size:15px;text-shadow:0 1px 4px #000;color:#fff}.tc svg{width:36px;fill:#fff;filter:drop-shadow(0 1px 3px #0009)}.tc .on{background:#fffaf08c}
 #tl{left:0}#tr{right:0}.tactil #tr{display:grid;grid-template-columns:auto auto}#b-fr{grid-column:2;line-height:1.1;font-size:14px}#b-gas,.pa{display:none}[data-modo=paseo] #b-gas{display:grid;background:#2f7d3fcc;border-color:#d8ffd8}[data-modo=paseo] #b-gas.on{background:#46b45c}[data-modo=paseo] .pa{display:inline}[data-modo=paseo] p.pa{display:block}[data-modo=paseo] .ca,[data-modo=paseo] #b-turbo,[data-modo=paseo] #i-tom,[data-modo=paseo] #n-tom,[data-modo=paseo] #barra,[data-modo=paseo] #b2,[data-modo=paseo] #crono,[data-modo=paseo] #mejor,[data-modo=paseo] #tom{display:none!important}[data-modo=paseo] #b-tom{opacity:1}[data-modo=paseo] #b-tom::after{content:"Pita";font-size:15px}[data-modo=paseo] #posicion{font-size:40px}[data-modo=paseo] #mapa{pointer-events:auto;border:3px solid #fffaf0;border-radius:16px}[data-modo=carrera] #mapa{width:clamp(84px,calc(23*var(--vw)),130px);opacity:.88}#mapa.grande{width:min(calc(92*var(--vw)),calc(78*var(--vh)))}
 #b-tom{opacity:.35}#b-tom.listo{opacity:1;border-color:#ff6a55;background:#c2262e66}#b-tom b{font-size:28px;line-height:1}#b-tom span{font-size:15px;line-height:1}#b-turbo.listo{background:var(--rojo);border-color:var(--sol)}#b-turbo.listo.on{background:#ff2a63}
 @media(max-aspect-ratio:1/1){.tactil #vel{bottom:8px;left:calc(50% + calc(11.5*var(--vw)));width:calc(26*var(--vw))}.tactil #kmh{font-size:32px}.tactil #vel small{display:block;margin-top:-5px;font-size:12px}#vel{bottom:182px}.tc button{width:min(80px,calc(21*var(--vw)));height:80px}#tl{bottom:6px}#tr{bottom:6px}}
@@ -176,15 +176,15 @@ if(v)v.addEventListener('resize',()=>{if(v.scale<1.02||q||document.activeElement
 <script>window.onerror=m=>{const c=document.querySelector('#carga span');if(c)c.textContent='No se ha podido arrancar el 3D en este navegador. Prueba con Chrome o Safari actualizados.'}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>try{(function(L,k){var v=+L.getItem(k+'vivo')||0,prueba=/prueba/.test(location.search);if(!prueba&&(L.getItem(k+'carga')=='1'||(v&&Date.now()-v<25000))){L.setItem(k+'ligero','true');window.CAIDO=1}if(!prueba){L.setItem(k+'vivo','0');L.setItem(k+'carga','1');addEventListener('pagehide',function(){L.setItem(k+'carga','0');L.setItem(k+'vivo','0')})}if(L.getItem(k+'ligero')=='true'||navigator.deviceMemory<4)window.TEX_CHICA=1})(localStorage,'dalecana-')}catch(e){}</script>
-<script src="datos.js?v=20261226u"></script>
-<script src="texturas.js?v=20261226u"></script>
-<script src="mapa.js?v=20261226u"></script>
-<script src="negocios.js?v=20261226u"></script>
-<script src="fachadas.js?v=20261226u"></script>
-<script src="pueblo.js?v=20261226u"></script>
-<script src="vehiculos.js?v=20261226u"></script>
-<script src="visto.js?v=20261226u"></script>
-<script src="red.js?v=20261226u"></script>
+<script src="datos.js?v=20261226v"></script>
+<script src="texturas.js?v=20261226v"></script>
+<script src="mapa.js?v=20261226v"></script>
+<script src="negocios.js?v=20261226v"></script>
+<script src="fachadas.js?v=20261226v"></script>
+<script src="pueblo.js?v=20261226v"></script>
+<script src="vehiculos.js?v=20261226v"></script>
+<script src="visto.js?v=20261226v"></script>
+<script src="red.js?v=20261226v"></script>
 <script async src="../js/contador-juegos.js?v=1"></script>
-<script>requestAnimationFrame(()=>setTimeout(()=>{const s=document.createElement('script');s.src='juego.js?v=20261226u';document.body.append(s)},30))</script>
+<script>requestAnimationFrame(()=>setTimeout(()=>{const s=document.createElement('script');s.src='juego.js?v=20261226v';document.body.append(s)},30))</script>
 </body></html>
