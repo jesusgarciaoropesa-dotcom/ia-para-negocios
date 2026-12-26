@@ -886,5 +886,11 @@
 "desc": "Cómo una academia o un profesor particular puede usar la IA: reservas de clases, avisos a las familias, fichas de repaso y datos de alumnos menores.",
 "cat": "Por Sector",
 "url": "articulos/ia-academias-clases-particulares.html"
+},
+{
+"title": "IA para centros de fisioterapia: citas, recordatorios y hojas de ejercicios sin descuidar los datos de salud",
+"desc": "Cómo un centro de fisioterapia pequeño puede usar la IA y la cita online: agenda, recordatorios, hojas de ejercicios y qué cuidar con los datos de salud.",
+"cat": "Por Sector",
+"url": "articulos/ia-centros-fisioterapia.html"
 }
 ]
