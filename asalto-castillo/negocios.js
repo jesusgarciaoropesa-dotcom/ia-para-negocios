@@ -13,8 +13,8 @@ const NEGOCIOS = [
   { n: 'PELUQUERÍA|FANY', la: 39.91739581, lo: -5.17450518, t: 'pelu', c: '#8a3a68', f: '#8a3a68', x: '#ffffff', w: 2.8 },
   { n: 'LA BOTICA', la: 39.91859, lo: -5.174697, t: 'hotel', c: '#6d4a2d', f: '#6d4a2d', x: '#f6e6c4', w: 3, sub: 'CASA RURAL' },
   { n: 'CASA PLATÓN|PÁRAMO', la: 39.91823434, lo: -5.17528419, t: 'hotel', c: '#234a72', f: '#234a72', x: '#f7f0da', w: 3 },
-  { n: 'PARADOR', la: 39.91923743, lo: -5.17501703, t: 'placa', c: '#4a2c1a', f: '#4a2c1a', x: '#f3dfae', w: 3, sub: 'DE OROPESA' }
-].map(q => { const X = q.lo*111319.4908, Y = Math.log(Math.tan(Math.PI/4+q.la*Math.PI/360))*6378137, p = PX((X+576230)/.3, (4854450-Y)/.3); return Object.assign(q, { px: p[0], pz: p[1] }); });
+  { n: 'PARADOR', la: 39.91923743, lo: -5.17501703, en: [1833, 1525], t: 'placa', c: '#4a2c1a', f: '#4a2c1a', x: '#f3dfae', w: 3, sub: 'DE OROPESA' }
+].map(q => { const X = q.lo*111319.4908, Y = Math.log(Math.tan(Math.PI/4+q.la*Math.PI/360))*6378137, p = PX((X+576230)/.3, (4854450-Y)/.3); return Object.assign(q, q.en ? { px: (q.en[0]-2600)*.345, pz: (q.en[1]-2250)*.345 } : { px: p[0], pz: p[1] }); });
 
 const ESCAPARATE = (() => { const M = {}, az = (a, b = 0) => b+Math.random()*(a-b), W = 512, H = 288;
   const fondo = (x, a, b) => { const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, a); g.addColorStop(1, b); x.fillStyle = g; x.fillRect(0, 0, W, H); }, caja = (x, c, a, b, w, h) => { x.fillStyle = c; x.fillRect(a, b, w, h); }, disco = (x, c, a, b, r) => { x.fillStyle = c; x.beginPath(); x.arc(a, b, r, 0, 7); x.fill(); };
