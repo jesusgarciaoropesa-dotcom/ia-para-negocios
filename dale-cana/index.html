@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Dale Caña</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
@@ -16,7 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Archivo:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--vw:1vw;--vh:1vh;--rojo:#c2003f;--rojo2:#8f002f;--azul:#1f7ec2;--cal:#fffaf0;--tinta:#2a1320;--sol:#f7bf3a;--sa:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
-*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+*{touch-action:pan-x pan-y;-webkit-touch-callout:none;box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;background:#9cc9e8;color:var(--tinta);font:500 16px/1.4 Archivo,system-ui,sans-serif;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
 button:focus-visible{outline:3px solid var(--sol);outline-offset:2px}
@@ -164,18 +164,27 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;background:rad
 <div class="capa" id="fin" hidden><div class="cenefa"><h2></h2><ol id="lista"></ol><p id="mv"></p><button class="sec" id="mirar" hidden>Ver la carrera</button><div class="vsel" role="group" aria-label="Tu vehículo"><button data-vs="-1" aria-label="Vehículo anterior">‹</button><span><b></b><small></small></span><button data-vs="1" aria-label="Vehículo siguiente">›</button><button class="vcol" aria-label="Cambiar color"><i></i></button></div><div class="vsel csel" id="f-cir" role="group" aria-label="Circuito"><button data-cd="-1" aria-label="Circuito anterior">‹</button><canvas width="104" height="104" aria-hidden="true"></canvas><span aria-live="polite"><b></b><small></small></span><button data-cd="1" aria-label="Circuito siguiente">›</button></div><button class="ir" id="otra">Otra carrera</button><div class="dos" id="f-jefe" hidden><button class="sec" id="f-otra">Cambiar carrera</button><button class="sec" id="f-paseo">Ir de paseo</button></div><button class="sec" id="menu2">Menú</button></div></div>
 
 <script>ajustaPantalla()</script>
+<script>// sin zoom del móvil: ni pellizco, ni doble toque, ni lupa al mantener pulsado
+(()=>{const o={passive:false,capture:true},no=e=>{if(e.cancelable)e.preventDefault()};let t=0,x=0,y=0;
+for(const n of ['gesturestart','gesturechange','gestureend','dblclick'])document.addEventListener(n,no,o);
+document.addEventListener('touchstart',e=>{if(e.target.closest&&e.target.closest('.tc'))no(e)},o);
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)no(e)},o);
+document.addEventListener('touchend',e=>{const c=e.changedTouches[0],d=e.timeStamp-t<400&&Math.hypot(c.clientX-x,c.clientY-y)<60;t=e.timeStamp;x=c.clientX;y=c.clientY;if(d&&!(e.target.closest&&e.target.closest('button,a,input,label,#mapa')))no(e)},o);
+const v=window.visualViewport,m=document.querySelector('meta[name=viewport]'),b=m.content;let q=0;
+if(v)v.addEventListener('resize',()=>{if(v.scale<1.02||q||document.activeElement.tagName=='INPUT')return;q=1;m.content=b.replace('initial-scale=1,','initial-scale=1.0001,');setTimeout(()=>{m.content=b;setTimeout(()=>q=0,600)},60)});
+})()</script>
 <script>window.onerror=m=>{const c=document.querySelector('#carga span');if(c)c.textContent='No se ha podido arrancar el 3D en este navegador. Prueba con Chrome o Safari actualizados.'}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>try{(function(L,k){var v=+L.getItem(k+'vivo')||0,prueba=/prueba/.test(location.search);if(!prueba&&(L.getItem(k+'carga')=='1'||(v&&Date.now()-v<25000))){L.setItem(k+'ligero','true');window.CAIDO=1}if(!prueba){L.setItem(k+'vivo','0');L.setItem(k+'carga','1');addEventListener('pagehide',function(){L.setItem(k+'carga','0');L.setItem(k+'vivo','0')})}if(L.getItem(k+'ligero')=='true'||navigator.deviceMemory<4)window.TEX_CHICA=1})(localStorage,'dalecana-')}catch(e){}</script>
-<script src="datos.js?v=20261226q"></script>
-<script src="texturas.js?v=20261226q"></script>
-<script src="mapa.js?v=20261226q"></script>
-<script src="negocios.js?v=20261226q"></script>
-<script src="fachadas.js?v=20261226q"></script>
-<script src="pueblo.js?v=20261226q"></script>
-<script src="vehiculos.js?v=20261226q"></script>
-<script src="visto.js?v=20261226q"></script>
-<script src="red.js?v=20261226q"></script>
+<script src="datos.js?v=20261226r"></script>
+<script src="texturas.js?v=20261226r"></script>
+<script src="mapa.js?v=20261226r"></script>
+<script src="negocios.js?v=20261226r"></script>
+<script src="fachadas.js?v=20261226r"></script>
+<script src="pueblo.js?v=20261226r"></script>
+<script src="vehiculos.js?v=20261226r"></script>
+<script src="visto.js?v=20261226r"></script>
+<script src="red.js?v=20261226r"></script>
 <script async src="../js/contador-juegos.js?v=1"></script>
-<script>requestAnimationFrame(()=>setTimeout(()=>{const s=document.createElement('script');s.src='juego.js?v=20261226q';document.body.append(s)},30))</script>
+<script>requestAnimationFrame(()=>setTimeout(()=>{const s=document.createElement('script');s.src='juego.js?v=20261226r';document.body.append(s)},30))</script>
 </body></html>
