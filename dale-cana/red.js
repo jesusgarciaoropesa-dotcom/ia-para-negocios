@@ -23,14 +23,14 @@ const VIA = (() => {
   return { sala, entra, mide, SITIOS, n: SITIOS.length };
 })();
 const hazRed = (conf = {}) => {
-  const VER = 4, MAX = 8, PRE = 'dalecana-oropesa-', ABC = 'ABCDEFGHJKLMNPRSTUVWXYZ', azar = (n, a) => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => a[b % a.length]).join('');
+  const VER = 5, MAX = 8, PRE = 'dalecana-oropesa-', ABC = 'ABCDEFGHJKLMNPRSTUVWXYZ', azar = (n, a) => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => a[b % a.length]).join('');
   const lee = k => { try { return JSON.parse(localStorage.getItem('dalecana-' + k)); } catch (e) { return null; } }, pon = (k, v) => { if (!conf.prueba) try { localStorage.setItem('dalecana-' + k, JSON.stringify(v)); } catch (e) {} };
   let clave = lee('clave'); if (typeof clave != 'string' || clave.length != 12) pon('clave', clave = azar(12, ABC)); if (conf.prueba) clave = azar(12, ABC);
   const S = { al: {}, estado: 'fuera', codigo: '', jefe: false, id: 0, js: new Map(), bots: new Map(), modo: '', amb: 'dia' };
   let peer = null, con = null, cons = new Map(), yo = null, ult = 0, ficha = '', lib = null, turno = 0, visto = 0, plazo = 0, oculto = 0, seq = 0, mio = null, tic = 0, puente = null, con2 = null, rit = 0, dato = '';
   const di = (k, ...a) => S.al[k] && S.al[k](...a);
   const num = (v, m) => { v = +v; return isFinite(v) ? Math.max(-m, Math.min(m, v)) : 0; };
-  const limpia = j => ({ n: String(j && j.n || 'Anónimo').replace(/[^\p{L}\p{N} ._-]/gu, '').trim().slice(0, 12) || 'Anónimo', veh: Math.max(0, Math.round(num(j && j.veh, 9))), col: Math.round(num(j && j.col, 9)) & 3 });
+  const limpia = j => ({ n: String(j && j.n || 'Anónimo').replace(/[^\p{L}\p{N} ._-]/gu, '').trim().slice(0, 12) || 'Anónimo', veh: Math.max(0, Math.round(num(j && j.veh, 15))), col: Math.round(num(j && j.col, 9)) & 3 });
   const estadoDe = e => Array.isArray(e) && e.length >= 12 ? [num(e[0], 1e12), num(e[1], 1000), num(e[2], 1000), num(e[3], 1e5), num(e[4], 1e5), num(e[5], 80), num(e[6], 1.5), num(e[7], 255) | 0, num(e[8], 1e5), num(e[9], 20), num(e[10], 1e5), num(e[11], 1e9)] : null;
   const envia = (c, m) => { try { if (c && c.open && !(m.t.toLowerCase() == 'e' && (c.srv ? c.cola : c.dataChannel && c.dataChannel.bufferedAmount) > 6000)) c.send(m); } catch (e) {} };
   const todos = (m, menos) => cons.forEach((c, id) => id != menos && envia(c, m));
