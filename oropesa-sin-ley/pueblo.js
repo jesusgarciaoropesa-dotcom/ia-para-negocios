@@ -1,4 +1,3 @@
-// OJO: esta copia lleva cambios que no están en las de Dale Caña y Asalto (27-12-2026): carga más rápida (tres(), dos(), tapaFachada), tapias que siguen la cuesta (en(…, cuesta)) y columpios. Al traer una versión nueva, conservarlos.
 // Levanta Oropesa sobre las plantas reales, con materiales y tipos de fachada observados en fotos libres del pueblo.
 const _col = {}, color = h => _col[h] || (_col[h] = new THREE.Color(h).convertSRGBToLinear());
 const PIEDRA = '#dccdb0', PIEDRA2 = '#bfb197', PIEDRA3 = '#e8dcc2', GRANITO = '#b9b3a6', LADR = '#ffffff';

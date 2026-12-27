@@ -12,4 +12,4 @@ const PARQUE_NUEVO = [['juegos', -3470, -3000, 1.03], ['columpio', -3550, -3060,
   for (let i = NEGOCIOS.length; i--;) if (/^(FERRETERÍA|HAMBURGUESERÍA)$/.test(NEGOCIOS[i].n)) NEGOCIOS.splice(i, 1);
   const c = F('~350_3'); if (c && !c.v.length) c.v = [{ t: 'e', x: .3, y: .6, w: 2.2, h: 1.75, m: '#5a2a24' }, { t: 'p', x: .72, w: 1.15, h: 2.35, c: '#5a2a24', m: 'no' }];
   rot('~350_3', 'CARNICERÍA', .47, 4.4, '#8e1b26', '#f6ead8'); rot('4310119', 'FERRETERÍA', .8, 4.6, '#1f5c3a', '#ffe9a8'); rot('4310121', 'BAR', .3, 2.8, '#5b2a1c', '#f3dba4'); rot('4310610', 'HAMBURGUESERÍA', .6, 5, '#b3271e', '#ffe9a8');
-  const P = OROPESA.parque; if (P) P.cosas.push(...PARQUE_NUEVO); }
+  const P = OROPESA.parque; if (P && !P.cosas.some(q => q[0] == 'columpio')) P.cosas.push(...PARQUE_NUEVO); }
