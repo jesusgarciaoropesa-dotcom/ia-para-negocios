@@ -13,7 +13,10 @@ const altoB = (() => { // altitud real suavizada (malla de 80 m, interpolación 
 // Ronda Adentro: la calle de arriba, detrás de la muralla de la Calzada Real
 const alzado = (() => { const m = OROPESA.muralla || [], P = []; for (let i = 0; i < m.length; i += 2) P.push([m[i], m[i+1]]); const L = [0]; for (let i = 1; i < P.length; i++) L.push(L[i-1]+Math.hypot(P[i][0]-P[i-1][0], P[i][1]-P[i-1][1])); const T = L[L.length-1], x0 = Math.min(...P.map(p => p[0]))-1, x1 = Math.max(...P.map(p => p[0]))+1, z0 = Math.min(...P.map(p => p[1]))-10, z1 = Math.max(...P.map(p => p[1]))+1, su = t => { t = Math.max(0, Math.min(1, t)); return t*t*(3-2*t); };
   return (x, z) => { if (!P.length || x < x0 || x > x1 || z < z0 || z > z1) return 0; let b = null; for (let i = 1; i < P.length; i++) { const [ax, az] = P[i-1], dx = P[i][0]-ax, dz = P[i][1]-az, l = L[i]-L[i-1], t = Math.max(0, Math.min(1, ((x-ax)*dx+(z-az)*dz)/l/l)), px = x-ax-dx*t, pz = z-az-dz*t, d = Math.hypot(px, pz); if (!b || d < b[0]) b = [d, L[i-1]+l*t, (px*dz-pz*dx)/l]; } if (b[2] < 0 || b[0] > 8.8) return 0; return 1.25*su((b[1]-3)/17)*su((T-1-b[1])/15); }; })();
-const alto = (x, z) => altoB(x, z)+alzado(x, z);
+// escaleras de la calle: el suelo sube con ellas, sigue un trecho y vuelve a su sitio
+const subida = (() => { const E = (OROPESA.escal || []).filter(e => e[7] > 0), su = t => { t = Math.max(0, Math.min(1, t)); return t*t*(3-2*t); };
+  return (x, z) => { let h = 0; for (const [ax, az, ux, uz, L, w, k, H, P, D] of E) { const dx = x-ax, dz = z-az, s = dx*ux+dz*uz; if (s <= 0 || s >= L+P+D) continue; const v = Math.abs(dz*ux-dx*uz-k*Math.min(s, L)); if (v > w+.35) continue; h += (s < L ? H*s/L : H*(1-su((s-L-P)/D)))*(v < w ? 1 : 1-(v-w)/.35); } return h; }; })();
+const alto = (x, z) => altoB(x, z)+alzado(x, z)+subida(x, z);
 
 function hacerPista(d, rev) {
   const n = d.w.length, T = [];
