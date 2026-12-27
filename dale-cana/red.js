@@ -40,7 +40,7 @@ const hazRed = (conf = {}) => {
   function suelta() { turno++; clearTimeout(plazo); const p = peer; if (con && con.srv) con.close(); peer = con = null; cons.clear(); if (puente) puente.fin(); puente = null; if (con2) con2.close(); con2 = null; if (p) try { p.destroy(); } catch (e) {} }
   function salir(motivo) { const estaba = S.estado; suelta(); S.estado = 'fuera'; S.js.clear(); S.bots.clear(); S.codigo = ''; S.jefe = false; clearInterval(tic); tic = 0; S.srv = false; if (!motivo) pon('sala', null); if (estaba != 'fuera') di('fuera', motivo ? FALLO[motivo] + (dato && /nadie|ausente|directo|red/.test(motivo) ? ` (${dato})` : '') : ''); }
   const apunta = () => pon('sala', { c: S.codigo, jefe: S.jefe, ficha, t: Date.now() });
-  const arranca = () => { if (!tic) tic = setInterval(late, 66); };
+  const arranca = () => { if (!tic) tic = setInterval(late, 45); };
   const baja = id => { const j = S.js.get(id), c = cons.get(id); cons.delete(id); S.js.delete(id); if (c) try { c.close(); } catch (e) {} if (j) { todos({ t: 'menos', id }); di('menos', j); } };
 
   /* ---------- quien crea la sala ---------- */
@@ -90,13 +90,13 @@ const hazRed = (conf = {}) => {
   S.via = () => S.srv ? 'servidor' : 'directa';
   FALLO.cerrada = 'Quien creó la sala la ha cerrado. Puedes seguir paseando solo.';
   function pierde() { if (S.estado != 'dentro') return; S.estado = 'volviendo'; di('corte'); entrar(S.codigo, null, true); }
-  const pone = (j, s) => { const e = estadoDe(s); if (e && (!j.e || e[0] > j.e[0] || j.e[0] - e[0] > 3000)) { j.e = e; j.te = performance.now(); } };
+  const pone = (j, s) => { const e = estadoDe(s); if (e && (!j.e || e[0] > j.e[0] || j.e[0] - e[0] > 3000)) { const h = performance.now(), d = h - e[0]; j.of = j.of == null || d < j.of || d - j.of > 3000 ? d : j.of + (d - j.of)*.01; j.e0 = j.e && e[11] == j.e[11] ? j.e : null; j.e = e; j.te = h; } };
   const revive = () => { if (S.jefe && peer && !peer.destroyed && peer.disconnected) try { peer.reconnect(); } catch (e) {} };
 
   /* ---------- latido ---------- */
   function late() { const h = Date.now(); if (S.estado != 'dentro') return; if (h % 30000 < 70) apunta(); const m = di('yo'); if (m) mio = m; const s = mio && [Math.round(performance.now()), ...mio];
-    if (S.jefe) { if (h - ult > 60) { ult = h; const E = [...S.js.values()].filter(j => j.e && performance.now() - j.te < 400).map(j => [j.id, j.e]); if (s) E.push([1, s]); const B = di('bots'); if (B) for (const [id, e] of B) E.push([id, [Math.round(performance.now()), ...e]]); rit++; cons.forEach((c, id) => (!c.srv || rit % 2) && envia(c, { t: 'E', e: E.filter(q => q[0] != id) })); } for (const [id, j] of S.js) if (h - j.t > 75000) baja(id); if (peer && peer.disconnected && h % 5000 < 70) revive(); }
-    else { rit++; if (s) (!con.srv || rit % 2) && envia(con, { t: 'e', s }); else if (h - ult > 2000) { ult = h; envia(con, { t: 'v' }); } if (h - visto > (con.srv ? 9000 : 25000) && !document.hidden) pierde(); } }
+    if (S.jefe) { if (h - ult > 40) { ult = h; const E = [...S.js.values()].filter(j => j.e && performance.now() - j.te < 400).map(j => [j.id, j.e]); if (s) E.push([1, s]); const B = di('bots'); if (B) for (const [id, e] of B) E.push([id, [Math.round(performance.now()), ...e]]); rit++; cons.forEach((c, id) => (!c.srv || rit % 3 == 0) && envia(c, { t: 'E', e: E.filter(q => q[0] != id) })); } for (const [id, j] of S.js) if (h - j.t > 75000) baja(id); if (peer && peer.disconnected && h % 5000 < 70) revive(); }
+    else { rit++; if (s) (!con.srv || rit % 3 == 0) && envia(con, { t: 'e', s }); else if (h - ult > 2000) { ult = h; envia(con, { t: 'v' }); } if (h - visto > (con.srv ? 9000 : 25000) && !document.hidden) pierde(); } }
   document.addEventListener('visibilitychange', () => { if (document.hidden) { oculto = Date.now(); return; } if (S.estado != 'dentro') return; const h = Date.now(); if (S.jefe) { S.js.forEach(j => j.t = h); if (h - oculto > 4000 && puente) puente.otra(); if (h - oculto > 4000 && peer && !peer.destroyed) { try { if (!peer.disconnected) peer.disconnect(); } catch (e) {} setTimeout(revive, 300); } } else visto = Math.max(visto, h - (con && con.srv ? 5000 : 19000)); });
   addEventListener('pagehide', () => { if (S.estado == 'dentro' && !S.jefe) envia(con, { t: 'adios' }); });
   return Object.assign(S, { perfil: p => { if (yo) yo = limpia({ ...yo, ...p }); }, evento: o => { if (S.estado == 'dentro') S.jefe ? todos({ t: 'x', id: 1, o }) : envia(con, { t: 'x', o }); }, MAX, crear, entrar, pita: () => S.estado == 'dentro' && (S.jefe ? todos({ t: 'p', id: 1 }) : envia(con, { t: 'p' })), salir: () => { if (S.estado == 'dentro') S.jefe ? todos({ t: 'fin' }) : envia(con, { t: 'adios' }); if (S.estado != 'fuera') { const p = peer; peer = null; setTimeout(() => { try { p && p.destroy(); } catch (e) {} }, 400); salir(); } }, reciente: () => { const s = lee('sala'); return s && /^[A-Z]{5}$/.test(s.c) && Date.now() - s.t < 9e5 ? s : null; }, enlace: () => location.origin + location.pathname + '#sala=' + S.codigo });
