@@ -204,6 +204,12 @@
   .h-sec2 button{flex:1;background:var(--rose);color:var(--tx);padding:11px 0;font-size:.88rem;border-radius:12px}
   /* Ajustes */
   .ajs h2{font-size:1.15rem;margin:18px 2px 10px}
+  .hor-dia{padding:10px 0;border-bottom:1px solid var(--rose)} .hor-dia:last-child{border-bottom:0}
+  .hor-cab{display:flex;align-items:center;justify-content:space-between;gap:10px} .hor-cab b{font-size:.98rem}
+  .hor-cab label{margin:0;display:flex;align-items:center;gap:6px;font-size:.88rem;font-weight:600;cursor:pointer}
+  .hor-cab input{width:auto;margin:0}
+  .hor-tramo{display:flex;align-items:center;gap:8px;margin-top:8px} .hor-tramo input{flex:1 1 0;min-width:0;margin:0} .hor-tramo span{font-size:.85rem;color:var(--earth)}
+  .hor-dia.cerrado .hor-tramos{display:none}
   .ajs h2:first-child{margin-top:4px}
   .fila-aj{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--white-warm);border:1px solid var(--rose);border-radius:14px;padding:12px 14px;margin-bottom:8px}
   .fila-aj small{display:block;color:var(--muted);font-size:.8rem}
@@ -478,6 +484,14 @@
       </div>
       <button class="btn" id="btnAddServicio">Añadir servicio</button>
       <div class="msg" id="svMsg"></div>
+    </div>
+
+    <h2>Horario de apertura</h2>
+    <p style="color:var(--earth);font-size:.88rem;margin-bottom:12px">Las horas que se pueden reservar en tu web. Si cambias algo, al guardar tu web ofrece las horas nuevas al momento. Para cerrar un día suelto (fiesta, vacaciones) usa «Días y horas cerrados», más abajo.</p>
+    <div class="card" id="horarioCard" style="margin-bottom:10px">
+      <div id="horarioDias"><div class="empty">Cargando…</div></div>
+      <button class="btn" id="btnHorario" style="margin-top:14px">Guardar horario</button>
+      <div class="msg" id="horMsg"></div>
     </div>
 
     <h2>Días y horas cerrados</h2>
@@ -757,7 +771,7 @@ function irA(v) {
   if (v === "semana") { if (!semanaRef) semanaRef = diaSel; ponerModoCal(modoCal); }
   if (v === "nueva") prepararNuevaCita();
   if (v === "clientes") cargarClientes();
-  if (v === "ajustes") { cargarServiciosAdmin(); cargarBloqueados(); }
+  if (v === "ajustes") { cargarServiciosAdmin(); cargarHorario(); cargarBloqueados(); }
 }
 document.querySelectorAll("#navBar button").forEach(b => b.addEventListener("click", () => irA(b.dataset.v)));
 async function irANueva(fecha, hora) {
@@ -1425,6 +1439,58 @@ $("btnAddServicio").addEventListener("click", async () => {
   $("svNombre").value = ""; $("svPrecio").value = ""; $("svDur").value = "";
   msg.textContent = "Servicio añadido ✓"; msg.className = "msg ok";
   cargarServiciosAdmin();
+});
+
+// ---- Horario de apertura (negocios.config.horario: {"1": [["09:30","14:00"], ["16:30","20:00"]], … "7": []}) ----
+const DIAS_HOR = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
+async function cargarHorario() {
+  const cont = $("horarioDias");
+  const { data, error } = await sb.from("negocios").select("config").eq("id", NEGOCIO_ID).maybeSingle();
+  if (error || !data) { cont.innerHTML = '<div class="empty">No se pudo cargar el horario.</div>'; return; }
+  const H = (data.config && data.config.horario) || {};
+  cont.innerHTML = DIAS_HOR.map((nom, i) => {
+    const t = Array.isArray(H[String(i + 1)]) ? H[String(i + 1)] : [];
+    const v = (k, j) => (t[k] && t[k][j]) ? esc(t[k][j]) : "";
+    return `<div class="hor-dia${t.length ? "" : " cerrado"}" data-d="${i + 1}">
+      <div class="hor-cab"><b>${nom}</b><label><input type="checkbox" class="hor-abierto"${t.length ? " checked" : ""}> Abierto</label></div>
+      <div class="hor-tramos">
+        <div class="hor-tramo"><input type="time" step="900" class="hor-a1" value="${v(0, 0)}" aria-label="${nom}: abre"><span>a</span><input type="time" step="900" class="hor-b1" value="${v(0, 1)}" aria-label="${nom}: cierra"></div>
+        <div class="hor-tramo"><span>y</span><input type="time" step="900" class="hor-a2" value="${v(1, 0)}" aria-label="${nom}: abre por la tarde (opcional)"><span>a</span><input type="time" step="900" class="hor-b2" value="${v(1, 1)}" aria-label="${nom}: cierra por la tarde (opcional)"></div>
+      </div>
+    </div>`;
+  }).join("");
+}
+$("horarioDias").addEventListener("change", (e) => {
+  const cb = e.target.closest(".hor-abierto"); if (!cb) return;
+  const dia = cb.closest(".hor-dia"); dia.classList.toggle("cerrado", !cb.checked);
+  if (cb.checked && !dia.querySelector(".hor-a1").value) { dia.querySelector(".hor-a1").value = "09:00"; dia.querySelector(".hor-b1").value = "14:00"; }
+});
+$("btnHorario").addEventListener("click", async () => {
+  const msg = $("horMsg"); msg.textContent = ""; msg.className = "msg";
+  const horario = {}; let fallo = "";
+  document.querySelectorAll("#horarioDias .hor-dia").forEach((dia) => {
+    const d = dia.dataset.d, nom = DIAS_HOR[+d - 1]; horario[d] = [];
+    if (!dia.querySelector(".hor-abierto").checked) return;
+    [["a1", "b1"], ["a2", "b2"]].forEach(([a, b], k) => {
+      const ini = dia.querySelector(".hor-" + a).value, fin = dia.querySelector(".hor-" + b).value;
+      if (!ini && !fin) { if (k === 0) fallo = fallo || nom + ": pon la hora de abrir y la de cerrar."; return; }
+      if (!ini || !fin) { fallo = fallo || nom + ": falta una hora."; return; }
+      if (fin <= ini) { fallo = fallo || nom + ": la hora de cierre tiene que ser después de la de apertura."; return; }
+      horario[d].push([ini.slice(0, 5), fin.slice(0, 5)]);
+    });
+    if (horario[d].length === 2 && horario[d][1][0] < horario[d][0][1]) fallo = fallo || nom + ": la tarde tiene que empezar después de cerrar por la mañana.";
+  });
+  if (fallo) { msg.textContent = fallo; msg.className = "msg err"; return; }
+  const btn = $("btnHorario"); btn.disabled = true;
+  // Se lee la configuración recién guardada para cambiar solo el horario y no pisar lo demás (tema, avisos…)
+  const { data, error: e1 } = await sb.from("negocios").select("config").eq("id", NEGOCIO_ID).maybeSingle();
+  if (e1 || !data) { btn.disabled = false; msg.textContent = "No se pudo guardar. Inténtalo de nuevo."; msg.className = "msg err"; return; }
+  const config = { ...(data.config || {}), horario, horario_editado: new Date().toISOString() };
+  const { data: up, error } = await sb.from("negocios").update({ config }).eq("id", NEGOCIO_ID).select("id");
+  btn.disabled = false;
+  if (error || !up || !up.length) { msg.textContent = "No se pudo guardar" + (error ? ": " + error.message : " (¿sesión caducada?)."); msg.className = "msg err"; return; }
+  CFG = { ...CFG, ...config };
+  msg.textContent = "Horario guardado ✓ Tu web ya ofrece estas horas."; msg.className = "msg ok";
 });
 
 // ---- Ver / editar una reserva ----
