@@ -35,6 +35,8 @@
     ult = k; cuando = h; anota('partida', modo, mapa, online);
   };
   if (juego) anota('abre');
+  // Oropesa sin ley avisa de si ha terminado de cargar o si alguien se va antes, y en cuántos segundos. Va como 'abre' con modo.
+  window.ETSALE = function () { var L = window.ETQ || [], q; while ((q = L.shift())) anota('abre', String(q[0]), 't' + (q[1] | 0)); }; window.ETSALE();
 
   // Botón de la política de privacidad: deja de contar y borra lo de este navegador.
   var b = document.getElementById('juegos-no');
