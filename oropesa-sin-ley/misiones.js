@@ -1,5 +1,5 @@
 // Sitios del pueblo, tiendas, atracos, esquinas de la banda y la historia. Todo inventado.
-const LUG = { ventura: sitio(655, 1800, 3), casa: sitio(806, 1130), armeria: sitio(1990, 1080), taller: sitio(2150, 900, 3), bar: sitio(870, 1030), salud: sitio(1700, 1470), cuartel: sitio(1424, 960), nave: sitio(2755, 330, 4), guarida: sitio(-930, 880, 3.2), furgo: sitio(690, 2620, 2.8) };
+const LUG = { ventura: sitio(655, 1800, 3), casa: sitio(806, 1130), armeria: sitio(1990, 1080), taller: sitio(2150, 900, 3), bar: sitio(870, 1030), salud: sitio(-5, 1254), cuartel: sitio(1424, 960), nave: sitio(2755, 330, 4), guarida: sitio(-930, 880, 3.2), furgo: sitio(690, 2620, 2.8) };
 const PUNTOS = [
   { id: 'armeria', n: 'Armería Perdigón', ic: 'A', c: '#dd3b26', ...LUG.armeria }, { id: 'taller', n: 'Chapa y Pintura El Yunque', ic: 'P', c: '#3f86c4', coche: 1, ...LUG.taller },
   { id: 'bar', n: 'Bar La Parva', ic: 'B', c: '#5f7d34', ...LUG.bar }, { id: 'casa', n: 'Tu casa', ic: 'C', c: '#8a5a9c', ...LUG.casa },
