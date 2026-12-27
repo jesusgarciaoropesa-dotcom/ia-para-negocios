@@ -1,11 +1,11 @@
-// Contador anónimo de Dale Caña y Asalto al Castillo: cuántas veces se abren y qué se juega.
+// Contador anónimo de Dale Caña, Asalto al Castillo y Oropesa sin ley: cuántas veces se abren y qué se juega.
 // Solo guarda un número al azar por navegador. Ni nombres, ni IP, ni ubicación. Se puede apagar en la política de privacidad.
 (function () {
   'use strict';
   var URL_ = 'https://gimoqpusrdltlkrwsykr.supabase.co/rest/v1/rpc/';
   var LLAVE = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdpbW9xcHVzcmRsdGxrcndzeWtyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI0MDA0NDIsImV4cCI6MjA5Nzk3NjQ0Mn0.xmxP3TGAkXNPsrIKSYj1A-NXrIN1JIyzl9Fv6_FP8Dw';
   var MESES13 = 395 * 864e5, ult = '', cuando = 0;
-  var juego = /\/asalto-castillo\//.test(location.pathname) ? 'asalto' : /\/dale-cana\//.test(location.pathname) ? 'dalecana' : '';
+  var juego = /\/asalto-castillo\//.test(location.pathname) ? 'asalto' : /\/dale-cana\//.test(location.pathname) ? 'dalecana' : /\/oropesa-sin-ley\//.test(location.pathname) ? 'sinley' : '';
 
   function lee(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function pon(k, v) { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); return true; } catch (e) { return false; } }
