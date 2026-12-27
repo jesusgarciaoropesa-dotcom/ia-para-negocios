@@ -83,6 +83,8 @@ function recorta() { const cx = cam.position.x, cz = cam.position.z, lejos = lig
   for (const m of pueblo.fino) { const c = m.geometry.boundingSphere.center; m.visible = Math.hypot(c.x-cx, c.z-cz) < radioFino; }
   for (const m of pueblo.grueso) { const b = m.geometry.boundingSphere; m.visible = !m.oculta && (Math.hypot(b.center.x-cx, b.center.z-cz) - b.radius < Lm); }
   for (const k in CZ.zonas) { const Z = CZ.zonas[k]; if (!Z.g) continue; const i = k.split('_'), d = Math.hypot(Math.max(0, Math.abs(i[0]*80 + 40 - cx) - 40), Math.max(0, Math.abs(i[1]*80 + 40 - cz) - 40)); Z.g.fino.forEach(m => m.visible = d < radioFino*.8); Z.g.noche.forEach(m => m.visible = n); if (Z.g.puntos) Z.g.puntos.visible = n; }
-  for (const m of pueblo.coches) m.visible = !m.robado && Math.hypot(m.position.x-cx, m.position.z-cz) < lejos + 20; }
+  const talla = (m, d) => { const g = m.geometry, F = ligero ? 14 : tactil ? 22 : 32; if (g.cerca) { if (d < F) m.geometry = g.cerca; } else if (d > F+3) { const r = COCHES.lista(g); if (r) m.geometry = r; } };
+  for (const m of pueblo.coches) { const d = Math.hypot(m.position.x-cx, m.position.z-cz); m.visible = !m.robado && d < lejos + 20; if (m.visible) talla(m, d); }
+  if (window.OSL) for (const c of veh) if (c.m && c.m.chapa) talla(c.m.chapa, Math.hypot(c.x-cx, c.z-cz)); }
 let radioFino = finoMax(), alcance = 1;
 pueblo.coches.forEach(m => { const g = new THREE.Mesh(new THREE.PlaneGeometry(2.5, 5), matSombra); g.rotation.x = -Math.PI/2; g.position.y = .05; g.renderOrder = 2; m.add(g); });
