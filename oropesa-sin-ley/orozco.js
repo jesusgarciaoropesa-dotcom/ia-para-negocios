@@ -106,6 +106,11 @@ const OROZCO = (() => {
     // fuera de la zona de carrera y sin meterse en la tapia
     const aparta = (x, z, r, C) => { const e = eje(x, z, C), l = Math.hypot(x-e.x, z-e.z) || 1, u = (x-e.x)/l, v = (z-e.z)/l; for (let k = 0; k < 14; k++) { const a = x+u*k*.2, b = z+v*k*.2; if (l+k*.2 > e.w-.75 && libre(a, b) > r+.12) return cercaDe(a, b, r*.7) ? null : [a, b, e]; } return null; };
     const arbolitos = (L, C) => { for (const [X, Z] of L) { const p = C ? aparta(X, Z, .3, C) : libre(X, Z) > .5 ? [X, Z] : null; if (!p) continue; const [x, z] = p, k = Math.abs(X*7+Z*3)%1*.3; topes.push([x, z, .3]); muro.en(x, alto(x, z), z, X); muro.tubo(0, -.2, 0, .15, .1, 2.6, 6, '#8b7c66'); copa(0, 3.6+k, 0, 1.35+k, '#5c7a48', 17); copa(.3, 4.1+k, .2, .9+k, '#6a8a52', 11); } };
+    // depósito de agua del sur: el redondo y la tapa del cuadrado
+    if (OROPESA.casas.some(c => c[4][0] == -7252 || c[4][0] == -7128)) { const x = -655.5, z = 922.3, y = alto(x, z); topes.push([x, z, 13.4]); muro.en(x, y, z); muro.con('cal', () => muro.tubo(0, -2, 0, 13.2, 13.2, 6, 40, '#ddd8cc')); muro.tubo(0, 4, 0, 13.5, 13.5, .3, 40, '#efece2'); muro.tubo(0, 4.3, 0, 12.9, 12.9, .06, 40, '#b9b1a6');
+      const E = [[-665.6,943],[-632.5,945],[-633.8,992.5],[-666.9,991]], h = Math.max(...E.map(e => alto(...e)))+2.3; muro.en(0, 0, 0); muro.con('mamp', () => muro.cara(E.map(([a, b]) => [a, h, b]), '#b09468', [-650, h-5, 967])); }
+    // porterías del campo de fútbol
+    if (OROPESA.casas.some(c => c[4][0] == 9375 && c[4][1] == -5250)) for (const [x, z] of [[887.6,-602.5],[815.5,-478.2]]) { const r = -0.529, y = alto(x, z); muro.en(x, y, z, r); for (const s of [-1,1]) { muro.tubo(s*5.4, -.2, 0, .1, .1, 3.8, 7, '#f2f1ec'); topes.push([x+Math.cos(r)*s*5.4, z-Math.sin(r)*s*5.4, .2]); } muro.caja(0, 3.5, 0, 11, .18, .18, '#f2f1ec'); }
     if (ferial.length) { arbolitos(FERIAL, ferial); arbolitos(PLAZOLETA); }
     if (!OROPESA.calles.some(c => /Alonso de Orozco/.test(c[0]) && c[1].some((v, i) => i%2 && v > 5000 && v < 9000))) return; // hay mapas recortados que no llegan hasta aquí
     const N = '#17191b';
