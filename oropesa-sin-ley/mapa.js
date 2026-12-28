@@ -16,7 +16,7 @@ const alzado = (() => { const m = OROPESA.muralla || [], P = []; for (let i = 0;
 // escaleras de la calle: el suelo sube con ellas, sigue un trecho y vuelve a su sitio
 const subida = (() => { const E = (OROPESA.escal || []).filter(e => e[7] > 0), su = t => { t = Math.max(0, Math.min(1, t)); return t*t*(3-2*t); };
   return (x, z) => { let h = 0; for (const [ax, az, ux, uz, L, w, k, H, P, D] of E) { const dx = x-ax, dz = z-az, s = dx*ux+dz*uz; if (s <= 0 || s >= L+P+D) continue; const v = Math.abs(dz*ux-dx*uz-k*Math.min(s, L)); if (v > w+.35) continue; h += (s < L ? H*s/L : H*(1-su((s-L-P)/D)))*(v < w ? 1 : 1-(v-w)/.35); } return h; }; })();
-const alto = (x, z) => { const b = altoB(x, z); return b+alzado(x, z)+subida(x, z)+(x > -153 && x < -120 && z > -318 && z < -283 ? CAST.h(x, z, b) : 0); };
+const alto = (x, z) => { const b = altoB(x, z); return b+alzado(x, z)+subida(x, z)+(x > -175 && x < -120 && z > -328 && z < -283 ? CAST.h(x, z, b) : 0); };
 
 function hacerPista(d, rev) {
   const n = d.w.length, T = [];
