@@ -46,6 +46,13 @@ const OROZCO = (() => {
   cambia(838, 9015, 10, [[[83.8,901.5,82.5,899.8,73.8,881.5,68.7,877.9,66.4,873.8], malla({ h: 1.7 })]]); cambia(664, 8738, 4, [[[66.4,873.8,61.1,863.2], malla({ h: 1.7 })]]);
   { const i = M.findIndex(m => m[1][0] == 1152 && m[1][1] == 10847); if (i >= 0) { const p = M[i][1]; M.splice(i, 1, ['p', p.slice(0, 4)], ['q', p.slice(2, 6), { k: 'muro', m: 'mamp', c: '#d8cbb0', h: 1 }], ['q', p.slice(4, 10), { k: 'muro', m: 'ladrillo', c: '#f0b094', h: 1 }], ['p', p.slice(8)]); } }
 
+  // calle Ferial al salir hacia los olivares: tapia baja de piedra, no muro encalado (foto aérea)
+  { const baja = { k: 'muro', m: 'mamp', c: '#cfc2aa', h: 1.05, s: 3 }, m = M.find(m => m[1][0] == 2443 && m[1][1] == -2681), R = (m, a, b) => m[1].slice(a, b).map(v => v/10);
+    for (const [x, z] of [[1246, -3018], [2334, -2628]]) { const m = M.find(m => m[1][0] == x && m[1][1] == z); if (m) cambia(x, z, m[1].length, [[R(m), baja]]); }
+    if (m) cambia(2443, -2681, m[1].length, [[R(m, 0, 6)], [R(m, 4), baja]]); }
+  // solar de tierra al final de la calle San Sebastián
+  if (OROPESA.parque) OROPESA.parque.suelos.push(['tierra', '#d6d0c6', 1.2, [[3440,-2900,3640,-2880,3720,-2790,4180,-3020,4260,-2720,4190,-2690,3700,-2510,3560,-2440,3480,-2650]]], /* explanada de la calle Ferial */ ['tierra', '#cbb48a', 1.2, [[2980,-6200,3400,-6270,3520,-5900,3220,-5650,3350,-5450,3300,-4700,3160,-4700,3180,-5200,3080,-5600,3000,-5900]]]);
+
   /* --- fachadas --- */
   const F = (r, o) => { const q = FACHADAS.find(q => q.r == r); if (!q) return console.warn('fachada', r); if (o.c) { q.b = [o.m || 'cal', o.c]; q.a = [o.ma || o.m || 'cal', o.ca || o.c]; } if (o.z !== undefined) { if (o.z) q.z = o.z; else delete q.z; } if (o.v) q.v = o.v(q.v); return q; };
   const faja = (...Y) => Y.map(y => ({ t: 'b', y, h: .22, c: '#e2a78c', d: .05, mt: 'ladrillo' })), banda = (r, o) => { const q = F(r, o); if (q) q.v = [...faja(2.95, ...(q.n > 1 ? [3.75] : [])), ...q.v.filter(v => v.t != 'b')]; };
@@ -83,21 +90,25 @@ const OROZCO = (() => {
   { const c = casa(276, 790); if (c) { const [q] = c, p = q[4]; for (let i = 0; i < p.length; i += 2) lienzo(q, i, 'ies' + i, { n: 3, b: ['visto', '#ffe6d8'], a: ['visto', '#ffe6d8'], v: L => { const v = [], n = Math.floor((L-1.5)/2.7); for (let k = 0; k < n; k++) for (const y of [1, 4.1, 7.2]) v.push({ t: 'v', x: (.75+(k+.5)*(L-1.5)/n)/L, y, w: 1.05, h: 1.5, c: '#eceae4', m: 'no', ...(y < 2 ? { g: 1 } : {}) }); return v; } }); } else console.warn('instituto'); }
 
   /* --- mobiliario --- */
-  const calle = OROPESA.calles.filter(c => /Alonso de Orozco/.test(c[0])).map(c => { const p = []; for (let i = 0; i < c[1].length; i += 2) p.push([c[1][i]/10, c[1][i+1]/10, Math.min(c[2][i/2]/10, 7)]); return p; });
-  const eje = (x, z) => { let b = null; for (const p of calle) for (let i = 1; i < p.length; i++) { const [a, c] = p[i-1], u = p[i][0]-a, v = p[i][1]-c, l = u*u+v*v || 1, t = Math.max(0, Math.min(1, ((x-a)*u+(z-c)*v)/l)), X = a+u*t, Z = c+v*t, D = Math.hypot(x-X, z-Z), L = Math.sqrt(l); if (!b || D < b.d) b = { d: D, x: X, z: Z, tx: u/L, tz: v/L, w: p[i][2] }; } return b; };
+  const trazos = re => OROPESA.calles.filter(c => re.test(c[0])).map(c => { const p = []; for (let i = 0; i < c[1].length; i += 2) p.push([c[1][i]/10, c[1][i+1]/10, Math.min(c[2][i/2]/10, 7)]); return p; }), calle = trazos(/Alonso de Orozco/), ferial = trazos(/^Calle Ferial$/);
+  const eje = (x, z, C = calle) => { let b = null; for (const p of C) for (let i = 1; i < p.length; i++) { const [a, c] = p[i-1], u = p[i][0]-a, v = p[i][1]-c, l = u*u+v*v || 1, t = Math.max(0, Math.min(1, ((x-a)*u+(z-c)*v)/l)), X = a+u*t, Z = c+v*t, D = Math.hypot(x-X, z-Z), L = Math.sqrt(l); if (!b || D < b.d) b = { d: D, x: X, z: Z, tx: u/L, tz: v/L, w: p[i][2] }; } return b; };
   const LIGUSTROS = [[350.7,279],[331.5,328],[324,345],[307,381],[299,398],[365.6,263.6],[329.5,359],[322,375],[309,403],[241.5,534.9],[232.6,552],[232,568],[234.7,608],[236.7,639],[234.6,690],[234.2,712],[233.5,733],[225.5,797]];
+  // calle Ferial: árboles de la acera sur y de la plazoleta, puestos sobre la foto aérea
+  const FERIAL = [[307,-203],[317.9,-208.3],[332.5,-217.6],[341,-219],[364.8,-229.9],[374.8,-234.5],[389.5,-242.2],[401.8,-245.3],[424,-254.5],[434.9,-258.4],[461,-268.4],[472.6,-273.8],[485.3,-282.4],[553.3,-304.7],[581.4,-314.4],[637.7,-333.8],[670.7,-345.5],[695,-354.2],[722,-364],[750,-371.7]], PLAZOLETA = [[391.8,-276.8],[401,-283],[411.8,-292],[416.4,-272],[392,-266],[404,-269],[415,-264.5],[411.8,-280],[385.6,-261.4]].filter(([x, z]) => !OROPESA.arboles.some(a => Math.hypot(a[0]/10-x, a[1]/10-z) < 4.5));
   const FAROLES = [[339,303],[336,341],[319,350],[301,394],[312,398],[284,425],[293,434],[258,508],[238,540],[235,586],[236.5,620],[235.5,650],[235,672],[234.5,702],[233,722],[231.5,757],[228,783],[218,820],[209,846],[198,873],[186,893],[174,912],[166,938],[157,956]];
   const CUBOS = [[244.4,496,'am'],[245.4,494,'am'],[223,537,'ve'],[222,644,'ve'],[219,748,'az'],[218.8,750.4,'ig'],[218.4,752.8,'ma'],[218,755.2,'am'],[217.6,757.6,'ve']];
   const PASOS = [[249.5,506],[199,856]]; // pasos de cebra azules, elevados
 
   const dibuja = ({ muro, det, luz, halos, topes, lamina, copa, G, libre, cercaDe }) => {
-    if (!OROPESA.calles.some(c => /Alonso de Orozco/.test(c[0]) && c[1].some((v, i) => i%2 && v > 5000 && v < 9000))) return; // hay mapas recortados que no llegan hasta aquí
     // fuera de la zona de carrera y sin meterse en la tapia
-    const aparta = (x, z, r) => { const e = eje(x, z), l = Math.hypot(x-e.x, z-e.z) || 1, u = (x-e.x)/l, v = (z-e.z)/l; for (let k = 0; k < 14; k++) { const a = x+u*k*.2, b = z+v*k*.2; if (l+k*.2 > e.w-.75 && libre(a, b) > r+.12) return cercaDe(a, b, r*.7) ? null : [a, b, e]; } return null; };
+    const aparta = (x, z, r, C) => { const e = eje(x, z, C), l = Math.hypot(x-e.x, z-e.z) || 1, u = (x-e.x)/l, v = (z-e.z)/l; for (let k = 0; k < 14; k++) { const a = x+u*k*.2, b = z+v*k*.2; if (l+k*.2 > e.w-.75 && libre(a, b) > r+.12) return cercaDe(a, b, r*.7) ? null : [a, b, e]; } return null; };
+    const arbolitos = (L, C) => { for (const [X, Z] of L) { const p = C ? aparta(X, Z, .3, C) : libre(X, Z) > .5 ? [X, Z] : null; if (!p) continue; const [x, z] = p, k = Math.abs(X*7+Z*3)%1*.3; topes.push([x, z, .3]); muro.en(x, alto(x, z), z, X); muro.tubo(0, -.2, 0, .15, .1, 2.6, 6, '#8b7c66'); copa(0, 3.6+k, 0, 1.35+k, '#5c7a48', 17); copa(.3, 4.1+k, .2, .9+k, '#6a8a52', 11); } };
+    if (ferial.length) { arbolitos(FERIAL, ferial); arbolitos(PLAZOLETA); }
+    if (!OROPESA.calles.some(c => /Alonso de Orozco/.test(c[0]) && c[1].some((v, i) => i%2 && v > 5000 && v < 9000))) return; // hay mapas recortados que no llegan hasta aquí
     const N = '#17191b';
     for (const [X, Z] of FAROLES) { const p = aparta(X, Z, .3); if (!p) continue; const [x, z, e] = p, y = alto(x, z); topes.push([x, z, .3]); muro.en(x, y, z, .3); muro.tubo(0, -.2, 0, .26, .2, .55, 8, N); muro.tubo(0, .3, 0, .17, .1, .8, 8, N); muro.tubo(0, 1.05, 0, .16, .16, .12, 8, N); muro.tubo(0, 1.1, 0, .075, .055, 3.4, 7, N);
       muro.tubo(0, 4.45, 0, .1, .16, .1, 4, N); muro.tubo(0, 4.55, 0, .13, .27, .62, 4, '#dfe0d6'); muro.tubo(0, 5.17, 0, .36, .1, .26, 4, N); muro.tubo(0, 5.42, 0, .07, 0, .2, 4, N); luz.en(x, y, z, .3); luz.tubo(0, 4.54, 0, .15, .29, .64, 4, '#ffdf9a'); halos.push([x, y+4.85, z]); }
-    for (const [X, Z] of LIGUSTROS) { const p = aparta(X, Z, .3); if (!p) continue; const [x, z] = p, k = (X*7+Z*3)%1*.3; topes.push([x, z, .3]); muro.en(x, alto(x, z), z, X); muro.tubo(0, -.2, 0, .15, .1, 2.6, 6, '#8b7c66'); copa(0, 3.6+k, 0, 1.35+k, '#5c7a48', 17); copa(.3, 4.1+k, .2, .9+k, '#6a8a52', 11); }
+    arbolitos(LIGUSTROS, calle);
     const TONO = { am: ['#e8bf1c', '#d8ab10'], ve: ['#b9ab7c', '#3f9150'], az: ['#5f83a6', '#567898'], ma: ['#b9ab7c', '#5a3a2c'], ig: ['#1f7a58', '#1f7a58'] };
     for (const [X, Z, t] of CUBOS) { const p = aparta(X, Z, .55); if (!p) continue; const [x, z, e] = p, [c, k] = TONO[t]; topes.push([x, z, .7]); muro.en(x, alto(x, z), z, Math.atan2(e.tx, e.tz)+Math.PI/2);
       if (t == 'ig') { muro.tubo(0, .05, 0, .72, .66, 1.05, 10, c); muro.tubo(0, 1.1, 0, .66, .25, .7, 10, c); muro.caja(0, 1.2, .55, .3, .22, .12, '#14352a'); continue; }
