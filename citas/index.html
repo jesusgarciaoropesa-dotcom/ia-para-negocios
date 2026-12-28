@@ -210,6 +210,11 @@
   .hor-cab input{width:auto;margin:0}
   .hor-tramo{display:flex;align-items:center;gap:8px;margin-top:8px} .hor-tramo input{flex:1 1 0;min-width:0;margin:0} .hor-tramo span{font-size:.85rem;color:var(--earth)}
   .hor-dia.cerrado .hor-tramos{display:none}
+  .foto-slot{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rose)} .foto-slot:last-child{border-bottom:0}
+  .foto-slot .foto-mini{width:84px;height:60px;border-radius:10px;background:var(--rose);flex-shrink:0;object-fit:cover;display:flex;align-items:center;justify-content:center;font-size:.7rem;color:var(--earth);text-align:center}
+  .foto-slot .foto-info{flex:1;min-width:0} .foto-slot .foto-info small{display:block;color:var(--earth);font-size:.78rem}
+  .foto-slot .foto-btns{display:flex;gap:6px;flex-wrap:wrap} .foto-slot input[type=file]{display:none}
+  .foto-slot .foto-btns label,.foto-slot .foto-btns button{margin:0;cursor:pointer;font-size:.82rem;padding:7px 11px;border-radius:10px;border:1px solid var(--rose);background:#fff;color:inherit;font-weight:600}
   .ajs h2:first-child{margin-top:4px}
   .fila-aj{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--white-warm);border:1px solid var(--rose);border-radius:14px;padding:12px 14px;margin-bottom:8px}
   .fila-aj small{display:block;color:var(--muted);font-size:.8rem}
@@ -494,6 +499,13 @@
       <div class="msg" id="horMsg"></div>
     </div>
 
+    <h2>Fotos de tu web</h2>
+    <p style="color:var(--earth);font-size:.88rem;margin-bottom:12px">Cambia tú mismo las fotos de tu web: la principal (la grande de arriba) y las de los servicios, en el orden en que salen en la página. Sube fotos tuyas o con permiso para usarlas; se ajustan solas al tamaño. Si quitas una, vuelve la que había.</p>
+    <div class="card" style="margin-bottom:10px">
+      <div id="fotosLista"><div class="empty">Cargando…</div></div>
+      <div class="msg" id="fotMsg"></div>
+    </div>
+
     <h2>Días y horas cerrados</h2>
     <div class="card" style="margin-bottom:10px">
       <div class="row2">
@@ -771,7 +783,7 @@ function irA(v) {
   if (v === "semana") { if (!semanaRef) semanaRef = diaSel; ponerModoCal(modoCal); }
   if (v === "nueva") prepararNuevaCita();
   if (v === "clientes") cargarClientes();
-  if (v === "ajustes") { cargarServiciosAdmin(); cargarHorario(); cargarBloqueados(); }
+  if (v === "ajustes") { cargarServiciosAdmin(); cargarHorario(); cargarFotos(); cargarBloqueados(); }
 }
 document.querySelectorAll("#navBar button").forEach(b => b.addEventListener("click", () => irA(b.dataset.v)));
 async function irANueva(fecha, hora) {
@@ -1491,6 +1503,85 @@ $("btnHorario").addEventListener("click", async () => {
   if (error || !up || !up.length) { msg.textContent = "No se pudo guardar" + (error ? ": " + error.message : " (¿sesión caducada?)."); msg.className = "msg err"; return; }
   CFG = { ...CFG, ...config };
   msg.textContent = "Horario guardado ✓ Tu web ya ofrece estas horas."; msg.className = "msg ok";
+});
+
+// ---- Fotos de la web (negocios.config.fotos: {"portada": url, "otras": [url|null, …]}; archivos en el bucket negocios-fotos/<negocio>/) ----
+const FOTO_BUCKET = "negocios-fotos", FOTO_HUECOS = 8;
+let FOTOS = { portada: null, otras: [] };
+function fotoDe(slot) { return slot === "portada" ? FOTOS.portada : (FOTOS.otras[+slot] || null); }
+async function cargarFotos() {
+  const cont = $("fotosLista");
+  const { data, error } = await sb.from("negocios").select("config").eq("id", NEGOCIO_ID).maybeSingle();
+  if (error || !data) { cont.innerHTML = '<div class="empty">No se pudieron cargar las fotos.</div>'; return; }
+  const F = (data.config && data.config.fotos) || {};
+  FOTOS = { portada: F.portada || null, otras: Array.isArray(F.otras) ? F.otras.slice(0, FOTO_HUECOS) : [] };
+  const huecos = [["portada", "Foto principal", "La grande de arriba del todo"]];
+  for (let i = 0; i < FOTO_HUECOS; i++) huecos.push([String(i), "Foto " + (i + 1), i === 0 ? "La primera de los servicios" : "La n.º " + (i + 1) + " de la página"]);
+  cont.innerHTML = huecos.map(([slot, nom, sub]) => {
+    const u = fotoDe(slot);
+    return `<div class="foto-slot" data-slot="${slot}">
+      ${u ? `<img class="foto-mini" src="${esc(u)}" alt="">` : '<div class="foto-mini">La de ejemplo</div>'}
+      <div class="foto-info"><b>${nom}</b><small>${sub}</small></div>
+      <div class="foto-btns"><label>${u ? "Cambiar" : "Subir"}<input type="file" accept="image/jpeg,image/png,image/webp" class="foto-file"></label>${u ? '<button type="button" class="foto-quitar">Quitar</button>' : ""}</div>
+    </div>`;
+  }).join("");
+}
+// Reduce la foto en el móvil antes de subirla (lado largo máx. 1800 px, JPEG): sube rápido y no pasa del límite
+function reducirFoto(file) {
+  return new Promise((ok, ko) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      const max = 1800, k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement("canvas"); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      c.toBlob((b) => b ? ok(b) : ko(new Error("no se pudo preparar la foto")), "image/jpeg", 0.82);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); ko(new Error("ese archivo no parece una foto")); };
+    img.src = url;
+  });
+}
+function rutaDeUrl(u) { const k = u ? u.indexOf("/" + FOTO_BUCKET + "/") : -1; return k < 0 ? null : decodeURIComponent(u.slice(k + FOTO_BUCKET.length + 2).split("?")[0]); }
+async function guardarFoto(slot, url) {
+  // Se lee la configuración actual para cambiar solo las fotos y no pisar lo demás (horario, tema…)
+  const { data, error: e1 } = await sb.from("negocios").select("config").eq("id", NEGOCIO_ID).maybeSingle();
+  if (e1 || !data) throw new Error("no se pudo leer la configuración");
+  const F = (data.config && data.config.fotos) || {};
+  const fotos = { portada: F.portada || null, otras: Array.isArray(F.otras) ? F.otras.slice(0, FOTO_HUECOS) : [] };
+  const antes = slot === "portada" ? fotos.portada : (fotos.otras[+slot] || null);
+  if (slot === "portada") fotos.portada = url;
+  else { while (fotos.otras.length <= +slot) fotos.otras.push(null); fotos.otras[+slot] = url; while (fotos.otras.length && !fotos.otras[fotos.otras.length - 1]) fotos.otras.pop(); }
+  const config = { ...(data.config || {}), fotos, fotos_editado: new Date().toISOString() };
+  const { data: up, error } = await sb.from("negocios").update({ config }).eq("id", NEGOCIO_ID).select("id");
+  if (error || !up || !up.length) throw new Error(error ? error.message : "¿sesión caducada?");
+  CFG = { ...CFG, ...config };
+  const vieja = rutaDeUrl(antes);
+  if (vieja && antes !== url) await sb.storage.from(FOTO_BUCKET).remove([vieja]);
+}
+$("fotosLista").addEventListener("change", async (e) => {
+  const inp = e.target.closest(".foto-file"); if (!inp || !inp.files || !inp.files[0]) return;
+  const slot = inp.closest(".foto-slot").dataset.slot, msg = $("fotMsg");
+  msg.textContent = "Subiendo foto…"; msg.className = "msg";
+  try {
+    const blob = await reducirFoto(inp.files[0]);
+    const ruta = NEGOCIO_ID + "/" + (slot === "portada" ? "portada" : "foto-" + (+slot + 1)) + "-" + Date.now() + ".jpg";
+    const { error } = await sb.storage.from(FOTO_BUCKET).upload(ruta, blob, { contentType: "image/jpeg", cacheControl: "31536000", upsert: false });
+    if (error) throw error;
+    const url = sb.storage.from(FOTO_BUCKET).getPublicUrl(ruta).data.publicUrl;
+    try { await guardarFoto(slot, url); }
+    catch (err) { await sb.storage.from(FOTO_BUCKET).remove([ruta]); throw err; }
+    msg.textContent = "Foto guardada ✓ Ya sale en tu web."; msg.className = "msg ok";
+  } catch (err) {
+    msg.textContent = "No se pudo subir la foto: " + (err.message || err); msg.className = "msg err";
+  }
+  cargarFotos();
+});
+$("fotosLista").addEventListener("click", async (e) => {
+  const b = e.target.closest(".foto-quitar"); if (!b) return;
+  if (!confirm("¿Quitar esta foto? En tu web volverá a salir la de ejemplo.")) return;
+  const slot = b.closest(".foto-slot").dataset.slot, msg = $("fotMsg");
+  try { await guardarFoto(slot, null); msg.textContent = "Foto quitada."; msg.className = "msg ok"; }
+  catch (err) { msg.textContent = "No se pudo quitar: " + (err.message || err); msg.className = "msg err"; }
+  cargarFotos();
 });
 
 // ---- Ver / editar una reserva ----
