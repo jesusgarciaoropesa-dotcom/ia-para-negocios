@@ -1,5 +1,20 @@
-// Escaparates genéricos. En este juego no sale ningún negocio de verdad.
-const NEGOCIOS = [];
+// Negocios reales del recorrido, situados por su portal (CartoCiudad, IGN); Los Arcos, por el código de mapa de su propia web, y La Botica, por las coordenadas de sus fichas. Rótulos propios: solo el nombre, sin logotipos.
+const NEGOCIOS = [
+  { n: 'FERRETERÍA|PELAYO', la: 39.91655909, lo: -5.17416873, t: 'ferre', c: '#1f5c3a', f: '#1f5c3a', x: '#ffe9a8', w: 5.4, sub: 'DESDE 1902' },
+  { n: 'FARMACIA', la: 39.91783954, lo: -5.17456512, t: 'farma', c: '#e3e8e2', f: '#12733a', x: '#ffffff', w: 5 },
+  { n: 'CHURRERÍA|SERRANO', la: 39.917632, lo: -5.174079, t: 'bar', c: '#7a3b1c', f: '#7a3b1c', x: '#ffe7bf', w: 5, tol: ['#c8782c','#fff4df'] },
+  { n: 'EL INFANTE', la: 39.91903495, lo: -5.172456, t: 'bar', c: '#5b1622', f: '#5b1622', x: '#f3dba4', w: 5.4, tol: ['#7c1f2e','#7c1f2e'] },
+  { n: 'LOS ARCOS', la: 39.91887, lo: -5.1719375, t: 'bar', c: '#2f4a34', f: '#2f4a34', x: '#f6ecd0', w: 5.2, tol: ['#2f5a3c','#f3efe0'] },
+  { n: 'BURGER|EL RELOJ', la: 39.91635028, lo: -5.17441638, t: 'bar', c: '#23262b', f: '#23262b', x: '#ffc64a', w: 4.6, tol: ['#c2262e','#ffffff'] },
+  { n: 'LA PERLA', la: 39.91706265, lo: -5.17494301, t: 'bar', c: '#174a6b', f: '#174a6b', x: '#f4f8fb', w: 4.6, tol: ['#1c5a83','#ffffff'] },
+  { n: 'PONME OTRA', la: 39.91726404, lo: -5.17484879, t: 'bar', c: '#1d1d1f', f: '#1d1d1f', x: '#f5b93a', w: 5, tol: ['#d99a1f','#d99a1f'] },
+  { n: 'CASA CARLOS', la: 39.91746735, lo: -5.17479019, t: 'bar', c: '#6b2417', f: '#6b2417', x: '#f8e6c3', w: 5.4, tol: ['#8c2f1d','#f6e8cf'] },
+  { n: 'EL NAVARRO', la: 39.91747261, lo: -5.17452172, t: 'bar', c: '#3a2a20', f: '#3a2a20', x: '#f0d9a8', w: 4.2, tol: ['#4a3323','#e9dcc0'] },
+  { n: 'PELUQUERÍA|FANY', la: 39.91739581, lo: -5.17450518, t: 'pelu', c: '#8a3a68', f: '#8a3a68', x: '#ffffff', w: 2.8 },
+  { n: 'LA BOTICA', la: 39.91859, lo: -5.174697, t: 'hotel', c: '#6d4a2d', f: '#6d4a2d', x: '#f6e6c4', w: 3, sub: 'CASA RURAL' },
+  { n: 'CASA PLATÓN|PÁRAMO', la: 39.91823434, lo: -5.17528419, t: 'hotel', c: '#234a72', f: '#234a72', x: '#f7f0da', w: 3 },
+  { n: 'PARADOR', la: 39.91923743, lo: -5.17501703, en: [1833, 1525], t: 'placa', c: '#4a2c1a', f: '#4a2c1a', x: '#f3dfae', w: 3, sub: 'DE OROPESA' }
+].map(q => { const X = q.lo*111319.4908, Y = Math.log(Math.tan(Math.PI/4+q.la*Math.PI/360))*6378137, p = PX((X+576230)/.3, (4854450-Y)/.3); return Object.assign(q, q.en ? { px: (q.en[0]-2600)*.345, pz: (q.en[1]-2250)*.345 } : { px: p[0], pz: p[1] }); });
 
 const ESCAPARATE = (() => { const M = {}, az = (a, b = 0) => b+Math.random()*(a-b), W = 512, H = 288;
   const fondo = (x, a, b) => { const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, a); g.addColorStop(1, b); x.fillStyle = g; x.fillRect(0, 0, W, H); }, caja = (x, c, a, b, w, h) => { x.fillStyle = c; x.fillRect(a, b, w, h); }, disco = (x, c, a, b, r) => { x.fillStyle = c; x.beginPath(); x.arc(a, b, r, 0, 7); x.fill(); };

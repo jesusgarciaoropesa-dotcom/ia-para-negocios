@@ -26,7 +26,7 @@ const MAPAS = {
 };
 let mapaAct = '', ZONA, SITIOS, SALIDAS, VALLAS, PARAPETOS;
 const ponMapa = (() => { // deja en los datos solo el casco que se puede ver desde el mapa: carga antes y ocupa menos memoria
-  const RAW = { casas: OROPESA.casas, muros: OROPESA.muros, calles: OROPESA.calles, prado: OROPESA.prado, via: OROPESA.via, pavi: OROPESA.pavi, arboles: OROPESA.arboles, olivos: OROPESA.olivos }, FAC = FACHADAS.slice(); NEGOCIOS.length = 0; { const c = OROPESA.casas.find(c => c[4][0] == -2470 && c[4][1] == 652); if (c) { c[1] = 1; c[3] = '0000'; c[4] = [-2577, 687, -2556, 724, -2497, 718, -2534, 672]; } } // esa casa tapaba una calle por la que se anda: se queda en el trozo de al lado
+  const RAW = { casas: OROPESA.casas, muros: OROPESA.muros, calles: OROPESA.calles, prado: OROPESA.prado, via: OROPESA.via, pavi: OROPESA.pavi, arboles: OROPESA.arboles, olivos: OROPESA.olivos }, FAC = FACHADAS.slice(); { const c = OROPESA.casas.find(c => c[4][0] == -2470 && c[4][1] == 652); if (c) { c[1] = 1; c[3] = '0000'; c[4] = [-2577, 687, -2556, 724, -2497, 718, -2534, 672]; } } // esa casa tapaba una calle por la que se anda: se queda en el trozo de al lado
   // sin rótulos de negocios de verdad
   return id => { const M = MAPAS[id], [x0, x1, z0, z1] = M.zona, m = 150, X0 = x0-m, X1 = x1+m, Z0 = z0-m, Z1 = z1+m; mapaAct = id; ZONA = { x0, x1, z0, z1 }; SITIOS = M.sitios; SALIDAS = M.salidas.map(([x, z]) => ({ x, z })); VALLAS = M.vallas; PARAPETOS = M.parapetos;
     const toca = (a, k = 10) => { let p = 1e9, q = -1e9, r = 1e9, s = -1e9; for (let i = 0; i < a.length; i += 2) { p = Math.min(p, a[i]/k); q = Math.max(q, a[i]/k); r = Math.min(r, a[i+1]/k); s = Math.max(s, a[i+1]/k); } return q > X0 && p < X1 && s > Z0 && r < Z1; };
