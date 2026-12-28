@@ -833,3 +833,17 @@ p { color: var(--color-text-muted); line-height: 1.7; }
 
 /* Huecos de anuncios vacíos: AdSense coloca los anuncios automáticos por su cuenta, así que no se muestran marcadores */
 .ad-slot { display: none; }
+
+/* ===== Introducción de las páginas de categoría ===== */
+.cat-intro {
+  background: rgba(99,102,241,0.05);
+  border: 1px solid rgba(99,102,241,0.18);
+  border-radius: var(--radius-md);
+  padding: 1.5rem 1.5rem 0.75rem;
+  margin-bottom: 2rem;
+}
+.cat-intro h2 { font-size: 1.25rem; margin: 0 0 0.75rem; }
+.cat-intro p { font-size: 0.95rem; color: rgba(226,232,240,0.85); margin: 0 0 0.85rem; }
+.cat-intro ol { margin: 0 0 0.85rem 1.25rem; padding: 0; }
+.cat-intro li { font-size: 0.95rem; color: rgba(226,232,240,0.85); margin-bottom: 0.4rem; }
+.cat-intro a { color: var(--color-primary-light, #818cf8); text-decoration: underline; }
