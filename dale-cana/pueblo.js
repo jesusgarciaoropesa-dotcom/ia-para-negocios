@@ -242,6 +242,7 @@ function* hacerPuebloG(pistas) { let trozo_ = 0;
   const PICO = new Set(OROPESA.pico || []);
   yield;
   const casa = (ih, cerca) => { const [tipo, f, col, lad, cont] = OROPESA.casas[ih]; semilla = 1+(ih*48271+977)%2147483000; const p = pares(cont), E = lados(p); let ip = -1, m = -1; E.forEach((e, i) => { const v = (+lad[i])*1000+e.L; if (v > m) { m = v; ip = i; } }); const P = E[ip], y0 = alto(P.mx, P.mz), teja = tejaFoto(col); let area = 0; p.forEach((a, i) => { const b = p[(i+1) % p.length]; area += a[0]*b[1]-b[0]*a[1]; }); area = Math.abs(area/2); if (cerca && tipo && tipo != 'piedra') return;
+    if (tipo == 'cast' || tipo == 'castbajo') return; // castillo.js
     if (tipo == 'castillo') { const H = area > 900 ? 12 : 10.5; volumen(p, E, y0, H, ['sillarejo',LADR], '#cfc0a0', 0, ip, 'losa'); E.forEach(e => { muro.en(e.mx, y0, e.mz, e.r); if (e.L > 1.6) matacan(e.L, H, 0); contacto(e, y0); }); return; }
     if (tipo == 'palacio') { const H = 16; E.forEach((e, i) => { const s = tiendas[ih+'_'+i]; if (s) { [muro, luz].forEach(o => o.en(e.mx, y0, e.mz, e.r)); const [a, , b] = enMuro(e, 0, s.x, 0, 0); tienda(e, y0, alto(a, b)-y0, s); } }); volumen(p, E, y0, H, ['sillarejo','#fff6e6'], '#c39a80', 3.4, ip); E.forEach(e => { [muro, luz].forEach(o => o.en(e.mx, y0, e.mz, e.r)); contacto(e, y0, H); muro.con('sillar', () => { muro.frente(0, H-.5, 0, e.L, .5, .5, PIEDRA3); muro.frente(0, 5.6, 0, e.L, .25, .2, PIEDRA3); for (const s of [-1,1]) muro.frente(s*(e.L/2-.4), -2, 0, .8, H+1.6, .1, PIEDRA3); }); if (e.L < 6) return; const n = Math.floor(e.L/5); for (let i = 0; i < n; i++) for (let k = 0; k < 3; k++) hueco((i+.5)/n*e.L-e.L/2, 2+k*4.4, 1.3, k == 2 ? 1.5 : 2.2, { marco: 'piedra', reja: k == 0, balcon: k == 1 && i%2 == 0 }); }); return; }
     if (tipo == 'ruina') { muro.con('mamp', () => E.forEach(e => { const n = Math.max(1, Math.round(e.L/2.4)); muro.en(e.mx, y0, e.mz, e.r); for (let i = 0; i < n; i++) muro.caja((i+.5)/n*e.L-e.L/2, -2, -.5, e.L/n+.02, 4+az(4.6), 1, LADR); contacto(e, y0); })); return; }
@@ -289,15 +290,9 @@ function* hacerPuebloG(pistas) { let trozo_ = 0;
   yield;
   const cubo = (x, z, r, h) => { muro.con('sillarejo', () => { muro.tubo(x, -7, z, r+.8, r, h+7, 18, LADR); muro.tubo(x, h, z, r*.7, r*.66, 5, 14, LADR); }); muro.tubo(x, h-.02, z, r-.05, r-.05, .05, 18, '#a89a7c'); corona(x, z, r*.64, h+5, 14); };
   yield;
-  for (const [x, y, r, h] of [[882,228,4.8,10],[763,302,6.2,13],[956,532,5.4,12]]) { const [a, b, c] = donde(x, y); muro.en(a, b, c, aCas); cubo(0, 0, r, h); }
+  for (const [x, y, r, h] of [[882,228,4.8,10],[763,302,6.2,13]]) { const [a, b, c] = donde(x, y); muro.en(a, b, c, aCas); cubo(0, 0, r, h); }
   yield;
-  { const [a, b, c] = donde(831, 438), TW = 12.5, TH = 28; muro.en(a, b, c, aCas); muro.con('sillarejo', () => muro.caja(0, -7, 0, TW, TH+7, TW, LADR)); // Torre del Homenaje, con sus cuatro garitones
-  yield;
-    for (let g = 0; g < 4; g++) { muro.en(a, b, c, aCas+g*Math.PI/2); matacan(TW-4, TH, TW/2); for (const q of [13,21]) { muro.con('sillar', () => muro.frente(0, q, TW/2, 1.7, 2.5, .12, PIEDRA3)); muro.frente(0, q+.3, TW/2+.1, .9, 1.8, .06, '#1f1c18'); } }
-  yield;
-    muro.en(a, b, c, aCas); for (const [i, j] of [[-1,-1],[1,-1],[1,1],[-1,1]]) { const X = i*TW/2, Z = j*TW/2; muro.con('sillar', () => { muro.tubo(X, TH-8, Z, .5, 2.25, 2.6, 14, PIEDRA2); muro.tubo(X, TH-5.4, Z, 2.25, 2.2, 8.4, 14, PIEDRA); muro.tubo(X, TH+3, Z, 2.5, 2.5, .5, 14, PIEDRA2); muro.tubo(X, TH+3.5, Z, 2.4, 2.4, .7, 14, PIEDRA); }); muro.caja(X+i*1.5, TH, Z+j*1.5, .7, .9, .7, '#1f1c18'); muro.caja(X, TH+4, Z, .06, 2.4, .06, '#333'); }
-  yield;
-    muro.caja(0, TH, 0, .14, 9.5, .14, '#777'); tela.en(a, b, c, aCas); for (let i = 0; i < 3; i++) for (let j = 0; j < 5; j++) for (const m of [0,1]) tela.cara([0,1,2,3].map(q => { const u = i+(m+(q==1||q==2?1:0))/2; return [.1+u*1.5, TH+6.6+j*.56+(q>1?.56:0), Math.sin(u*1.1)*.25]; }), i != 1 ? '#c2003f' : ((j+m)%2 ? '#1f7ec2' : '#ffffff'), [0,TH,-9]); }
+  CAST.levanta({ muro, det, luz, tela, halos, matacan, corona, volumen, lados, arco, topes });
   yield;
   { const [a, b, c] = donde(589, 763); muro.en(a, b, c); muro.con('sillar', () => { muro.tubo(0, -4, 0, 5, 5, 25, 8, PIEDRA); for (const y of [4.6,10,15,20.6]) muro.tubo(0, y, 0, 5.35, 5.35, .45, 8, PIEDRA3); }); muro.con('teja', () => muro.tubo(0, 21.1, 0, 5.8, 0, 3.6, 8, '#c39a80')); for (let i = 0; i < 8; i++) { muro.en(a, b, c, (i+.5)/8*6.2832); for (const y of [6.2,11.4,16.4]) { muro.con('sillar', () => muro.frente(0, y-.2, 4.6, 1.9, 2.9, .12, PIEDRA3)); muro.frente(0, y, 4.72, 1.2, 2.4, .05, '#2b3742'); } } } // Peinador de la Duquesa
   yield;

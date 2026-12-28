@@ -16,7 +16,7 @@ const alzado = (() => { const m = OROPESA.muralla || [], P = []; for (let i = 0;
 // escaleras de la calle: el suelo sube con ellas, sigue un trecho y vuelve a su sitio
 const subida = (() => { const E = (OROPESA.escal || []).filter(e => e[7] > 0), su = t => { t = Math.max(0, Math.min(1, t)); return t*t*(3-2*t); };
   return (x, z) => { let h = 0; for (const [ax, az, ux, uz, L, w, k, H, P, D] of E) { const dx = x-ax, dz = z-az, s = dx*ux+dz*uz; if (s <= 0 || s >= L+P+D) continue; const v = Math.abs(dz*ux-dx*uz-k*Math.min(s, L)); if (v > w+.35) continue; h += (s < L ? H*s/L : H*(1-su((s-L-P)/D)))*(v < w ? 1 : 1-(v-w)/.35); } return h; }; })();
-const alto = (x, z) => altoB(x, z)+alzado(x, z)+subida(x, z);
+const alto = (x, z) => { const b = altoB(x, z); return b+alzado(x, z)+subida(x, z)+(x > -153 && x < -120 && z > -318 && z < -283 ? CAST.h(x, z, b) : 0); };
 
 function hacerPista(d, rev) {
   const n = d.w.length, T = [];
@@ -56,7 +56,7 @@ const COPAS = { 1: { nombre: 'Copa del Centro', sub: '3 carreras, con puntos', c
 
 // Campo de distancias del pueblo: positivo en la calle (metros de juego hasta el obstáculo más cercano), negativo dentro de lo macizo.
 const campoLibre = topes => { const W = MUNDO.W, H = MUNDO.H, X0 = MUNDO.x0, Z0 = MUNDO.z0, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d', { willReadFrequently: true }); g.translate(-X0, -Z0); const traza = a => { for (let i = 0; i < a.length; i += 2) i ? g.lineTo(a[i]/10, a[i+1]/10) : g.moveTo(a[i]/10, a[i+1]/10); g.closePath(); };
-  g.fillStyle = '#fff'; for (const p of [...OROPESA.prado, ...OROPESA.via]) { g.beginPath(); p.forEach(traza); g.fill('evenodd'); } g.fillStyle = '#000'; for (const q of OROPESA.casas) { g.beginPath(); traza(q[4]); g.fill(); } g.strokeStyle = '#000'; g.lineWidth = 1.1; for (const [, a] of OROPESA.muros) { g.beginPath(); for (let i = 0; i < a.length; i += 2) i ? g.lineTo(a[i]/10, a[i+1]/10) : g.moveTo(a[i]/10, a[i+1]/10); g.stroke(); }
+  g.fillStyle = '#fff'; for (const p of [...OROPESA.prado, ...OROPESA.via, ...OROPESA.abierto]) { g.beginPath(); p.forEach(traza); g.fill('evenodd'); } g.fillStyle = '#000'; for (const q of OROPESA.casas) { g.beginPath(); traza(q[4]); g.fill(); } g.strokeStyle = '#000'; g.lineWidth = 1.1; for (const [, a] of OROPESA.muros) { g.beginPath(); for (let i = 0; i < a.length; i += 2) i ? g.lineTo(a[i]/10, a[i+1]/10) : g.moveTo(a[i]/10, a[i+1]/10); g.stroke(); }
   for (const [x, z, r] of [[...PX(882,228),5.6],[...PX(763,302),7],[...PX(956,532),6.2],[...PX(589,763),5.4]]) { g.beginPath(); g.arc(x, z, r, 0, 7); g.fill(); }
   g.strokeStyle = '#fff'; g.lineJoin = g.lineCap = 'round'; const eje = (P, k, n, cerrada) => { for (let i = 0; i < P.length-(cerrada ? 0 : 1); i++) { const a = P[i], b = P[(i+1)%P.length]; g.lineWidth = 2*Math.min(a.w, b.w)*k+n; g.beginPath(); g.moveTo(a.x, a.z); g.lineTo(b.x, b.z); g.stroke(); } }; for (const p of OROPESA.pistas) eje(hacerPista(p).T, 1, .3, true); for (const [, a, b] of OROPESA.calles) eje(b.map((w, i) => ({ x: a[2*i]/10, z: a[2*i+1]/10, w: Math.min(w/10, 2.4) })), 1, .2, false);
   g.fillStyle = '#000'; for (const [x, z, r] of topes) { g.beginPath(); g.arc(x, z, r, 0, 7); g.fill(); } g.setTransform(1, 0, 0, 1, 0, 0); g.lineWidth = 8; g.strokeStyle = '#000'; g.strokeRect(0, 0, W, H);
