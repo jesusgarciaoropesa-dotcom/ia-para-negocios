@@ -7,6 +7,10 @@
 - [Servicios: webs, citas online, redes y automatizaciones](https://iando.xyz/servicios.html): qué se monta, para quién y cómo se trabaja.
 - [Sobre nosotros](https://iando.xyz/sobre-nosotros.html): quién hay detrás de iando.
 
+## Juegos
+
+- [Juegos de Oropesa](https://iando.xyz/juegos-oropesa.html): Tres juegos gratis por las calles de Oropesa, en Toledo: carreras en Dale Caña, equipos en Asalto al Castillo y pueblo abierto en Oropesa sin ley. Sin instalar.
+
 ## Automatización
 
 - [Agentes de IA para empresas: qué son y cómo usarlos](https://iando.xyz/articulos/agentes-ia-empresas.html): Qué son los agentes de IA, en qué se diferencian de un chatbot, y cómo usar ChatGPT Agent Mode, Claude Cowork o Copilot Studio en tu empresa en 2026.

@@ -54,3 +54,27 @@
     pinta();
   }
 })();
+
+// De dónde llega la gente: solo la página y el sitio del que viene. Sin cookies y sin nada que identifique a nadie.
+(function () {
+  'use strict';
+  try {
+    var p = location.pathname, r = document.referrer || '', ua = navigator.userAgent, juego = /^\/(asalto-castillo|dale-cana|oropesa-sin-ley)\/(index\.html)?$/;
+    if (!/(^|\.)iando\.xyz$/.test(location.hostname) || !juego.test(p) || navigator.webdriver || /bot|crawl|spider|lighthouse|preview/i.test(ua) || /prueba/.test(location.search) || navigator.globalPrivacyControl === true || navigator.doNotTrack === '1') return;
+    try { if (localStorage.getItem('juegos-no') === '1') return; } catch (e) {}
+    var h = '', de = new URLSearchParams(location.search).get('utm_source') || '';
+    try { h = r ? new URL(r).hostname.replace(/^www\./, '') : ''; } catch (e) {}
+    if (!de) {
+      if (/(^|\.)iando\.xyz$/.test(h)) de = juego.test(new URL(r).pathname) ? 'juegos' : 'iando';
+      else if (/#sala=[a-z]{5}$/i.test(location.hash) || /#sala=[a-z]{5}$/i.test(((performance.getEntriesByType('navigation')[0] || {}).name) || '')) de = 'invitacion';
+      else if (/(^|\.)google\./.test(h)) de = 'google';
+      else if (/bing\.com$/.test(h)) de = 'bing';
+      else if (/instagram/.test(h) || /Instagram/.test(ua)) de = 'instagram';
+      else if (/facebook|^fb\./.test(h) || /FBAN|FBAV/.test(ua)) de = 'facebook';
+      else if (/whatsapp/.test(r)) de = 'whatsapp';
+      else de = h || 'directo';
+    }
+    var K = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdpbW9xcHVzcmRsdGxrcndzeWtyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI0MDA0NDIsImV4cCI6MjA5Nzk3NjQ0Mn0.xmxP3TGAkXNPsrIKSYj1A-NXrIN1JIyzl9Fv6_FP8Dw';
+    fetch('https://gimoqpusrdltlkrwsykr.supabase.co/rest/v1/rpc/visita_iando', { method: 'POST', keepalive: true, headers: { apikey: K, Authorization: 'Bearer ' + K, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_pagina: p.replace(/^\/|\/?(index)?(\.html)?$/g, '') || 'inicio', p_origen: de, p_destino: null }) }).catch(function () {});
+  } catch (e) {}
+})();
