@@ -51,7 +51,10 @@ const OROZCO = (() => {
     for (const [x, z] of [[1246, -3018], [2334, -2628]]) { const m = M.find(m => m[1][0] == x && m[1][1] == z); if (m) cambia(x, z, m[1].length, [[R(m), baja]]); }
     if (m) cambia(2443, -2681, m[1].length, [[R(m, 0, 6)], [R(m, 4), baja]]); }
   // solar de tierra al final de la calle San Sebastián
-  if (OROPESA.parque) OROPESA.parque.suelos.push(['tierra', '#d6d0c6', 1.2, [[3440,-2900,3640,-2880,3720,-2790,4180,-3020,4260,-2720,4190,-2690,3700,-2510,3560,-2440,3480,-2650]]], /* explanada de la calle Ferial */ ['tierra', '#cbb48a', 1.2, [[2980,-6200,3400,-6270,3520,-5900,3220,-5650,3350,-5450,3300,-4700,3160,-4700,3180,-5200,3080,-5600,3000,-5900]]]);
+  if (OROPESA.parque) OROPESA.parque.suelos.push(['asfalto', '#aaa397', 1.1, [[2860,5000,2935,5180,2975,5320,3075,5560,3215,5890,3260,6060,3330,6380,3350,6530,3260,6530,3140,6130,3010,5740,2900,5440,2850,5230]]], /* orilla del Camino del Alacrán */ ['tierra', '#d6d0c6', 1.2, [[3440,-2900,3640,-2880,3720,-2790,4180,-3020,4260,-2720,4190,-2690,3700,-2510,3560,-2440,3480,-2650]]], /* explanada de la calle Ferial */ ['tierra', '#cbb48a', 1.2, [[2980,-6200,3400,-6270,3520,-5900,3220,-5650,3350,-5450,3300,-4700,3160,-4700,3180,-5200,3080,-5600,3000,-5900]]]);
+
+  // fachadas de las tres casas que sobraban en el Camino del Alacrán (repaso.js)
+  for (let i = FACHADAS.length; i--;) if (/^~(2149|2181|2192)_/.test(FACHADAS[i].r)) FACHADAS.splice(i, 1);
 
   /* --- fachadas --- */
   const F = (r, o) => { const q = FACHADAS.find(q => q.r == r); if (!q) return console.warn('fachada', r); if (o.c) { q.b = [o.m || 'cal', o.c]; q.a = [o.ma || o.m || 'cal', o.ca || o.c]; } if (o.z !== undefined) { if (o.z) q.z = o.z; else delete q.z; } if (o.v) q.v = o.v(q.v); return q; };
@@ -96,7 +99,7 @@ const OROZCO = (() => {
   // calle Ferial: árboles de la acera sur y de la plazoleta, puestos sobre la foto aérea
   const FERIAL = [[307,-203],[317.9,-208.3],[332.5,-217.6],[341,-219],[364.8,-229.9],[374.8,-234.5],[389.5,-242.2],[401.8,-245.3],[424,-254.5],[434.9,-258.4],[461,-268.4],[472.6,-273.8],[485.3,-282.4],[553.3,-304.7],[581.4,-314.4],[637.7,-333.8],[670.7,-345.5],[695,-354.2],[722,-364],[750,-371.7]], PLAZOLETA = [[391.8,-276.8],[401,-283],[411.8,-292],[416.4,-272],[392,-266],[404,-269],[415,-264.5],[411.8,-280],[385.6,-261.4]].filter(([x, z]) => !OROPESA.arboles.some(a => Math.hypot(a[0]/10-x, a[1]/10-z) < 4.5));
   const FAROLES = [[339,303],[336,341],[319,350],[301,394],[312,398],[284,425],[293,434],[258,508],[238,540],[235,586],[236.5,620],[235.5,650],[235,672],[234.5,702],[233,722],[231.5,757],[228,783],[218,820],[209,846],[198,873],[186,893],[174,912],[166,938],[157,956]];
-  const CUBOS = [[244.4,496,'am'],[245.4,494,'am'],[223,537,'ve'],[222,644,'ve'],[219,748,'az'],[218.8,750.4,'ig'],[218.4,752.8,'ma'],[218,755.2,'am'],[217.6,757.6,'ve']];
+  const CUBOS = [[244.4,496,'am'],[245.4,494,'am'],[219.5,538.8,'ve'],[222,644,'ve'],[219,748,'az'],[218.8,750.4,'ig'],[218.4,752.8,'ma'],[218,755.2,'am'],[217.6,757.6,'ve']];
   const PASOS = [[249.5,506],[199,856]]; // pasos de cebra azules, elevados
 
   const dibuja = ({ muro, det, luz, halos, topes, lamina, copa, G, libre, cercaDe }) => {
