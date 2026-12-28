@@ -77,6 +77,8 @@ const OROZCO = (() => {
   const casa = (x, z) => { for (const q of OROPESA.casas) for (let p = q[4], i = 0; i < p.length; i += 2) if (Math.abs(p[i]/10-x) < 1 && Math.abs(p[i+1]/10-z) < 1) return [q, i]; };
   const lienzo = (q, i, id, o) => { const p = q[4], j = (i+2)%p.length, m = [p[i]/10, p[i+1]/10, p[j]/10, p[j+1]/10]; FACHADAS.push({ r: id, m, ...o, v: o.v ? o.v(Math.hypot(m[2]-m[0], m[3]-m[1])) : [] }); };
   for (const [x, z, id] of [[213.9, 781.4, 'oz1'], [220.7, 689, 'oz2']]) { const c = casa(x, z); c ? lienzo(...c, id, { n: 1, b: ['visto', '#ffe8dc'], a: ['visto', '#ffe8dc'], H: 3.95 }) : console.warn('medianera', id); }
+  { const c = OROPESA.casas.find(c => c[1] == 3 && c[4][0] == 394.7 && c[4][1] == 8798.1); if (c) c[1] = 1; } // el patinillo de detrás no asoma por encima del tejado
+  { const c = casa(39.47, 879.81); if (c) lienzo(...c, 'oz3', { n: 2, b: ['visto', '#ffd9c6'], a: ['visto', '#ffd9c6'] }); }
   // instituto Alonso de Orozco: ladrillo visto, tres plantas de ventanas blancas y el rótulo de azulejo junto a la entrada
   { const c = casa(276, 790); if (c) { const [q] = c, p = q[4]; for (let i = 0; i < p.length; i += 2) lienzo(q, i, 'ies' + i, { n: 3, b: ['visto', '#ffe6d8'], a: ['visto', '#ffe6d8'], v: L => { const v = [], n = Math.floor((L-1.5)/2.7); for (let k = 0; k < n; k++) for (const y of [1, 4.1, 7.2]) v.push({ t: 'v', x: (.75+(k+.5)*(L-1.5)/n)/L, y, w: 1.05, h: 1.5, c: '#eceae4', m: 'no', ...(y < 2 ? { g: 1 } : {}) }); return v; } }); } else console.warn('instituto'); }
 
@@ -126,6 +128,10 @@ const OROZCO = (() => {
       // Camino de Guadalupe: arco de acero oxidado junto a la acera
       { const x = 113.4, z = 1009.8, r = .35, A = '#5a3226'; muro.en(x, alto(x, z), z, r); for (const s of [-1,1]) muro.caja(s*.8, -.2, 0, .3, 2.7, .12, A); muro.caja(0, 2.3, 0, 1.9, .8, .12, A); lamina(TEX.letrero('CAMINO DE|GUADALUPE', { w: 256, h: 104, p: 38, f: '#5a3226', b: '#5a3226', t: '#efe6d8' }), ...muro.v([0, 2.7, .09]), 1.8, .72, r); topes.push([x, z, .7]); } }
     // el bordillo amarillo delante del instituto y hasta la carretera va pintado en el suelo (pueblo.js)
+    // esquina del tanatorio: letras en la pared blanca, toldo del aparcamiento y farola nueva
+    { const x = 26.4, z = 887.3; const m = lamina(TEX.letrero('TANATORIO', { w: 512, h: 96, p: 72, f: '#f3f1ea', b: '#f3f1ea', t: '#7d9fb0' }), x, alto(x, z)+7.9, z, 9.4, 1.7, .963); m.material.side = THREE.DoubleSide; }
+    { const x = 69.5, z = 853.2, r = .5; muro.en(x, alto(x, z), z, r); for (const a of [-5,0,5]) for (const b of [-2.4,2.4]) muro.caja(a, -.2, b, .2, 3, .2, '#eceae4'); for (let i = 0; i < 20; i++) muro.caja(-4.75+i*.5, 2.8+(i%10 < 5 ? i%5 : 4-i%5)*.02, 0, .5, .05, 5.1, i%2 ? '#f0dc8c' : '#f7f1d8'); for (const a of [-5,5]) for (const b of [-2.4,2.4]) { const c = Math.cos(r), s = Math.sin(r), X = x+a*c+b*s, Z = z-a*s+b*c; if (libre(X, Z) > .4) topes.push([X, Z, .2]); } }
+    { const x = 60.4, z = 897; if (libre(x, z) > .3) { topes.push([x, z, .2]); muro.en(x, alto(x, z), z, -.45); muro.tubo(0, -.2, 0, .1, .07, 6.6, 7, '#9aa0a4'); for (const s of [-1,1]) { muro.caja(s*.8, 6.2, 0, 1.5, .07, .08, '#9aa0a4'); muro.caja(s*1.5, 6.14, 0, .8, .09, .3, '#5f666b'); luz.en(x, alto(x, z), z, -.45); luz.caja(s*1.5, 6.1, 0, .7, .04, .24, '#ffe2a6'); } halos.push([x, alto(x, z)+6, z]); } }
   };
   let lienzoMural = null;
   const mural = () => { if (lienzoMural) return lienzoMural; const c = document.createElement('canvas'); c.width = 512; c.height = 276; const x = c.getContext('2d'); x.fillStyle = '#f4efe0'; x.fillRect(0, 0, 512, 276); x.strokeStyle = '#d9b27a'; x.lineWidth = 12; x.strokeRect(6, 6, 500, 264); x.strokeStyle = 'rgba(120,110,90,.25)'; x.lineWidth = 1; for (let i = 1; i < 8; i++) { x.beginPath(); x.moveTo(i*64, 12); x.lineTo(i*64, 264); x.stroke(); } for (let i = 1; i < 4; i++) { x.beginPath(); x.moveTo(12, i*69); x.lineTo(500, i*69); x.stroke(); }

@@ -5,7 +5,7 @@ const azar = (a = 1, b = 0) => b+Math.random()*(a-b), elegir = L => L[Math.floor
 const ent = { i: 0, d: 0, g: 0, b: 0, m: 0, f: 0, e: 0, p: 0, jx: 0, jy: 0 };
 campo = campoLibre(pueblo.topes.filter(t => !(t[2] == 1.05 && pueblo.coches.some(c => Math.hypot(c.position.x-t[0], c.position.z-t[1]) < 1.6))));
 matSombra.color.set(0); // sin esto, de noche la sombra salía más clara que el suelo
-const VIAS = [...pueblo.calles.filter(v => v.length > 5), ...pistas.slice(0, 2).map(p => p.T), pistas[3].T];
+const VIAS = [...pueblo.calles.filter(v => v.length > 5 && !/Circuito/.test(v.nombre)), ...pistas.slice(0, 2).map(p => p.T), pistas[3].T];
 
 /* ================= caminos ================= */
 const casa0 = PX(655, 1780), alcanza = rutaHasta(casa0[0], casa0[1]); // a dónde se puede llegar por las calles

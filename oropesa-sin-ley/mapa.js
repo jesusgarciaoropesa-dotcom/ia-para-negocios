@@ -3,7 +3,7 @@
 const ESC = .3 * 1.15;
 const PX = (x, y) => [(x - 1300) * ESC, (y - 1350) * ESC]; // píxel de la hoja del IGN -> mundo
 
-const MUNDO = { x0: -897, z0: -776.25, W: 1794, H: 1863 }; // límites del plano
+const MUNDO = { x0: -897, z0: -776.25, W: 1962, H: 2040 }; // límites del plano
 const altoB = (() => { // altitud real suavizada (malla de 80 m, interpolación cúbica), con las pendientes a escala
   const A = OROPESA.alt, V = A.v, N = A.n, M = A.m, g = (i, j) => V[Math.max(0, Math.min(M-1, j))*N + Math.max(0, Math.min(N-1, i))];
   const c = (a, b, d, e, t) => .5*(2*b + (d-a)*t + (2*a-5*b+4*d-e)*t*t + (3*b-a-3*d+e)*t*t*t);
@@ -38,7 +38,8 @@ const CIRCUITOS = [
   { id: 'agueda', nombre: 'El Águeda', sub: 'Rodrigo de Ordóñez, Parra y callejón', d: 4, vueltas: 2 },
   { id: 'ferial', nombre: 'El Ferial', sub: 'Ferial, Torralba y San Sebastián', d: 5, vueltas: 4 },
   { id: 'miragredos', nombre: 'Miragredos', sub: 'Corredera, Conejal y Aguirre', d: 6, vueltas: 3 },
-  { id: 'rio', nombre: 'Los Ríos', sub: 'Río Tiétar, Peñitas y Río Tajo', d: 7, vueltas: 3 }
+  { id: 'rio', nombre: 'Los Ríos', sub: 'Río Tiétar, Peñitas y Río Tajo', d: 7, vueltas: 3 },
+  { id: 'tierra', nombre: 'La Tierra', sub: 'El circuito de tierra de las afueras', d: OROPESA.pistas.length-1, vueltas: 2 }
 ];
 const COPAS = { 1: { nombre: 'Copa del Centro', sub: '3 carreras, con puntos', c: [0, 1, 2] }, 2: { nombre: 'Copa de los Barrios', sub: '4 carreras, con puntos', c: [6, 4, 5, 3] }, 3: { nombre: 'Copa del Sur', sub: '3 carreras, con puntos', c: [8, 7, 5] } };
 
