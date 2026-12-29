@@ -23,7 +23,7 @@ const VIA = (() => {
   return { sala, entra, mide, SITIOS, n: SITIOS.length };
 })();
 const hazRed = (conf = {}) => {
-  const VER = 11, MAX = 8, PRE = 'sinley-oropesa-', ABC = 'ABCDEFGHJKLMNPRSTUVWXYZ', azar = (n, a) => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => a[b % a.length]).join('');
+  const VER = 12, MAX = 8, PRE = 'sinley-oropesa-', ABC = 'ABCDEFGHJKLMNPRSTUVWXYZ', azar = (n, a) => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => a[b % a.length]).join('');
   const lee = k => { try { return JSON.parse(localStorage.getItem('sinley-red-' + k)); } catch (e) { return null; } }, pon = (k, v) => { if (!conf.prueba) try { localStorage.setItem('sinley-red-' + k, JSON.stringify(v)); } catch (e) {} };
   let clave = lee('clave'); if (typeof clave != 'string' || clave.length != 12) pon('clave', clave = azar(12, ABC)); if (conf.prueba) clave = azar(12, ABC);
   const S = { al: {}, estado: 'fuera', codigo: '', jefe: false, id: 0, js: new Map(), bots: new Map(), modo: '', amb: 'dia' };
@@ -32,7 +32,7 @@ const hazRed = (conf = {}) => {
   const num = (v, m) => { v = +v; return isFinite(v) ? Math.max(-m, Math.min(m, v)) : 0; };
   const limpia = j => ({ n: String(j && j.n || 'Anónimo').replace(/[^\p{L}\p{N} ._-]/gu, '').trim().slice(0, 12) || 'Anónimo', veh: Math.max(0, Math.round(num(j && j.veh, 9))), col: Math.round(num(j && j.col, 9)) & 3 });
   // [tiempo, x, z, rumbo, velocidad, giro, señales, modelo, color, arma, vida, disparos, con quién va, ropa]
-  const TOPES = [1e12, 1500, 1500, 1e4, 60, 2, 1023, 20, 60, 20, 100, 1000, 99, 20], estadoDe = e => Array.isArray(e) && e.length >= TOPES.length ? TOPES.map((t, i) => num(e[i], t)) : null;
+  const TOPES = [1e12, 1500, 1500, 1e4, 60, 2, 1023, 20, 60, 20, 100, 1000, 99, 99], estadoDe = e => Array.isArray(e) && e.length >= TOPES.length ? TOPES.map((t, i) => num(e[i], t)) : null;
   const envia = (c, m) => { try { if (c && c.open && !(m.t.toLowerCase() == 'e' && (c.srv ? c.cola : c.dataChannel && c.dataChannel.bufferedAmount) > 6000)) c.send(m); } catch (e) {} };
   const todos = (m, menos) => cons.forEach((c, id) => id != menos && envia(c, m));
   const carga = () => lib || (lib = new Promise((si, no) => { const s = document.createElement('script'); s.src = 'peerjs.min.js?v=1'; s.onload = si; s.onerror = () => { lib = null; s.remove(); no(new Error('red')); }; document.body.append(s); }));

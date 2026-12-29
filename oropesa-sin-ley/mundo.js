@@ -30,8 +30,18 @@ const ASPECTO = {
   galgo2: { camisa: '#5d1a40', manga: 'corta', pan: '#1f2a3d', calvo: 1, gafas: 1, cadena: 1, piel: '#b9805c' },
   cosme: { camisa: '#f2ead8', abierta: '#6b1f4a', pan: '#e6dcc4', zap: '#5a2f1c', pelo: '#d8d4cc', gafas: 1, cadena: 1, piel: '#d9a37e' }
 };
-// La protagonista: la misma ropa que él, con su cuerpo, su cara y su pelo. Se llama igual con «_a» detrás.
-const ASPECTA = k => { const n = k+'_a'; if (ASPECTO[n] || !ASPECTO[k]) return n; const { barba, tupe, ...o } = ASPECTO[k]; return ASPECTO[n] = { ...o, pelo: '#3a2116', muj: 1, ...(k == 'chandal' || k == 'verano' ? { cola: 1 } : { melena: 1 }) }, n; };
+/* ---- personajes para elegir: cada uno con su cara, su pelo y su ropa de siempre; el resto de la ropa la comparten ---- */
+const PERS = [
+  { n: 'Jota', t: 'Se fue hace diez años. Vuelve con cuentas pendientes.', r: { piel: '#d79c78', pelo: '#231a14', barba: 1, tupe: 1 }, ropa: { camisa: '#7c2f23', abierta: '#f1ece0', pan: '#2d3a50', zap: '#e9e4d8' } },
+  { n: 'Lola', t: 'Conduce mejor que nadie y no se calla una.', r: { muj: 1, piel: '#d79c78', pelo: '#3a2116', melena: 1 }, ropa: { camisa: '#8a2f4a', abierta: '#f1ece0', pan: '#2d3a50', zap: '#e9e4d8' } },
+  { n: 'Nico', t: 'El pequeño de la familia. Corre más que la Guardia.', r: { piel: '#e6b592', pelo: '#b98a45', tupe: 1 }, ropa: { camisa: '#2f7a5a', capucha: 1, pan: '#3b4456', zap: '#f0ece2' } },
+  { n: 'Carmen', t: 'Con el moño puesto no hay quien le tosa.', r: { muj: 1, piel: '#c48a62', pelo: '#17110e', mono: 1 }, ropa: { camisa: '#d9a02e', manga: 'corta', pan: '#23262d', zap: '#8a2f23' } },
+  { n: 'Samu', t: 'Mecánico. Si tiene ruedas, lo arranca.', r: { piel: '#7a4c33', pelo: '#15100e', rizo: 1 }, ropa: { camisa: '#e9e4d8', manga: 'corta', pan: '#4a5a3a', zap: '#2b1f18' } },
+  { n: 'Vega', t: 'Vive de noche y siempre tiene un plan.', r: { muj: 1, piel: '#ecc4a4', pelo: '#a8362a', corto: 1 }, ropa: { camisa: '#1d1b1f', abierta: '#6a5a8a', pan: '#1f2228', zap: '#141210' } },
+  { n: 'Paco', t: 'Jubilado. Conoce cada callejón del pueblo.', r: { piel: '#cf9470', pelo: '#b9b4aa', calvo: 1, barba: 1 }, ropa: { camisa: '#3f6f9a', manga: 'corta', pan: '#5a4a38', zap: '#4a3020' } },
+  { n: 'Alba', t: 'Lista, rápida y con mucha puntería.', r: { muj: 1, piel: '#8a5a3e', pelo: '#1f1512', rizo: 1 }, ropa: { camisa: '#1f8a86', pan: '#e6dcc4', zap: '#d9683a' } }
+], per = () => Math.min(PERS.length-1, Math.max(0, partida.per ?? (partida.chica ? 1 : 0)));
+const ASPECTA = (k, i = 0) => { if (!PERS[i]) i = 0; if (!ASPECTO[k]) k = 'jota'; const n = k+'@'+i; if (ASPECTO[n]) return n; const { barba, tupe, pelo, piel, ...o } = ASPECTO[k], r = { ...PERS[i].r }; if (k != 'jota' && (o.gorra || o.boina)) { delete r.tupe; if (r.rizo && !r.muj) delete r.rizo; if (r.mono || r.rizo) { delete r.mono; delete r.rizo; r.cola = 1; } } ASPECTO[n] = { ...(k == 'jota' ? PERS[i].ropa : o), ...r }; return n; };
 ARMAS.punos = { n: 'Puños', dano: 24, cad: .38, alc: 1.9 };
 ARMAS.rifle = { ...ARMAS.rifle, disp: .004, alc: 110 }; ARMAS.cohete = { n: 'Lanzacohetes', dano: 0, cad: 1.4, carg: 1, res: 6, rec: 2.2, disp: .004, mov: .03, alc: 95, caida: 1, son: [240, .5, .7] };
 const ORDEN = ['punos', 'pistola', 'pistolon', 'escopeta', 'trabuco', 'subfusil', 'fusil', 'rifle', 'cohete'], CORTAS = { pistola: 1, pistolon: 1 };
