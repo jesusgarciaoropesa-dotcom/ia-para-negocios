@@ -566,5 +566,119 @@
    },
    "fondo": "vet"
   }
+ },
+ "optica-gafas-domingo": {
+  "titulo": "«Las gafas rotas, un domingo» (óptica, 29-12-2026)",
+  "icono": "👓",
+  "negocio": "Óptica Mirada",
+  "hora_web": "23:08",
+  "hero": "Tu vista,<br>en buenas manos",
+  "paso1": "1. ¿Qué necesitas?",
+  "servicios": [
+   "Arreglo",
+   "Revisión",
+   "Lentillas"
+  ],
+  "dias": [
+   "Lunes",
+   "Martes",
+   "Miérc."
+  ],
+  "horas": [
+   "9:30",
+   "*10:00",
+   "11:00"
+  ],
+  "confirmada": "Lunes · 10:00 · Arreglo de gafas",
+  "dormida": "🌙 La óptica, cerrada…",
+  "agenda_dia": "Lunes",
+  "agenda_hora": "9:55",
+  "agenda": [
+   [
+    "9:30",
+    "Revisión · J. Ortiz"
+   ],
+   [
+    "10:00",
+    "Arreglo",
+    "Elena",
+    "Se me ha roto la patilla",
+    "Reservada el domingo a las 23:08 · online"
+   ],
+   [
+    "11:00",
+    "Lentillas · P. Gil"
+   ]
+  ],
+  "gancho": "Domingo · 23:04<br><i>y se rompen las gafas</i>",
+  "cta": "¿Tienes una óptica?",
+  "C": {
+   "palabra": "GAFAS",
+   "color": "#2c6e8f",
+   "cli": "elena",
+   "due": "lucia",
+   "nombres": {
+    "elena": [
+     "Elena",
+     "#9fd8ff"
+    ],
+    "lucia": [
+     "Lucía",
+     "#ffd38f"
+    ]
+   },
+   "CLI": {
+    "ropa": "#c0504d",
+    "pant": "#2f3550",
+    "zap": "#f2f2f2",
+    "pelo": "#3a2418",
+    "piel": "#e7b48f",
+    "pendiente": true
+   },
+   "DUE": {
+    "ropa": "#f4f6f8",
+    "pant": "#2f3550",
+    "zap": "#2b2b3d",
+    "pelo": "#8a5a2b",
+    "piel": "#d9a07a",
+    "pendiente": true,
+    "gafas": true
+   },
+   "reloj": [
+    "23:04",
+    "23:06",
+    "23:10"
+   ],
+   "s0": "casa",
+   "prop": "gafas",
+   "modoS2": "escribe",
+   "textoWA": "Hola, se me han roto las gaf",
+   "fondo": "optica",
+   "badge": "Lun 10:00 ✓",
+   "keys": {
+    "horas": "estas",
+    "borra": "mejor",
+    "taps": [
+     "arreglo",
+     "lunes",
+     "diez",
+     "hecho"
+    ],
+    "cta": "tienes"
+   },
+   "nota": "patilla rota",
+   "calle": {
+    "nombre": "Óptica Mirada",
+    "icono": "👓",
+    "cartel": [
+     "CERRADO",
+     "Abrimos el lunes",
+     "a las 9:30"
+    ]
+   },
+   "brazoS9": "cabeza",
+   "brazoDueS9": "cadera",
+   "brazoMal": "regazo"
+  }
  }
 }

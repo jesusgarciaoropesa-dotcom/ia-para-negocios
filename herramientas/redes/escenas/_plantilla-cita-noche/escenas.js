@@ -26,6 +26,8 @@ function manoGrande(rota){return `<g><path d="M-120 520 q-20 -200 40 -300 h170 q
   ${rota?`<path d="M${x-20} ${-30+(i===1||i===2?-30:0)} q20 ${i%2?-20:10} 42 ${i%2?6:-14} v-30 h-42z" fill="${C.unasViejo}"/>`:`<path d="M${x-10} ${-44+(i===1||i===2?-30:0)} q6 -6 12 0" stroke="#fff" stroke-width="6" opacity=".8" fill="none"/>`}`).join("")}
  </g>`;}
 // ---------- escenarios ----------
+function gafasRotas(){return `<g fill="none" stroke-linecap="round"><circle cx="-60" cy="0" r="52" stroke="#1b2340" stroke-width="12"/><circle cx="60" cy="0" r="52" stroke="#1b2340" stroke-width="12"/><path d="M-8 -4 q8 -10 16 0" stroke="#1b2340" stroke-width="10"/><path d="M-112 -6 l-70 -10" stroke="#1b2340" stroke-width="10"/><path d="M118 -2 l40 30" stroke="#1b2340" stroke-width="10"/><path d="M178 52 l48 40" stroke="#1b2340" stroke-width="10"/><path d="M-80 -30 l20 18 l-10 14 l22 16" stroke="#9fd8ff" stroke-width="5"/><path d="M160 34 l12 8 M168 22 l6 14" stroke="#d6283f" stroke-width="6"/></g>`}
+
 const estrellas=(n,h)=>Array.from({length:n},(_,i)=>`<circle cx="${(i*197)%1080}" cy="${(i*131)%(h||900)}" r="${2+(i%3)*2}" fill="#fff" opacity="${.3+(i%4)*.15}"/>`).join("");
 function arbol(){let s=`<rect x="-16" y="380" width="32" height="70" fill="#6b4a2f"/>`;
  [[0,-20,120],[0,90,170],[0,210,220],[0,330,250]].forEach(([x,y,w],i)=>s+=`<path d="M0 ${y-110} L${w} ${y+60} H${-w}z" fill="${i%2?"#2f7d4a":"#3a9157"}"/>`);
@@ -46,6 +48,7 @@ function casa(modo){const feliz=modo==="feliz";C.unasPelo=feliz?C.unasColor:C.un
  <g transform="translate(610 880) scale(1.5)"><g id="kM">${persona("km",conJ(CLI,{der,izq:"regazo"}))}</g></g>
  ${C.prop==="perro"?`<g transform="${feliz?"translate(400 1250) scale(.95)":"translate(360 1600) scale(1.45)"}">${perro("kp",{})}</g>`:""}
  ${C.prop==="unas"&&!feliz&&modo!=="sueno"?`<g id="kBur" transform="translate(860 860)"><circle r="120" fill="#fff" stroke="${COL}" stroke-width="8"/><g transform="translate(0 -20) scale(.36)">${manoGrande(true)}</g></g>`:""}
+ ${C.prop==="gafas"&&!feliz&&modo!=="sueno"?`<g id="kBur" transform="translate(860 860)"><circle r="120" fill="#fff" stroke="${COL}" stroke-width="8"/><g transform="scale(.42)">${gafasRotas()}</g></g>`:""}
  ${modo==="sueno"?`<text id="kZ" x="760" y="900" font-family="I" font-weight="900" font-size="70" fill="#fff" opacity=".8">z<tspan font-size="54" dy="-30">z</tspan><tspan font-size="40" dy="-26">z</tspan></text>`:""}
  ${feliz?`<g transform="translate(860 720)"><rect x="-150" y="-60" width="300" height="96" rx="30" fill="#fff"/><text x="0" y="6" text-anchor="middle" font-family="I" font-weight="900" font-size="44" fill="${COL}">${C.badge}</text></g>`:""}
 </svg>`;}
@@ -63,6 +66,9 @@ function cara(){
  if(C.prop==="perro")return `<svg viewBox="0 0 1080 1920"><rect width="1080" height="1920" fill="#5a4a3e"/><rect width="1080" height="900" fill="#3a3252"/>
   <g id="cPerro" transform="translate(700 1100) scale(3)">${perro("cp",{})}</g>
   <g id="cRasca" font-family="I" font-weight="900" fill="#ffd23f"><text x="760" y="760" font-size="84" transform="rotate(-12 760 760)">ras</text><text x="800" y="900" font-size="84" transform="rotate(8 800 900)">ras</text></g></svg>`;
+ if(C.prop==="gafas")return `<svg viewBox="0 0 1080 1920"><defs><radialGradient id="bk" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#26315a"/><stop offset="1" stop-color="#0f1530"/></radialGradient></defs><rect width="1080" height="1920" fill="url(#bk)"/>
+  <g transform="translate(500 820) scale(4)">${persona("cm",conJ(CLI,{der:"cabeza"}))}</g>
+  <g id="cLuz" transform="translate(560 1500) scale(1.6)">${gafasRotas()}</g></svg>`;
  return `<svg viewBox="0 0 1080 1920"><defs><radialGradient id="bk" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#26315a"/><stop offset="1" stop-color="#0f1530"/></radialGradient></defs><rect width="1080" height="1920" fill="url(#bk)"/>
   <g transform="translate(500 820) scale(4)">${persona("cm",conJ(CLI,{der:"cabeza"}))}</g>
   <g id="cLuz" transform="translate(860 1420) scale(3)"><circle r="44" fill="#ff9f1c" opacity=".3"/><path d="M-22 10 v-16 h8 v-8 h20 v8 h12 l6 -6 h6 v28 h-6 l-6 -6 h-6 v8 h-26 v-8z" fill="#ff9f1c"/></g></svg>`;}
@@ -84,12 +90,16 @@ function fondoNegocio(conCli){const cartel=(t,fs)=>conCli?`<rect x="560" y="440"
  if(C.fondo==="salon")return `<rect width="1080" height="1420" fill="#f6e4ea"/><rect y="1420" width="1080" height="500" fill="#e2c9d1"/><rect y="1410" width="1080" height="14" fill="#c9a6b2"/>
   ${[0,1,2].map(r=>`<rect x="70" y="${440+r*120}" width="420" height="14" fill="#c9a6b2"/>`+[0,1,2,3,4,5].map(i=>`<g transform="translate(${100+i*66} ${400+r*120})"><rect x="-14" y="0" width="28" height="40" rx="6" fill="${["#d6283f","#b03a6f","#f4a261","#7b2cbf","#e76f51","#ff8fab"][(i+r)%6]}"/><rect x="-6" y="-18" width="12" height="20" fill="#333"/></g>`).join("")).join("")}
   ${cartel(C.calle.nombre,46)}`;
+ if(C.fondo==="optica")return `<rect width="1080" height="1420" fill="#e8f0f4"/><rect y="1420" width="1080" height="500" fill="#c9d6de"/><rect y="1410" width="1080" height="14" fill="#a7b8c3"/>
+  ${[0,1,2].map(r=>`<rect x="60" y="${470+r*120}" width="440" height="12" fill="#a7b8c3"/>`+[0,1,2,3].map(i=>`<g transform="translate(${120+i*105} ${440+r*120}) scale(.32)" fill="none" stroke="${["#1b2340","#8a5a2b","#2c6e8f","#b03a6f"][(i+r)%4]}" stroke-width="16"><circle cx="-60" cy="0" r="50"/><circle cx="60" cy="0" r="50"/><path d="M-10 0 h20"/></g>`).join("")).join("")}
+  ${cartel(C.calle.nombre,44)}`;
  return `<rect width="1080" height="1420" fill="#e3f2ea"/><rect y="1420" width="1080" height="500" fill="#c6d9cd"/><rect y="1410" width="1080" height="14" fill="#a3bfae"/>
   <g transform="translate(90 430)"><rect width="360" height="300" rx="14" fill="#fff"/><text x="180" y="190" text-anchor="middle" font-size="150">🐾</text></g>
   ${cartel(C.calle.nombre,40)}`;}
 function mesaNegocio(conCli){
  if(C.fondo==="taller")return `<g transform="translate(${conCli?700:760} 1300) scale(.62)">${coche(false)}</g>`;
  if(C.fondo==="salon")return `<g transform="translate(700 1180)"><rect x="-240" y="0" width="480" height="40" rx="12" fill="#fff"/><rect x="-220" y="40" width="30" height="200" fill="#c9a6b2"/><rect x="190" y="40" width="30" height="200" fill="#c9a6b2"/><circle cx="120" cy="-10" r="14" fill="${C.unasColor}"/><rect x="100" y="-50" width="30" height="40" rx="6" fill="${C.unasColor}"/></g>`;
+ if(C.fondo==="optica")return `<g transform="translate(${conCli?760:720} 1180)"><rect x="-260" y="0" width="520" height="40" rx="12" fill="#ffffff"/><rect x="-240" y="40" width="480" height="230" fill="#dfe8ee"/><g transform="translate(${conCli?60:0} -18) scale(.34)" fill="none" stroke="#1b2340" stroke-width="14"><circle cx="-60" cy="0" r="50"/><circle cx="60" cy="0" r="50"/><path d="M-10 0 h20"/><path d="M-110 -4 l-60 -8 M110 -4 l60 -8"/></g></g>`;
  return `<g transform="translate(${conCli?830:720} 1160)"><rect x="-240" y="0" width="480" height="36" rx="10" fill="#b9c3cd"/><rect x="-20" y="36" width="40" height="230" fill="#8a95a3"/><ellipse cx="0" cy="270" rx="140" ry="24" fill="#8a95a3"/>
   ${conCli?`<g transform="translate(0 -40) scale(1.1)">${perro("np",{})}</g>`:""}</g>`;}
 function negocio(conCli){return `<svg viewBox="0 0 1080 1920">${fondoNegocio(conCli)}${mesaNegocio(conCli)}
