@@ -30,6 +30,8 @@ const ASPECTO = {
   galgo2: { camisa: '#5d1a40', manga: 'corta', pan: '#1f2a3d', calvo: 1, gafas: 1, cadena: 1, piel: '#b9805c' },
   cosme: { camisa: '#f2ead8', abierta: '#6b1f4a', pan: '#e6dcc4', zap: '#5a2f1c', pelo: '#d8d4cc', gafas: 1, cadena: 1, piel: '#d9a37e' }
 };
+// La protagonista: la misma ropa que él, con su cuerpo, su cara y su pelo. Se llama igual con «_a» detrás.
+const ASPECTA = k => { const n = k+'_a'; if (ASPECTO[n] || !ASPECTO[k]) return n; const { barba, tupe, ...o } = ASPECTO[k]; return ASPECTO[n] = { ...o, pelo: '#3a2116', muj: 1, ...(k == 'chandal' || k == 'verano' ? { cola: 1 } : { melena: 1 }) }, n; };
 ARMAS.punos = { n: 'Puños', dano: 24, cad: .38, alc: 1.9 };
 ARMAS.rifle = { ...ARMAS.rifle, disp: .004, alc: 110 }; ARMAS.cohete = { n: 'Lanzacohetes', dano: 0, cad: 1.4, carg: 1, res: 6, rec: 2.2, disp: .004, mov: .03, alc: 95, caida: 1, son: [240, .5, .7] };
 const ORDEN = ['punos', 'pistola', 'pistolon', 'escopeta', 'trabuco', 'subfusil', 'fusil', 'rifle', 'cohete'], CORTAS = { pistola: 1, pistolon: 1 };

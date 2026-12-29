@@ -82,7 +82,7 @@ function golpe(f) { if (!AC || AC.ug > AC.currentTime) return; AC.ug = AC.curren
 const planoV = new THREE.Frustum(), mV = new THREE.Matrix4();
 // solo se dibuja lo que queda cerca de la cámara: el detalle fino, las luces de noche y los coches, más cerca todavía
 function recorta() { const cx = cam.position.x, cz = cam.position.z, lejos = ligero ? 80 : 125, n = deNoche(horaAct), Lm = (ligero ? 130 : 210)*alcance;
-  for (const m of pueblo.fino) { const c = m.geometry.boundingSphere.center; m.visible = Math.hypot(c.x-cx, c.z-cz) < radioFino; }
+  for (const m of pueblo.fino) { const c = m.geometry.boundingSphere.center; m.visible = Math.hypot(c.x-cx, c.z-cz)-Math.min(14, m.geometry.boundingSphere.radius*.5) < radioFino; }
   for (const m of pueblo.grueso) { const b = m.geometry.boundingSphere; m.visible = !m.oculta && (Math.hypot(b.center.x-cx, b.center.z-cz) - b.radius < Lm); }
   for (const k in CZ.zonas) { const Z = CZ.zonas[k]; if (!Z.g) continue; const i = k.split('_'), d = Math.hypot(Math.max(0, Math.abs(i[0]*80 + 40 - cx) - 40), Math.max(0, Math.abs(i[1]*80 + 40 - cz) - 40)); Z.g.fino.forEach(m => m.visible = d < radioFino*.8); Z.g.noche.forEach(m => m.visible = n); if (Z.g.puntos) Z.g.puntos.visible = n; }
   const talla = (m, d) => { const g = m.geometry, F = ligero ? 14 : tactil ? 22 : 32; if (g.cerca) { if (d < F) m.geometry = g.cerca; } else if (d > F+3) { const r = COCHES.lista(g); if (r) m.geometry = r; } };

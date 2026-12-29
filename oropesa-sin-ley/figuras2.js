@@ -8,31 +8,36 @@ const GENTE = (() => {
   const POS = [[0,.93,0],[0,1.02,0],[0,1.5,0],[-.225,1.41,0],[-.255,1.13,0],[.225,1.41,0],[.255,1.13,0],[-.1,.9,0],[-.105,.49,0],[.1,.9,0],[.105,.49,0]], PAD = [-1,0,1,1,3,1,5,0,7,0,9];
   const memo = {};
   function cuerpo(o) { const k = JSON.stringify(o); if (memo[k]) return memo[k];
-    const T = POS.map(() => new Taller()), P = o.piel || '#d79c78', C = o.camisa, J = o.pan || '#2f3b52', Z = o.zap || '#2b1f18', M = o.manga === 'corta';
+    const T = POS.map(() => new Taller()), P = o.piel || '#d79c78', C = o.camisa, J = o.pan || '#2f3b52', Z = o.zap || '#2b1f18', M = o.manga === 'corta', W = o.muj, fino = W ? .88 : 1;
     // tronco
-    T[1].caja(0, 1.24, 0, .42, .56, .25, C, TEL, .11, { k: 2, f: q => [q[0]*(.86+.3*(q[1]+.2)), q[1], q[2]*(q[2] > 0 ? 1.05 : 1)] });
-    if (o.abierta) { T[1].caja(0, 1.25, .118, .15, .5, .04, o.abierta, TEL, .015); for (const s of [-1,1]) T[1].caja(s*.1, 1.42, .125, .07, .16, .025, C, TEL, .01, { rz: s*.35 }); }
+    if (W) { // ella: tronco torneado, con cintura
+      const PT = [[.05,1.5],[.1,1.487],[.15,1.462],[.186,1.42],[.19,1.37],[.183,1.31],[.168,1.24],[.152,1.16],[.15,1.1],[.16,1.03],[.166,.99]].reverse(), tronco = (d, a, b, c) => { const g = new THREE.LatheGeometry(PT.map(([r, h]) => new THREE.Vector2(r+d, h)), b > 6 ? 20 : 6, a, b), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), h = p.getY(i); let z = p.getZ(i)*.66; if (z > 0) z += .042*Math.exp(-(((h-1.325)/.075)**2))*Math.max(0, 1-(x/.17)**2); p.setZ(i, z); } g.computeVertexNormals(); T[1].add(g, c, TEL, 0, 0, 0); };
+      tronco(0, 0, TAU, C); if (o.abierta) { tronco(.006, -.42, .84, o.abierta); for (const s of [-1,1]) T[1].caja(s*.088, 1.41, .118, .055, .13, .022, C, TEL, .01, { rz: s*.3, rx: -.25 }); } }
+    else { T[1].caja(0, 1.24, 0, .42, .56, .25, C, TEL, .11, { k: 2, f: q => [q[0]*(.86+.3*(q[1]+.2)), q[1], q[2]*(q[2] > 0 ? 1.05 : 1)] });
+    if (o.abierta) { T[1].caja(0, 1.25, .118, .15, .5, .04, o.abierta, TEL, .015); for (const s of [-1,1]) T[1].caja(s*.1, 1.42, .125, .07, .16, .025, C, TEL, .01, { rz: s*.35 }); } }
     if (o.capucha) T[1].bola(0, 1.46, -.1, .13, C, TEL, [1.1,.6,.8], 10);
     if (o.chaleco) { T[1].caja(0, 1.25, .01, .45, .42, .32, o.chaleco, TEL, .07, { k: 2 }); T[1].caja(0, 1.2, .01, .456, .05, .326, o.banda || '#d9e36a', PLA, .02); for (const x of [-.12,.02,.13]) T[1].caja(x, 1.09, .175, .09, .11, .05, '#23262a', TEL, .015); }
     if (o.cadena) T[1].add(new THREE.TorusGeometry(.105, .011, 5, 18, PI), '#e2b33c', [.2,1], 0, 1.4, .125, .15, 0, PI);
     T[1].palo([0,1.46,0], [0,1.58,.01], .058, P, PIEL, .055, 9);
     // cadera y cinturón
-    T[0].caja(0, .93, 0, .36, .19, .24, J, TEL, .06); T[0].caja(0, 1.01, 0, .37, .05, .25, '#231a14', PLA, .02); T[0].caja(0, 1.01, .125, .06, .045, .02, '#c7b06a', [.3,.9], .008); if (o.poli) { T[0].caja(-.2, .93, .02, .07, .17, .11, '#1b1c1e', PLA, .02); T[0].caja(.19, .97, .06, .06, .09, .08, '#1b1c1e', PLA, .02); }
+    if (W) T[0].bola(0, .92, -.004, .185, J, TEL, [1.03,.6,.7], 14); else T[0].caja(0, .93, 0, .36, .19, .24, J, TEL, .06); T[0].caja(0, 1.01, 0, W ? .34 : .37, .05, W ? .235 : .25, '#231a14', PLA, .02); T[0].caja(0, 1.01, .125, .06, .045, .02, '#c7b06a', [.3,.9], .008); if (o.poli) { T[0].caja(-.2, .93, .02, .07, .17, .11, '#1b1c1e', PLA, .02); T[0].caja(.19, .97, .06, .06, .09, .08, '#1b1c1e', PLA, .02); }
     // cabeza
-    const y = 1.67; T[2].bola(0, y, .01, .135, P, PIEL, [.92,1.16,1.02], 14); T[2].bola(0, y-.065, .035, .092, P, PIEL, [.95,.8,1], 10); T[2].bola(0, y-.012, .145, .023, P, PIEL, [.8,1.1,1.1], 6);
-    for (const s of [-1,1]) { T[2].bola(s*.127, y-.005, .005, .028, P, PIEL, [.5,1,.8], 6); if (!o.gafas) { T[2].bola(s*.048, y+.024, .127, .016, '#f4efe6', BR, [1.2,.8,.6], 6); T[2].bola(s*.048, y+.024, .136, .009, '#1b1411', BR, 1, 5); } T[2].caja(s*.049, y+.056, .131, .05, .013, .018, o.pelo || '#2c2019', TEL, .004); }
-    T[2].caja(0, y-.068, .13, .062, .013, .02, '#8a4b3a', PIEL, .005);
+    const y = 1.67; T[2].bola(0, y, .01, .135, P, PIEL, [.92,1.16,1.02], 14); T[2].bola(0, y-.065, .035, W ? .086 : .092, P, PIEL, W ? [.86,.86,1] : [.95,.8,1], 10); T[2].bola(0, y-.012, .145, .023, P, PIEL, [.8,1.1,1.1], 6);
+    for (const s of [-1,1]) { T[2].bola(s*.127, y-.005, .005, .028, P, PIEL, [.5,1,.8], 6); if (!o.gafas) { T[2].bola(s*.048, y+.024, .127, W ? .019 : .016, '#f4efe6', BR, W ? [1.15,.95,.6] : [1.2,.8,.6], W ? 8 : 6); T[2].bola(s*.048, y+.024, W ? .138 : .136, W ? .0115 : .009, W ? '#4a2c16' : '#1b1411', BR, 1, W ? 7 : 5); } T[2].caja(s*.049, W ? y+.069 : y+.056, W ? .126 : .131, W ? .044 : .05, W ? .008 : .013, .018, o.pelo || '#2c2019', TEL, .004, W ? { rz: -s*.12 } : undefined); }
+    T[2].caja(0, y-.068, W ? .127 : .13, W ? .05 : .062, W ? .017 : .013, .02, W ? '#b0463f' : '#8a4b3a', PIEL, .005); if (W && !o.gafas) for (const s of [-1,1]) T[2].caja(s*.051, y+.042, .133, .044, .007, .016, '#17100d', TEL, .003);
     if (o.gafas) { for (const s of [-1,1]) T[2].caja(s*.05, y+.024, .137, .074, .046, .02, '#0d0e10', CRI, .012); T[2].caja(0, y+.032, .14, .03, .012, .015, '#0d0e10', PLA, .004); }
     if (o.barba) { T[2].bola(0, y-.085, .045, .1, o.pelo, TEL, [1,.72,.98], 10); T[2].caja(0, y-.045, .139, .08, .016, .018, o.pelo, TEL, .006); }
     if (!o.calvo) T[2].bola(0, y+.036, -.024, .147, o.pelo || '#2c2019', TEL, [.97,1.08,1], 12);
     if (o.tupe) T[2].caja(0, y+.15, .06, .17, .07, .14, o.pelo, TEL, .03, { rx: -.25 });
     if (o.coleta) T[2].bola(0, y, -.17, .06, o.pelo, TEL, [.9,1.7,.8], 8);
+    if (o.melena) { const q = o.pelo; T[2].caja(0, y-.095, -.078, .262, .4, .12, q, TEL, .05, { k: 6, f: p => [p[0]*(1-1.6*Math.max(0, -p[1]-.03)**1.3), p[1]-(p[1] < -.12 ? .05*(1-(p[0]/.131)**2) : 0), p[2]-.05*(p[0]/.131)**2*-1-.12*Math.max(0, -p[1]-.05)] }); for (const s of [-1,1]) { T[2].palo([s*.112, y+.08, .045], [s*.122, y-.15, .02], .036, q, TEL, .022, 7); T[2].palo([s*.02, y+.15, .06], [s*.105, y+.06, .098], .034, q, TEL, .024, 7); } }
+    if (o.cola) { T[2].bola(0, y+.075, -.165, .045, o.pelo, TEL, 1, 8); T[2].palo([0, y+.07, -.17], [0, y-.2, -.2], .05, o.pelo, TEL, .016, 9); for (const s of [-1,1]) T[2].palo([s*.02, y+.15, .06], [s*.105, y+.06, .098], .034, o.pelo, TEL, .024, 7); }
     if (o.gorra) { T[2].torno([[.15,.02],[.155,.07],[.13,.125],[.07,.155],[.001,.16]], o.gorra, TEL, 0, y+.03, -.005, 0, 0, 16); T[2].caja(0, y+.055, .175, .19, .018, .12, o.visera || o.gorra, PLA, .01, { rx: .12 }); }
     if (o.boina) { T[2].bola(.02, y+.13, -.02, .175, o.boina, TEL, [1,.36,1.05], 12); }
     // brazos y piernas
-    for (const [s, a, b, m, p] of [[-1,3,4,7,8],[1,5,6,9,10]]) { T[a].bola(s*.222, 1.405, 0, .083, C, TEL, 1, 9); T[a].miembro([s*.225,1.41,0], [s*.255,1.13,0], .074, .058, C, TEL); if (M) T[a].miembro([s*.243,1.24,0], [s*.255,1.13,0], .052, .05, P, PIEL);
-      T[b].miembro([s*.255,1.13,0], [s*.262,.9,.012], .054, .042, M ? P : C, M ? PIEL : TEL); T[b].bola(s*.264, .845, .018, .05, o.guante || P, o.guante ? PLA : PIEL, [.8,1.35,1.05], 8);
-      T[m].miembro([s*.1,.9,0], [s*.105,.49,0], .098, .074, J, TEL); T[p].miembro([s*.105,.49,0], [s*.11,.12,-.005], .072, .055, J, TEL); T[p].caja(s*.11, .055, .045, .108, .11, .28, Z, PLA, .04); T[p].caja(s*.11, .012, .045, .112, .024, .29, '#15110e', GOM, .008); }
+    for (const [s, a, b, m, p] of [[-1,3,4,7,8],[1,5,6,9,10]]) { T[a].bola(s*(W ? .2 : .222), 1.405, 0, W ? .072 : .083, C, TEL, 1, 9); T[a].miembro([s*(W ? .203 : .225),1.41,0], [s*.255,1.13,0], .074*fino, .058*fino, C, TEL); if (M) T[a].miembro([s*.243,1.24,0], [s*.255,1.13,0], .052*(W ? .84 : 1), .05*(W ? .84 : 1), P, PIEL);
+      T[b].miembro([s*.255,1.13,0], [s*.262,.9,.012], .054*fino, .042*fino, M ? P : C, M ? PIEL : TEL); T[b].bola(s*.264, .845, .018, .05, o.guante || P, o.guante ? PLA : PIEL, [.8,1.35,1.05], 8);
+      T[m].miembro([s*.1,.9,0], [s*.105,.49,0], .098, .074*fino, J, TEL); T[p].miembro([s*.105,.49,0], [s*.11,.12,-.005], .072*fino, .055*fino, J, TEL); T[p].caja(s*.11, .055, .045, .108, .11, .28, Z, PLA, .04); T[p].caja(s*.11, .012, .045, .112, .024, .29, '#15110e', GOM, .008); }
     const pos = [], n = [], c = [], a = [], si = []; T.forEach((t, i) => { for (const v of t.p) pos.push(v); for (const v of t.n) n.push(v); for (const v of t.c) c.push(v); for (const v of t.a) a.push(v); for (let q = 0; q < t.p.length/3; q++) si.push(i, 0, 0, 0); });
     const g = new THREE.BufferGeometry(), sw = new Float32Array(si.length); for (let i = 0; i < sw.length; i += 4) sw[i] = 1;
     for (const [q, v, t] of [['position', pos, 3],['normal', n, 3],['color', c, 3],['pbr', a, 2]]) g.setAttribute(q, new THREE.Float32BufferAttribute(v, t)); g.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(si, 4)); g.setAttribute('skinWeight', new THREE.BufferAttribute(sw, 4));

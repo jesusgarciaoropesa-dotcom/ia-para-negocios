@@ -5,6 +5,7 @@ const PUNTOS = [
   { id: 'bar', n: 'Bar La Parva', ic: 'B', c: '#5f7d34', ...LUG.bar }, { id: 'casa', n: 'Tu casa', ic: 'C', c: '#8a5a9c', ...LUG.casa },
   { id: 'r1', n: 'Estanco La Colilla', ic: '€', c: '#c98a1c', robo: [180, 320], ...sitio(650, 1500) }, { id: 'r2', n: 'Joyería Quilate', ic: '€', c: '#c98a1c', robo: [480, 800], tres: 1, ...sitio(1330, 420) }, { id: 'r3', n: 'Ultramarinos El Saco', ic: '€', c: '#c98a1c', robo: [160, 300], ...sitio(1690, 4150) } ];
 const partida = Object.assign({ mis: 0, din: 60, muni: {}, carg: {}, arma: 'punos', chaleco: 0, bajas: 0, esq: 0, dep: 0 }, lee('partida', {}));
+const ella = (el, la) => partida.chica ? la : el; // lo que le dicen cambia según quién juegue
 function salva() { Object.assign(partida, { din: J.din, muni: J.muni, carg: J.carg, arma: J.arma, chaleco: J.chaleco, gran: J.gran || 0 }); guarda('partida', partida); }
 
 /* ---- señales luminosas y carteles ---- */
@@ -36,7 +37,7 @@ const HISTORIA = [
     yield* hablan(['Tío Ventura', '¡Dichosos los ojos! Diez años sin pisar el pueblo.'], ['Tío Ventura', 'Mira cómo está esto. Los Galgos cobran hasta por aparcar.'], ['Tú', '¿Y la Guardia?'], ['Tío Ventura', 'La Guardia, a lo suyo. Toma la pistola de tu abuelo y tráeme una furgoneta suya que va cargada.']);
     daMuni('pistola', 48); J.arma = 'pistola'; nota('Tienes una pistola'); const f = mis.f = hazVeh(2, '#6b1f4a', LUG.furgo.x, LUG.furgo.z, 0); f.fijo = true; f.vida = 320; mis.cosas.push(f); const G = [[3.2, 1.5],[-3, -2]].map(([a, b], i) => { const p = cerca(f.x+a, f.z+b, .8), e = nuevoActor('galgo', 'galgo'+i, p.x, p.z, { vigila: 9, fijo: true, vida: 60 }); mis.cosas.push(e); return e; }), roto = () => { if (f.quemado) falla('La furgoneta ha volado por los aires'); };
     objetivo('Ve a la Corredera y roba la furgoneta de Los Galgos'); ponMeta(f); while (J.coche != f) { roto(); yield; } ponMeta(null); G.forEach(e => e.hostil = true);
-    yield* hablan(['Un Galgo', '¡Que se lleva la furgoneta! ¡A por él!']); const nace = () => { const q = puntoLejos(38, 80); if (!q) return null; const c = hazVeh(1, '#4d1536', q.x, q.z, q.a || 0, 'galgo'); c.dentro = 2; c.hostil = true; mis.cosas.push(c); return c; }; let c1 = nace(), t = reloj+16, segundo = false;
+    yield* hablan(['Un Galgo', '¡Que se lleva la furgoneta! ¡A por '+ella('él', 'ella')+'!']); const nace = () => { const q = puntoLejos(38, 80); if (!q) return null; const c = hazVeh(1, '#4d1536', q.x, q.z, q.a || 0, 'galgo'); c.dentro = 2; c.hostil = true; mis.cosas.push(c); return c; }; let c1 = nace(), t = reloj+16, segundo = false;
     objetivo('Lleva la furgoneta a la nave del Ferial'); ponMeta(LUG.nave, 3); while (!(J.coche == f && dist(f, LUG.nave) < 5 && lento())) { roto(); if (!c1) c1 = nace(); if (!segundo && reloj > t) segundo = !!nace(); if (J.coche != f && dist(J, f) > 120) falla('Has abandonado la furgoneta'); if (mis) mis.txt = J.coche == f ? 'Lleva la furgoneta a la nave del Ferial' : 'Vuelve a la furgoneta'; yield; } ponMeta(null); f.v = 0; baja(true); f.fijo = false;
     yield* hablan(['Tío Ventura', '¡Eso es! Con esto pago lo que debo y nos sobra para ti.']); return 500; } },
   { n: 'El recadero', *f() {
