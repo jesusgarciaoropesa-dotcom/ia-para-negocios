@@ -148,4 +148,4 @@ El sitio está planificado para **100 artículos** divididos en 8 categorías:
 
 ## Licencia
 
-© 2025-2026 Jesús García · iando.xyz. Todos los derechos reservados: ver [LICENSE.md](LICENSE.md).
+© 2025-2026 iando.xyz. Todos los derechos reservados: ver [LICENSE.md](LICENSE.md).

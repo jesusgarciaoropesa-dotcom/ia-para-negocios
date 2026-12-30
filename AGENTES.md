@@ -63,4 +63,4 @@ llevaba un año viejo (sin cambiar el slug ni la URL).
 ## Juegos: no editar aquí
 
 Los archivos de `dale-cana/`, `asalto-castillo/` y `oropesa-sin-ley/` están compilados (comprimidos). No se editan a mano.
-Se trabaja sobre el código legible, que guarda Jesús, y se vuelve a compilar. El último código legible de este historial es el de la versión `20261230n` (commit `91ca679`); a partir de ahí hay que pedirle a él la copia al día.
+Se trabaja sobre el código legible, que se guarda aparte, y se vuelve a compilar. El último código legible de este historial es el de la versión `20261230n` (commit `91ca679`); a partir de ahí hay que pedir la copia al día.

@@ -1,12 +1,12 @@
 # Licencia
 
-© 2025-2026 Jesús García · https://iando.xyz
+© 2025-2026 iando.xyz
 
 **Todos los derechos reservados.**
 
 Este repositorio es público porque GitHub Pages lo necesita para mostrar la web. Que se pueda ver no da permiso para usarlo.
 
-Sin permiso por escrito de Jesús García no se permite copiar, modificar, publicar ni distribuir el contenido de este repositorio, ni crear obras derivadas de él. Esto incluye los juegos «Dale Caña», «Asalto al Castillo» y «Oropesa sin ley»: su código, fachadas, mapas modelados, personajes, misiones y textos.
+Sin permiso por escrito de iando.xyz no se permite copiar, modificar, publicar ni distribuir el contenido de este repositorio, ni crear obras derivadas de él. Esto incluye los juegos «Dale Caña», «Asalto al Castillo» y «Oropesa sin ley»: su código, fachadas, mapas modelados, personajes, misiones y textos.
 
 ## Material de terceros
 
