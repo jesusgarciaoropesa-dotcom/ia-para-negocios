@@ -59,3 +59,8 @@ Muchos artículos se escribieron en 2025 y los precios, nombres de planes y
 funciones de las herramientas cambian rápido. Cada semana se actualiza uno: se
 comprueba todo con fuentes, se corrige, se cambia `dateModified` y el título si
 llevaba un año viejo (sin cambiar el slug ni la URL).
+
+## Juegos: no editar aquí
+
+Los archivos de `dale-cana/`, `asalto-castillo/` y `oropesa-sin-ley/` están compilados (comprimidos). No se editan a mano.
+Se trabaja sobre el código legible, que guarda Jesús, y se vuelve a compilar. El último código legible de este historial es el de la versión `20261230n` (commit `91ca679`); a partir de ahí hay que pedirle a él la copia al día.

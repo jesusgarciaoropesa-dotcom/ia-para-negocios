@@ -148,4 +148,4 @@ El sitio está planificado para **100 artículos** divididos en 8 categorías:
 
 ## Licencia
 
-Contenido © 2025 IA para Negocios. Todos los derechos reservados.
+© 2025-2026 Jesús García · iando.xyz. Todos los derechos reservados: ver [LICENSE.md](LICENSE.md).

@@ -1,17 +1,2 @@
-// Dedos que se quedan pillados. A veces el móvil no avisa de que un dedo se ha levantado (gesto del sistema, aviso, llamada…)
-// y el juego lo seguía dando por apoyado. Aquí se lleva la cuenta y se da por levantado el que ya no está. Igual en los tres juegos.
-(() => {
-  const vivos = new Map(); let dedos = [], espera = 0;
-  const levanta = id => { const v = vivos.get(id); if (!v) return; vivos.delete(id); let e; try { e = new PointerEvent('pointercancel', { pointerId: id, pointerType: 'touch', bubbles: true }); } catch (x) { return; } (v.en && v.en.isConnected ? v.en : document.body || document).dispatchEvent(e); };
-  const todos = () => [...vivos.keys()].forEach(levanta), op = { capture: true, passive: true };
-  // si este es el único dedo, los de antes ya no están; va antes que el juego
-  addEventListener('pointerdown', e => { if (e.pointerType != 'touch') return; if (e.isPrimary) [...vivos.keys()].forEach(k => k != e.pointerId && levanta(k)); vivos.set(e.pointerId, { en: e.target, x: e.clientX, y: e.clientY }); }, op);
-  addEventListener('pointermove', e => { const v = vivos.get(e.pointerId); if (v) { v.x = e.clientX; v.y = e.clientY; } }, op);
-  for (const t of ['pointerup', 'pointercancel']) addEventListener(t, e => { vivos.delete(e.pointerId); }, op);
-  // con varios dedos a la vez: si hay más apuntados que tocando la pantalla, sobra el que no tiene un toque de verdad en su sitio
-  const cuenta = () => { if (vivos.size <= dedos.length) return; const libres = new Set(vivos.keys()); for (const [x, y] of dedos) { let m = null, d = 1e9; for (const k of libres) { const v = vivos.get(k), q = Math.hypot(v.x-x, v.y-y); if (q < d) { d = q; m = k; } } libres.delete(m); } libres.forEach(levanta); };
-  for (const t of ['touchstart', 'touchend', 'touchcancel']) addEventListener(t, e => { dedos = [...e.touches].map(t => [t.clientX, t.clientY]); clearTimeout(espera); espera = setTimeout(cuenta, 90); }, op);
-  addEventListener('touchmove', e => { dedos = [...e.touches].map(t => [t.clientX, t.clientY]); }, op);
-  addEventListener('blur', todos); addEventListener('pagehide', todos); document.addEventListener('visibilitychange', () => document.hidden && todos());
-  window.DEDOS_VIVOS = vivos;
-})();
+/*! Asalto al Castillo · © 2026 Jesús García · https://iando.xyz · Todos los derechos reservados. Prohibido copiar, modificar o publicar este código sin permiso por escrito. Datos de mapa y bibliotecas de terceros: de sus autores. */
+(()=>{const e=new Map;let t=[],n=0;const o=t=>{const n=e.get(t);if(!n)return;let o;e.delete(t);try{o=new PointerEvent("pointercancel",{pointerId:t,pointerType:"touch",bubbles:!0})}catch(e){return}(n.en&&n.en.isConnected?n.en:document.body||document).dispatchEvent(o)},c=()=>[...e.keys()].forEach(o),i={capture:!0,passive:!0};addEventListener("pointerdown",t=>{"touch"==t.pointerType&&(t.isPrimary&&[...e.keys()].forEach(e=>e!=t.pointerId&&o(e)),e.set(t.pointerId,{en:t.target,x:t.clientX,y:t.clientY}))},i),addEventListener("pointermove",t=>{const n=e.get(t.pointerId);n&&(n.x=t.clientX,n.y=t.clientY)},i);for(const t of["pointerup","pointercancel"])addEventListener(t,t=>{e.delete(t.pointerId)},i);const r=()=>{if(e.size<=t.length)return;const n=new Set(e.keys());for(const[o,c]of t){let t=null,i=1e9;for(const r of n){const n=e.get(r),d=Math.hypot(n.x-o,n.y-c);d<i&&(i=d,t=r)}n.delete(t)}n.forEach(o)};for(const e of["touchstart","touchend","touchcancel"])addEventListener(e,e=>{t=[...e.touches].map(e=>[e.clientX,e.clientY]),clearTimeout(n),n=setTimeout(r,90)},i);addEventListener("touchmove",e=>{t=[...e.touches].map(e=>[e.clientX,e.clientY])},i),addEventListener("blur",c),addEventListener("pagehide",c),document.addEventListener("visibilitychange",()=>document.hidden&&c()),window.DEDOS_VIVOS=e})();
