@@ -103,6 +103,14 @@ const OROZCO = (() => {
   const PASOS = [[249.5,506],[199,856]]; // pasos de cebra azules, elevados
 
   const dibuja = ({ muro, det, luz, halos, topes, lamina, copa, G, libre, cercaDe }) => {
+    /* --- arco de ladrillo que cruza la calle de la Iglesia junto a La Botica (foto de fachada del Catastro, 4212401) --- */
+    { const x0 = -278.5, z0 = -98.8, y0 = alto(x0, z0), W = 2.75, D = 3.3, T = 6.5, L = '#f2cfae', S = '#cfa184', N = 10, a = 2.35, yy = x => 2.35+1.35*Math.sqrt(Math.max(0, 1-(x/a)**2));
+      muro.en(x0, y0, z0, 1.686); const X = [-W, ...Array.from({ length: N+1 }, (_, i) => -a+i*2*a/N), W], Y = x => Math.abs(x) >= a-1e-6 ? 2.35 : yy(x);
+      muro.con('ladrillo', () => { for (const s of [-1,1]) for (let i = 1; i < X.length; i++) { const [p, q] = [X[i-1], X[i]]; muro.cara([[p,Y(p),s*D],[q,Y(q),s*D],[q,T,s*D],[p,T,s*D]], L, [(p+q)/2,T-1,0]); }
+        for (let i = 2; i < X.length-1; i++) { const [p, q] = [X[i-1], X[i]]; muro.cara([[p,Y(p),-D],[q,Y(q),-D],[q,Y(q),D],[p,Y(p),D]], S, [(p+q)/2,9,0]); } });
+      for (const s of [-1,1]) { det.en(x0, y0, z0, 1.686+(s < 0 ? Math.PI : 0)); muro.en(x0, y0, z0, 1.686+(s < 0 ? Math.PI : 0)); muro.frente(0, 4.5, D, 1.15, 1.35, .05, '#6a4a34'); muro.frente(0, 4.6, D+.05, .95, 1.15, .02, '#2b2622'); for (let i = -2; i <= 2; i++) det.palo(i*.2, 4.55, D+.14, .035, 1.25, .035, '#26231f');
+        muro.con('teja', () => muro.cara([[-W,T-.05,D+.45],[W,T-.05,D+.45],[W,T+1.15,0],[-W,T+1.15,0]], '#e2b79c', [0,0,0])); muro.caja(0, T-.16, D+.2, W*2, .14, .5, '#7a4a32'); }
+      muro.en(0, 0, 0, 0); det.en(0, 0, 0, 0); }
     // fuera de la zona de carrera y sin meterse en la tapia
     const aparta = (x, z, r, C) => { const e = eje(x, z, C), l = Math.hypot(x-e.x, z-e.z) || 1, u = (x-e.x)/l, v = (z-e.z)/l; for (let k = 0; k < 14; k++) { const a = x+u*k*.2, b = z+v*k*.2; if (l+k*.2 > e.w-.75 && libre(a, b) > r+.12) return cercaDe(a, b, r*.7) ? null : [a, b, e]; } return null; };
     const arbolitos = (L, C) => { for (const [X, Z] of L) { const p = C ? aparta(X, Z, .3, C) : libre(X, Z) > .5 ? [X, Z] : null; if (!p) continue; const [x, z] = p, k = Math.abs(X*7+Z*3)%1*.3; topes.push([x, z, .3]); muro.en(x, alto(x, z), z, X); muro.tubo(0, -.2, 0, .15, .1, 2.6, 6, '#8b7c66'); copa(0, 3.6+k, 0, 1.35+k, '#5c7a48', 17); copa(.3, 4.1+k, .2, .9+k, '#6a8a52', 11); } };
