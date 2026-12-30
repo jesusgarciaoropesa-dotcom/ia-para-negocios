@@ -3,7 +3,9 @@ let AC = null, mot = null;
 const op = { son: lee('son', true), rad: lee('rad', 1), hora: lee('hora', 'tarde') };
 const azar = (a = 1, b = 0) => b+Math.random()*(a-b), elegir = L => L[Math.floor(Math.random()*L.length)], dist = (a, b) => Math.hypot(a.x-b.x, a.z-b.z);
 const ent = { i: 0, d: 0, g: 0, b: 0, m: 0, f: 0, e: 0, p: 0, jx: 0, jy: 0 };
-campo = campoLibre(pueblo.topes.filter(t => !(t[2] == 1.05 && pueblo.coches.some(c => Math.hypot(c.position.x-t[0], c.position.z-t[1]) < 1.6))));
+// el campo de fútbol quedaba cerrado como si fuera un edificio: se abre para pisarlo
+let CESPED = []; { const n = [-.502, .865], t = [.865, .502], P = [[-9, -44], [-9, 46], [153, 46], [153, -44]].map(([f, l]) => [887.6+n[0]*f+t[0]*l, -602.5+n[1]*f+t[1]*l]); CESPED = P.flatMap(([x, z]) => [Math.round(x*10), Math.round(z*10)]); OROPESA.abierto.push([CESPED]); }
+campo = campoLibre(pueblo.topes.filter(t => !(t[2] == 1.05 && pueblo.coches.some(c => Math.hypot(c.position.x-t[0], c.position.z-t[1]) < 1.6)))); OROPESA.abierto.pop();
 matSombra.color.set(0); // sin esto, de noche la sombra salía más clara que el suelo
 const VIAS = [...pueblo.calles.filter(v => v.length > 5 && !/Circuito/.test(v.nombre)), ...pistas.slice(0, 2).map(p => p.T), pistas[3].T];
 
